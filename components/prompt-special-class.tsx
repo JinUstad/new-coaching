@@ -61,7 +61,6 @@ export function PromptSpecialClass() {
       {/* Background ambient accents */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/4 right-[10%] w-[300px] h-[300px] bg-primary/5 rounded-full blur-[90px] pointer-events-none" />
-
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           variants={containerVariants}
@@ -122,24 +121,24 @@ export function PromptSpecialClass() {
 
               {/* Action buttons */}
               <div className="flex flex-col sm:flex-row gap-4 pt-6">
-                <Link href="/courses/prompt-engineering" passHref legacyBehavior>
-                  <motion.a
+                <Link href="/courses/prompt-engineering">
+                  <motion.div
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     className="px-8 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer text-sm sm:text-base"
                   >
                     Explore Class Details
                     <ArrowRight className="w-4 h-4" />
-                  </motion.a>
+                  </motion.div>
                 </Link>
-                <Link href="/contact" passHref legacyBehavior>
-                  <motion.a
+                <Link href="/contact">
+                  <motion.div
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     className="px-8 py-3.5 border border-border bg-background hover:bg-muted text-foreground font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer text-sm sm:text-base"
                   >
                     Inquire Timings
-                  </motion.a>
+                  </motion.div>
                 </Link>
               </div>
             </div>
@@ -223,5 +222,5 @@ export function PromptSpecialClass() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

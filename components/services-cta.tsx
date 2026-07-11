@@ -27,18 +27,18 @@ export function ServicesCta() {
             Get in touch to schedule a quick strategy draft. We will audit your criteria and construct a detailed development roadmap.
           </p>
 
-          <Link href="/contact" passHref legacyBehavior>
-            <motion.a
+          <Link href="/contact">
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-primary text-white hover:bg-primary/95 rounded-xl font-bold flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               Let&apos;s Discuss Your Project
               <ArrowRight className="w-5 h-5" />
-            </motion.a>
+            </motion.div>
           </Link>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

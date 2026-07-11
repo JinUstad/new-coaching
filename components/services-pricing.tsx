@@ -128,8 +128,8 @@ export function ServicesPricing() {
               </div>
 
               {/* Call to action button */}
-              <Link href="/contact" passHref legacyBehavior>
-                <motion.a
+              <Link href="/contact">
+                <motion.div
                   whileTap={{ scale: 0.96 }}
                   className={`w-full py-3 rounded-xl text-center text-sm font-bold transition-all cursor-pointer block ${
                     tier.popular
@@ -138,12 +138,12 @@ export function ServicesPricing() {
                   }`}
                 >
                   {tier.ctaText}
-                </motion.a>
+                </motion.div>
               </Link>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

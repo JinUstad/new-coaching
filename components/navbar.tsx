@@ -99,14 +99,14 @@ export function Navbar() {
             </button>
 
             {/* CTA Button */}
-            <Link href="/contact" passHref legacyBehavior>
-              <motion.a
+            <Link href="/contact">
+              <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium hover:shadow-lg transition-shadow cursor-pointer block text-sm"
               >
                 Let&apos;s Work Together
-              </motion.a>
+              </motion.div>
             </Link>
           </div>
 
@@ -151,19 +151,19 @@ export function Navbar() {
                   </span>
                 </Link>
               ))}
-              <Link href="/contact" passHref legacyBehavior>
-                <motion.a
+              <Link href="/contact">
+                <motion.div
                   whileTap={{ scale: 0.95 }}
                   className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium text-center cursor-pointer block text-sm"
                   onClick={() => setIsOpen(false)}
                 >
                   Let&apos;s Work Together
-                </motion.a>
+                </motion.div>
               </Link>
             </div>
           </motion.div>
         )}
       </div>
     </motion.nav>
-  )
+  );
 }

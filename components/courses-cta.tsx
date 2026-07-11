@@ -27,18 +27,18 @@ export function CoursesCta() {
             Get in touch to check class availability, cohort schedules, and syllabus requirements. Build real projects under direct 1-on-1 supervision.
           </p>
 
-          <Link href="/contact" passHref legacyBehavior>
-            <motion.a
+          <Link href="/contact">
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-primary text-white hover:bg-primary/95 rounded-xl font-bold flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               Request Syllabus & Register
               <ArrowRight className="w-5 h-5" />
-            </motion.a>
+            </motion.div>
           </Link>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

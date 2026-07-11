@@ -122,23 +122,22 @@ export function CoursesCatalog() {
                     </ul>
                   </div>
                 </div>
-
                 {/* Enroll button */}
-                <Link href={`/courses/${course.id}`} passHref legacyBehavior>
-                  <motion.a
+                <Link href={`/courses/${course.id}`}>
+                  <motion.div
                     whileTap={{ scale: 0.95 }}
                     className="w-full py-3 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground hover:text-primary rounded-xl text-center text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     View Details
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </motion.a>
+                  </motion.div>
                 </Link>
               </motion.div>
-            )
+            );
           })}
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
 

@@ -124,14 +124,14 @@ export function LatestBlogs() {
 
               {/* Read Link */}
               <div className="mt-5 relative z-10">
-                <Link href={`/blog#${post.id}`} passHref legacyBehavior>
-                  <motion.a
+                <Link href={`/blog#${post.id}`}>
+                  <motion.div
                     whileTap={{ scale: 0.95 }}
                     className="w-full py-2.5 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground hover:text-primary rounded-xl text-center text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     Read Full Article
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </motion.a>
+                  </motion.div>
                 </Link>
               </div>
             </motion.div>
@@ -145,18 +145,18 @@ export function LatestBlogs() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="text-center"
         >
-          <Link href="/blog" passHref legacyBehavior>
-            <motion.a
+          <Link href="/blog">
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-shadow cursor-pointer text-sm"
             >
               Explore the Main Blog
               <ArrowRight size={16} />
-            </motion.a>
+            </motion.div>
           </Link>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

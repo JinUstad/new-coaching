@@ -91,7 +91,6 @@ export function Courses() {
               >
                 {/* Background Accent glow */}
                 <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${course.colorFrom} ${course.colorTo} opacity-60 z-0`} />
-
                 <div className="relative z-10">
                   {/* Category & Icon */}
                   <div className="flex justify-between items-center mb-6">
@@ -138,23 +137,22 @@ export function Courses() {
                     </ul>
                   </div>
                 </div>
-
                 {/* CTA Button */}
-                <Link href={`/courses/${course.id}`} passHref legacyBehavior>
-                  <motion.a
+                <Link href={`/courses/${course.id}`}>
+                  <motion.div
                     whileTap={{ scale: 0.95 }}
                     className="w-full py-3 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground hover:text-primary rounded-xl text-center text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 relative z-10"
                   >
                     View Details
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </motion.a>
+                  </motion.div>
                 </Link>
               </motion.div>
-            )
+            );
           })}
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
 

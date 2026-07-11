@@ -121,14 +121,10 @@ export function PromoModal() {
                     </ul>
                   </div>
                   <div className="mt-6">
-                    <Link href="/courses" passHref legacyBehavior>
-                      <a
-                        onClick={handleClose}
-                        className="w-full py-2.5 bg-primary hover:bg-primary/95 text-white text-xs font-bold rounded-lg text-center flex items-center justify-center gap-1 hover:shadow-lg transition-all cursor-pointer"
-                      >
-                        Explore Syllabus
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
+                    <Link href="/courses" onClick={handleClose} className="w-full py-2.5 bg-primary hover:bg-primary/95 text-white text-xs font-bold rounded-lg text-center flex items-center justify-center gap-1 hover:shadow-lg transition-all cursor-pointer">
+                      Explore Syllabus
+                                              <ArrowRight className="w-3.5 h-3.5" />
+
                     </Link>
                   </div>
                 </div>
@@ -150,14 +146,10 @@ export function PromoModal() {
                     </ul>
                   </div>
                   <div className="mt-6">
-                    <Link href="/contact" passHref legacyBehavior>
-                      <a
-                        onClick={handleClose}
-                        className="w-full py-2.5 bg-card border border-border hover:border-secondary/30 hover:bg-secondary/5 text-foreground hover:text-secondary text-xs font-bold rounded-lg text-center flex items-center justify-center gap-1 transition-all cursor-pointer"
-                      >
-                        Book Consultation
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
+                    <Link href="/contact" onClick={handleClose} className="w-full py-2.5 bg-card border border-border hover:border-secondary/30 hover:bg-secondary/5 text-foreground hover:text-secondary text-xs font-bold rounded-lg text-center flex items-center justify-center gap-1 transition-all cursor-pointer">
+                      Book Consultation
+                                              <ArrowRight className="w-3.5 h-3.5" />
+
                     </Link>
                   </div>
                 </div>
@@ -180,5 +172,5 @@ export function PromoModal() {
         </div>
       )}
     </AnimatePresence>
-  )
+  );
 }

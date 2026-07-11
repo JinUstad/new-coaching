@@ -125,7 +125,6 @@ export default function BlogPage() {
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col overflow-x-hidden relative">
       <Navbar />
-
       {/* Page Content */}
       <div className="flex-grow pt-32 pb-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -403,9 +402,7 @@ export default function BlogPage() {
           </div>
         </div>
       </div>
-
       <Footer />
-
       {/* Copy Alert Toast */}
       <AnimatePresence>
         {copiedLink && (
@@ -419,7 +416,6 @@ export default function BlogPage() {
           </motion.div>
         )}
       </AnimatePresence>
-
       {/* Premium overlay Modal Reader */}
       <AnimatePresence>
         {activeArticle && (
@@ -524,13 +520,10 @@ export default function BlogPage() {
                   <p className="text-xs text-muted-foreground mb-5 max-w-md mx-auto">
                     DevforDevs holds 1-on-1 feedback sessions, review sprints, and video cutting programs in the academy courses.
                   </p>
-                  <Link href="/contact" passHref legacyBehavior>
-                    <a
-                      onClick={() => setActiveArticle(null)}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white text-xs font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all cursor-pointer"
-                    >
+                  <Link href="/contact" onClick={() => setActiveArticle(null)} className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white text-xs font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all cursor-pointer">
+                    
                       Connect & Apply Now
-                    </a>
+                    
                   </Link>
                 </div>
               </div>
@@ -539,5 +532,5 @@ export default function BlogPage() {
         )}
       </AnimatePresence>
     </main>
-  )
+  );
 }

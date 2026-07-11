@@ -51,7 +51,6 @@ export function Hero() {
         transition={{ duration: 5, repeat: Infinity }}
         className="absolute bottom-20 left-10 w-72 h-72 bg-secondary/5 rounded-full blur-3xl"
       />
-
       <div className="w-full max-w-5xl mx-auto relative z-10">
         <motion.div
           variants={containerVariants}
@@ -84,24 +83,24 @@ export function Hero() {
               variants={itemVariants}
               className="flex flex-col sm:flex-row gap-4 mb-12 justify-center w-full sm:w-auto"
             >
-              <Link href="/contact" passHref legacyBehavior>
-                <motion.a
+              <Link href="/contact">
+                <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-4 bg-primary text-white rounded-lg font-semibold hover:shadow-xl transition-shadow w-full sm:w-auto text-center cursor-pointer block"
                 >
                   Hire Us
-                </motion.a>
+                </motion.div>
               </Link>
-              <Link href="#services" passHref legacyBehavior>
-                <motion.a
+              <Link href="#services">
+                <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-4 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto text-center cursor-pointer block"
                 >
                   View Portfolio
                   <ArrowRight size={20} />
-                </motion.a>
+                </motion.div>
               </Link>
             </motion.div>
 
@@ -126,5 +125,5 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
