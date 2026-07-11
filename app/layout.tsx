@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://devfordevs.in"),
+  metadataBase: new URL("https://www.devfordevs.in"),
 
   title: {
     default: "DevForDevs | Web Development, App Development & IT Training",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: "https://devfordevs.in",
+    canonical: "https://www.devfordevs.in",
   },
 
   openGraph: {
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     description:
       "Professional Web Development, App Development & IT Training Institute.",
 
-    url: "https://devfordevs.in",
+    url: "https://www.devfordevs.in",
 
     siteName: "DevForDevs",
 
