@@ -12,19 +12,71 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'DevforDevs - Full Stack Developer & Digital Expert',
-  description: 'Modern web development, mobile apps, UI/UX design, SEO, and digital marketing solutions. Build your digital presence with DevforDevs.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
+  metadataBase: new URL("https://devfordevs.in"),
+
+  title: {
+    default: "DevForDevs | Web Development, App Development & IT Training",
+    template: "%s | DevForDevs",
+  },
+
+  description:
+    "DevForDevs provides Web Development, Mobile App Development, UI/UX Design, AI Courses, MERN Stack Training, and Professional IT Services.",
+
+  keywords: [
+    "DevForDevs",
+    "Web Development",
+    "React JS",
+    "Next JS",
+    "MERN Stack",
+    "Node JS",
+    "UI UX Design",
+    "AI Course",
+    "Full Stack Development",
+    "IT Training"
+  ],
+
+  authors: [{ name: "DevForDevs" }],
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  alternates: {
+    canonical: "https://devfordevs.in",
+  },
+
+  openGraph: {
+    title: "DevForDevs",
+    description:
+      "Professional Web Development, App Development & IT Training Institute.",
+
+    url: "https://devfordevs.in",
+
+    siteName: "DevForDevs",
+
+    images: [
       {
-        url: '/favicon-icon.png',
-        type: 'image/png',
+        url: "/favicon-icon.png",
+        width: 1200,
+        height: 630,
       },
     ],
-    apple: '/favicon-icon.png',
+
+    locale: "en_IN",
+
+    type: "website",
   },
-}
+
+  twitter: {
+    card: "summary_large_image",
+    title: "DevForDevs",
+    description:
+      "Professional Web Development & IT Training.",
+
+    images: ["/logo.png"],
+  },
+};
 
 export default function RootLayout({
   children,
