@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { FloatingContact } from '@/components/floating-contact'
 import { PromoModal } from '@/components/promo-modal'
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -109,6 +110,7 @@ export default function RootLayout({
         <FloatingContact />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
+      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
     </html>
   )
 }
