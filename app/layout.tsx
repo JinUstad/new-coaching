@@ -1,5 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { FloatingContact } from '@/components/floating-contact'
@@ -12,35 +12,68 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+export const viewport: Viewport = {
+  themeColor: "#0f172a",
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devfordevs.in"),
 
   title: {
-    default: "DevForDevs | Web Development, App Development & IT Training",
+    default:
+      "DevForDevs | Website Development Company, App Development & IT Training Institute",
     template: "%s | DevForDevs",
   },
 
   description:
-    "DevForDevs provides Web Development, Mobile App Development, UI/UX Design, AI Courses, MERN Stack Training, and Professional IT Services.",
+    "DevForDevs is a leading Website Development Company in India providing Web Development, Mobile App Development, School ERP Software, UI/UX Design, SEO Services, AI Solutions, Digital Marketing and Professional IT Training.",
+
+  applicationName: "DevForDevs",
 
   keywords: [
     "DevForDevs",
-    "Web Development",
-    "React JS",
-    "Next JS",
+    "Website Development Company",
+    "Web Development Company India",
+    "Mobile App Development",
+    "School ERP Software",
+    "ERP Development",
+    "Custom Software Development",
+    "React JS Development",
+    "Next.js Development",
+    "Node.js Development",
     "MERN Stack",
-    "Node JS",
     "UI UX Design",
-    "AI Course",
+    "SEO Services",
+    "Digital Marketing",
+    "AI Solutions",
+    "IT Training Institute",
+    "Programming Courses",
     "Full Stack Development",
-    "IT Training"
   ],
 
-  authors: [{ name: "DevForDevs" }],
+  authors: [
+    {
+      name: "DevForDevs",
+      url: "https://www.devfordevs.in",
+    },
+  ],
+
+  creator: "DevForDevs",
+
+  publisher: "DevForDevs",
+
+  category: "Technology",
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 
   alternates: {
@@ -48,37 +81,52 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "DevForDevs",
+    title:
+      "DevForDevs | Website Development Company, App Development & IT Training",
+
     description:
-      "Professional Web Development, App Development & IT Training Institute.",
+      "Professional Website Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training by DevForDevs.",
 
     url: "https://www.devfordevs.in",
 
     siteName: "DevForDevs",
 
-    images: [
-      {
-        url: "/favicon-icon.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
-
     locale: "en_IN",
 
     type: "website",
+
+    images: [
+      {
+        url: "/logo-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "DevForDevs",
+      },
+    ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "DevForDevs",
+
+    title:
+      "DevForDevs | Website Development Company",
+
     description:
-      "Professional Web Development & IT Training.",
+      "Professional Website Development, App Development, SEO Services and IT Training.",
 
-    images: ["/logo.png"],
+    images: ["/og-image.jpg"],
+
+    creator: "@DevForDevs",
   },
-};
 
+  icons: {
+    icon: "/favicon-icon.png",
+    shortcut: "/favicon-icon.png",
+    apple: "/apple-touch-icon.png",
+  },
+
+  manifest: "/site.webmanifest",
+};
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -101,6 +149,32 @@ export default function RootLayout({
                 } catch (e) {}
               })();
             `,
+          }}
+
+        />
+        {/* SEO Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": "https://www.devfordevs.in/#organization",
+              name: "DevForDevs",
+              url: "https://www.devfordevs.in",
+              logo: "https://www.devfordevs.in/logo.png",
+              image: "https://www.devfordevs.in/favicon-icon.png",
+              description:
+                "DevForDevs is a Website Development Company providing Web Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training.",
+              email: "support.devfordevs@gmail.com",
+              telephone: "+91-8512889586",
+              // sameAs: [
+              //   "https://www.facebook.com/",
+              //   "https://www.instagram.com/",
+              //   "https://www.linkedin.com/company/",
+              //   "https://www.youtube.com/"
+              // ],
+            }),
           }}
         />
       </head>

@@ -1,0 +1,24 @@
+{
+    "name": "DevForDevs",
+    "short_name": "DevForDevs",
+    "description": "Professional Website Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training by DevForDevs.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0f172a",
+    "lang": "en-IN",
+    "orientation": "portrait-primary",
+    "categories": ["business", "education", "technology"],
+    "icons": [
+        {
+            "src": "/favicon-icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon-icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
