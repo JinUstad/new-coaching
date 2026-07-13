@@ -168,11 +168,21 @@ export default function RootLayout({
                 "DevForDevs is a Website Development Company providing Web Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training.",
               email: "support.devfordevs@gmail.com",
               telephone: "+91-8512889586",
+
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Rafikabad Colony Dasna Ghaziabad Uttar Pradesh",
+                addressLocality: "Ghaziabad",
+                addressRegion: "Uttar Pradesh",
+                postalCode: "201001",
+                addressCountry: "IN",
+              },
+
               // sameAs: [
-              //   "https://www.facebook.com/",
-              //   "https://www.instagram.com/",
-              //   "https://www.linkedin.com/company/",
-              //   "https://www.youtube.com/"
+              //   "https://www.facebook.com/yourpage",
+              //   "https://www.instagram.com/yourpage",
+              //   "https://www.linkedin.com/company/yourcompany",
+              //   "https://www.youtube.com/@yourchannel"
               // ],
             }),
           }}
