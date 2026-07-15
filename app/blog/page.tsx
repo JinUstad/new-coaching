@@ -32,16 +32,17 @@ function ExpressSubscriptionForm() {
       <div className="relative z-10 max-w-2xl mx-auto text-center">
         {!subscribed ? (
           <>
-            <h3 className="text-3xl font-extrabold text-foreground mb-4">
-              Get DevforDevs Express Weekly
-            </h3>
+            <h2 className="text-3xl font-extrabold text-foreground mb-4">
+              Get DevForDevs Express Weekly
+            </h2>
             <p className="text-muted-foreground text-sm sm:text-base mb-8 leading-relaxed">
-              Join 5,000+ developers receiving our premium micro-learning snippets, AI prompts, and Figma files every Tuesday. Free forever, unsubscribe in one click.
+              Join thousands of developers and tech professionals receiving our premium Website Development tutorials, AI prompts, and software engineering insights every Tuesday. Free forever, unsubscribe in one click.
             </p>
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
               <input
                 type="email"
                 required
+                aria-label="Email address for subscription"
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -50,6 +51,7 @@ function ExpressSubscriptionForm() {
               <button
                 type="submit"
                 disabled={loading}
+                aria-label="Subscribe to DevForDevs Express"
                 className="px-6 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all text-sm cursor-pointer disabled:opacity-50 shrink-0"
               >
                 {loading ? 'Subscribing...' : 'Subscribe Now'}
@@ -63,15 +65,16 @@ function ExpressSubscriptionForm() {
             className="py-6 flex flex-col items-center"
           >
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mb-6 animate-pulse">
-              <Sparkles className="w-8 h-8" />
+              <Sparkles className="w-8 h-8" aria-hidden="true" />
             </div>
             <h3 className="text-3xl font-extrabold text-foreground mb-2">You're Subscribed!</h3>
             <p className="text-muted-foreground text-sm sm:text-base mb-6">
-              Welcome to the DevforDevs Express feed. Check your inbox this Tuesday for your first micro-tutorial drop!
+              Welcome to the DevForDevs Express feed. Check your inbox this Tuesday for your first professional micro-tutorial drop!
             </p>
             <button
               onClick={() => setSubscribed(false)}
-              className="text-xs font-semibold text-primary hover:underline"
+              className="text-xs font-semibold text-primary hover:underline cursor-pointer"
+              aria-label="Subscribe another email address"
             >
               Subscribe another email
             </button>
@@ -89,7 +92,6 @@ export default function BlogPage() {
   const [activeArticle, setActiveArticle] = useState<BlogPost | null>(null)
   const [copiedLink, setCopiedLink] = useState(false)
 
-  // Listen for hash parameter to auto-open specific blog from homepage links
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '')
@@ -100,10 +102,7 @@ export default function BlogPage() {
         }
       }
     }
-
-    // Run on mount
     handleHashChange()
-
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
@@ -122,6 +121,42 @@ export default function BlogPage() {
     setTimeout(() => setCopiedLink(false), 2000)
   }
 
+  // Helper to render basic markdown-like content
+  const renderContent = (contentArray: string[]) => {
+    let inList = false;
+    const elements = [];
+    let listItems = [];
+
+    for (let i = 0; i < contentArray.length; i++) {
+      const para = contentArray[i];
+
+      if (para.startsWith('- ')) {
+        listItems.push(<li key={`li-${i}`}>{para.replace('- ', '')}</li>);
+        inList = true;
+      } else {
+        if (inList) {
+          elements.push(<ul key={`ul-${i}`} className="list-disc pl-6 mb-6 space-y-2">{listItems}</ul>);
+          listItems = [];
+          inList = false;
+        }
+
+        if (para.startsWith('## ')) {
+          elements.push(<h2 key={`h2-${i}`} className="text-2xl sm:text-3xl font-bold text-foreground mt-10 mb-4">{para.replace('## ', '')}</h2>);
+        } else if (para.startsWith('### ')) {
+          elements.push(<h3 key={`h3-${i}`} className="text-xl sm:text-2xl font-bold text-foreground mt-8 mb-3">{para.replace('### ', '')}</h3>);
+        } else {
+          elements.push(<p key={`p-${i}`} className="mb-6">{para}</p>);
+        }
+      }
+    }
+
+    if (inList) {
+      elements.push(<ul key={`ul-end`} className="list-disc pl-6 mb-6 space-y-2">{listItems}</ul>);
+    }
+
+    return elements;
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col overflow-x-hidden relative">
       <Navbar />
@@ -136,8 +171,8 @@ export default function BlogPage() {
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-semibold mb-4"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>THE ACADEMY JOURNAL</span>
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>PROFESSIONAL TECHNOLOGY BLOG</span>
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
@@ -145,7 +180,7 @@ export default function BlogPage() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-4xl sm:text-6xl font-extrabold text-foreground mb-4"
             >
-              Latest Insights & Tutorials
+              Website Development, AI, Programming & Software Engineering Tutorials
             </motion.h1>
             <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
             <motion.p
@@ -154,25 +189,27 @@ export default function BlogPage() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-lg text-muted-foreground max-w-2xl mx-auto"
             >
-              Deep dives into modern tech stacks, visual design components, video splicing principles, and online growth strategies.
+              Explore our latest insights on React.js, Next.js, Node.js, MERN Stack, UI UX design, and SEO. Learn professional IT training and software development strategies.
             </motion.p>
           </div>
 
           {/* Filters Bar */}
-          <motion.div
+          <motion.nav
+            aria-label="Blog Category Filters"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-wrap items-center justify-center gap-2.5 mb-12"
           >
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-1 flex items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5" />
+              <Filter className="w-3.5 h-3.5" aria-hidden="true" />
               Filter by:
             </span>
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
+                aria-pressed={selectedCategory === cat}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-primary border-primary text-white shadow-md shadow-primary/20'
@@ -182,7 +219,7 @@ export default function BlogPage() {
                 {cat}
               </button>
             ))}
-          </motion.div>
+          </motion.nav>
 
           {/* Blogs Grid */}
           <motion.div
@@ -191,7 +228,7 @@ export default function BlogPage() {
           >
             <AnimatePresence mode="popLayout">
               {filteredBlogs.map((post) => (
-                <motion.div
+                <motion.article
                   layout
                   key={post.id}
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -209,15 +246,15 @@ export default function BlogPage() {
                         {post.category}
                       </span>
                       <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {post.date}
+                        <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                        <time dateTime={new Date(post.date).toISOString()}>{post.date}</time>
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                    <h2 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
                       {post.title}
-                    </h3>
+                    </h2>
 
                     {/* Excerpt */}
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-4">
@@ -233,9 +270,9 @@ export default function BlogPage() {
                           {post.author.avatar}
                         </div>
                         <div>
-                          <h4 className="text-xs font-bold text-foreground leading-none mb-0.5">
+                          <p className="text-xs font-bold text-foreground leading-none mb-0.5">
                             {post.author.name}
-                          </h4>
+                          </p>
                           <p className="text-[10px] text-muted-foreground leading-none">
                             {post.author.role}
                           </p>
@@ -245,13 +282,14 @@ export default function BlogPage() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={(e) => handleShare(post.id, e)}
+                          aria-label="Share this article"
                           className="p-1.5 rounded-lg border border-border hover:border-primary bg-background text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                           title="Copy Link"
                         >
-                          <Share2 className="w-3.5 h-3.5" />
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
                         <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-semibold bg-background px-2.5 py-1 rounded border border-border">
-                          <Clock className="w-3.5 h-3.5 text-secondary" />
+                          <Clock className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                           {post.readTime}
                         </span>
                       </div>
@@ -260,12 +298,12 @@ export default function BlogPage() {
                     {/* Bottom Arrow Indicator */}
                     <div className="mt-4 flex justify-end">
                       <span className="text-xs font-bold text-primary flex items-center gap-1 group-hover:underline">
-                        Read Article
-                        <CornerDownRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
+                        Read Full Tutorial
+                        <CornerDownRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </AnimatePresence>
           </motion.div>
@@ -280,21 +318,22 @@ export default function BlogPage() {
               <p className="text-muted-foreground">No articles found matching this category.</p>
             </motion.div>
           )}
+          
           {/* DEVFORDEVS EXPRESS SECTIONS */}
-          <div className="mt-32 pt-24 border-t border-border/80">
+          <section className="mt-32 pt-24 border-t border-border/80">
             {/* Section 1: Intro Hub */}
             <div className="mb-24">
               <div className="text-center mb-16">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-4">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>MICRO-LEARNING ECOSYSTEM</span>
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>PROFESSIONAL IT TRAINING ECOSYSTEM</span>
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
-                  DevforDevs Express
+                  DevForDevs Express
                 </h2>
                 <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                  A high-velocity micro-learning program delivering actionable code, design systems, and AI workflows straight to your screen in under 5 minutes.
+                  An educational micro-learning program delivering actionable code, UI UX design systems, and AI workflows straight to your inbox to accelerate your software development journey.
                 </p>
               </div>
 
@@ -305,11 +344,11 @@ export default function BlogPage() {
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-6">
-                      <Code className="w-6 h-6" />
+                      <Code className="w-6 h-6" aria-hidden="true" />
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">Code Bites</h3>
+                    <h3 className="text-xl font-bold text-foreground mb-3">Programming & Code Bites</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                      Bite-sized, production-ready React hooks, API patterns, and Tailwind v4 CSS variables. Copy, paste, and deploy in minutes.
+                      Educational, production-ready React hooks, Node.js API patterns, and Tailwind CSS variables. Learn to write clean, maintainable code for robust website development.
                     </p>
                   </div>
                   <div className="text-xs font-semibold text-blue-500 flex items-center gap-1.5">
@@ -324,11 +363,11 @@ export default function BlogPage() {
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center mb-6">
-                      <Layout className="w-6 h-6" />
+                      <Layout className="w-6 h-6" aria-hidden="true" />
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">Design Drops</h3>
+                    <h3 className="text-xl font-bold text-foreground mb-3">UI UX Design Drops</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                      Figma UI kits, responsive layout guidelines, auto-layout variables, and micro-interaction tokens designed to eliminate design-to-code friction.
+                      Professional Figma UI kits, responsive layout guidelines, and accessibility best practices designed to bridge the gap between design and frontend development.
                     </p>
                   </div>
                   <div className="text-xs font-semibold text-purple-500 flex items-center gap-1.5">
@@ -343,11 +382,11 @@ export default function BlogPage() {
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center mb-6">
-                      <Cpu className="w-6 h-6" />
+                      <Cpu className="w-6 h-6" aria-hidden="true" />
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">AI Workflows</h3>
+                    <h3 className="text-xl font-bold text-foreground mb-3">AI & SEO Workflows</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                      Advanced Cursor prompts, v0.dev UI orchestration blueprints, and LLM automation recipes to multiply your coding speed.
+                      Learn practical prompt engineering, automated SEO strategies, and modern development workflows to significantly improve your technical productivity.
                     </p>
                   </div>
                   <div className="text-xs font-semibold text-teal-500 flex items-center gap-1.5">
@@ -364,33 +403,33 @@ export default function BlogPage() {
               <div className="relative z-10 max-w-4xl mx-auto">
                 <div className="text-center mb-16">
                   <h3 className="text-2xl sm:text-4xl font-extrabold text-foreground mb-4">
-                    The DevforDevs Express Advantage
+                    The DevForDevs Educational Advantage
                   </h3>
                   <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
-                    Why developers, designers, and visual creators are joining our fast-paced tech digest.
+                    Why developers, designers, and students rely on our IT training digest.
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-8 text-center">
                   <div className="p-6">
-                    <div className="text-4xl font-extrabold text-primary mb-3">0%</div>
-                    <h4 className="font-bold text-foreground mb-2">Fluff & Noise</h4>
+                    <div className="text-4xl font-extrabold text-primary mb-3">100%</div>
+                    <h4 className="font-bold text-foreground mb-2">Educational Value</h4>
                     <p className="text-muted-foreground text-xs leading-relaxed">
-                      No spam, no lengthy theoretical essays. Only actionable insights, clean files, and verified code snippets.
+                      We focus entirely on practical knowledge. Get reliable insights, clean architecture files, and verified MERN stack snippets for real projects.
                     </p>
                   </div>
                   <div className="p-6 border-y md:border-y-0 md:border-x border-border/80">
-                    <div className="text-4xl font-extrabold text-secondary mb-3">10x</div>
-                    <h4 className="font-bold text-foreground mb-2">AI Acceleration</h4>
+                    <div className="text-4xl font-extrabold text-secondary mb-3">Top</div>
+                    <h4 className="font-bold text-foreground mb-2">Industry Strategies</h4>
                     <p className="text-muted-foreground text-xs leading-relaxed">
-                      Stay updated with daily advancements in Cursor workflows, LLM code integrations, and generative tools.
+                      Stay informed about modern SEO algorithms, advanced Next.js routing, and the integration of AI tools in software engineering.
                     </p>
                   </div>
                   <div className="p-6">
                     <div className="text-4xl font-extrabold text-emerald-500 mb-3">1:1</div>
-                    <h4 className="font-bold text-foreground mb-2">Code Feedback</h4>
+                    <h4 className="font-bold text-foreground mb-2">Community Support</h4>
                     <p className="text-muted-foreground text-xs leading-relaxed">
-                      Submit your components or design files for live audit runs and expert optimizations from DevforDevs coaches.
+                      Engage with our instructors. Submit your queries for live feedback and professional optimization from the DevForDevs team.
                     </p>
                   </div>
                 </div>
@@ -399,7 +438,7 @@ export default function BlogPage() {
 
             {/* Section 3: Subscription CTA */}
             <ExpressSubscriptionForm />
-          </div>
+          </section>
         </div>
       </div>
       <Footer />
@@ -407,6 +446,7 @@ export default function BlogPage() {
       <AnimatePresence>
         {copiedLink && (
           <motion.div
+            role="alert"
             initial={{ opacity: 0, y: 50, x: '-50%' }}
             animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: 50, x: '-50%' }}
@@ -427,10 +467,14 @@ export default function BlogPage() {
               exit={{ opacity: 0 }}
               onClick={() => setActiveArticle(null)}
               className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
+              aria-hidden="true"
             />
 
             {/* Modal Body */}
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modal-title"
               initial={{ opacity: 0, scale: 0.9, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 30 }}
@@ -441,25 +485,27 @@ export default function BlogPage() {
               <div className="sticky top-0 bg-background/95 backdrop-blur-md border-b border-border/80 px-6 py-4 flex items-center justify-between z-20">
                 <button
                   onClick={() => setActiveArticle(null)}
+                  aria-label="Close article and go back"
                   className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   Back to Journal
                 </button>
                 <div className="flex items-center gap-2.5">
                   <button
                     onClick={(e) => handleShare(activeArticle.id, e)}
+                    aria-label="Share this article"
                     className="p-2 rounded-xl border border-border bg-card hover:bg-primary/10 hover:border-primary text-muted-foreground hover:text-primary transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
                   >
-                    <Share2 className="w-3.5 h-3.5" />
+                    <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                     Share Link
                   </button>
                   <button
                     onClick={() => setActiveArticle(null)}
                     className="p-2 rounded-xl bg-card border border-border hover:border-destructive hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
-                    aria-label="Close modal"
+                    aria-label="Close modal window"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -472,20 +518,20 @@ export default function BlogPage() {
                     {activeArticle.category}
                   </span>
                   <span className="flex items-center gap-1 font-medium">
-                    <Calendar className="w-3.5 h-3.5" />
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                     {activeArticle.date}
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-border" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-border" aria-hidden="true" />
                   <span className="flex items-center gap-1 font-medium">
-                    <Clock className="w-3.5 h-3.5" />
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {activeArticle.readTime}
                   </span>
                 </div>
 
                 {/* Main title */}
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-foreground leading-tight mb-8">
+                <h1 id="modal-title" className="text-2xl sm:text-4xl font-extrabold text-foreground leading-tight mb-8">
                   {activeArticle.title}
-                </h2>
+                </h1>
 
                 {/* Excerpt panel */}
                 <div className="p-5 rounded-xl bg-card border border-border/80 text-muted-foreground italic text-sm leading-relaxed mb-8 border-l-4 border-l-primary">
@@ -508,22 +554,18 @@ export default function BlogPage() {
                 </div>
 
                 {/* Main Paragraphs */}
-                <div className="space-y-6 text-foreground/90 text-base leading-relaxed tracking-normal">
-                  {activeArticle.content.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
+                <div className="text-foreground/90 text-base leading-relaxed tracking-normal">
+                  {renderContent(activeArticle.content)}
                 </div>
 
                 {/* Closing CTA */}
                 <div className="border-t border-border/80 pt-8 mt-12 text-center">
-                  <h4 className="font-extrabold text-sm text-foreground mb-2">Want personal hands-on training?</h4>
-                  <p className="text-xs text-muted-foreground mb-5 max-w-md mx-auto">
-                    DevforDevs holds 1-on-1 feedback sessions, review sprints, and video cutting programs in the academy courses.
+                  <h4 className="font-extrabold text-lg text-foreground mb-3">Need Professional Website Development or Software Development?</h4>
+                  <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
+                    DevForDevs provides expert IT Training, MERN stack solutions, and custom software development. <Link href="/courses" onClick={() => setActiveArticle(null)} className="text-primary hover:underline font-semibold">Join our IT Courses</Link> or explore our <Link href="/services" onClick={() => setActiveArticle(null)} className="text-primary hover:underline font-semibold">Development Services</Link>.
                   </p>
-                  <Link href="/contact" onClick={() => setActiveArticle(null)} className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white text-xs font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all cursor-pointer">
-                    
-                      Connect & Apply Now
-                    
+                  <Link href="/contact" onClick={() => setActiveArticle(null)} className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white text-sm font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all cursor-pointer">
+                    Contact DevForDevs
                   </Link>
                 </div>
               </div>

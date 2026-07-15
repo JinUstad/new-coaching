@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Sparkles, ArrowDown } from 'lucide-react'
 
 export function ServicesHero() {
-  const containerVariants = {
+  const containerVariants: any = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -15,7 +15,7 @@ export function ServicesHero() {
     },
   }
 
-  const itemVariants = {
+  const itemVariants: any = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
@@ -43,7 +43,7 @@ export function ServicesHero() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold tracking-wide"
           >
             <Sparkles className="w-4 h-4" />
-            <span>OUR CAPABILITIES</span>
+            <span>🚀 Professional Software Development Services</span>
           </motion.div>
 
           {/* Heading */}
@@ -51,18 +51,23 @@ export function ServicesHero() {
             variants={itemVariants}
             className="text-4xl sm:text-6xl font-extrabold leading-tight text-balance text-foreground"
           >
-            High-Performance{' '}
+            Website Development,{" "}
             <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              Digital Solutions
+              Mobile App Development
             </span>
+            <br />
+            & Custom Software Solutions
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-balance"
+            className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance"
           >
-            We build custom SaaS applications, design responsive layouts in Figma, compile technical search engine optimizations, and craft cinematic visual edits to grow your brand.
+            DevForDevs provides professional Website Development, Mobile App Development,
+            School ERP Software, Custom Software Development, UI/UX Design, SEO Services,
+            AI Solutions and Professional IT Training. We help startups, businesses,
+            schools and organizations build fast, secure and scalable digital solutions.
           </motion.p>
 
           {/* Hint */}
@@ -81,7 +86,7 @@ export function ServicesHero() {
                 })
               }}
             >
-              <span>Explore services</span>
+              <span>Explore Our Services</span>
               <ArrowDown className="w-4 h-4" />
             </motion.div>
           </motion.div>

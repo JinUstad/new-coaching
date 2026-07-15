@@ -9,10 +9,75 @@ import { CoursesCta } from '@/components/courses-cta'
 import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
-  title: 'Our Courses - DevforDevs Academy',
-  description: 'Explore professional tuition programs offered by DevforDevs. Master Web Development, Figma layouts, React Frontend, UI/UX designing, Backend database servers, Full-Stack engineering, and App Development.',
-}
+  title:
+    "IT Training Courses | MERN Stack, React, Node.js & App Development | DevForDevs",
 
+  description:
+    "Join DevForDevs to learn MERN Stack, React.js, Next.js, Node.js, Full Stack Web Development, UI/UX Design, Mobile App Development, AI and Professional IT Skills with industry-focused training.",
+
+  keywords: [
+    "IT Training Institute",
+    "MERN Stack Course",
+    "Full Stack Development Course",
+    "React JS Course",
+    "Next.js Course",
+    "Node.js Course",
+    "Web Development Course",
+    "Mobile App Development Course",
+    "UI UX Design Course",
+    "Frontend Development",
+    "Backend Development",
+    "Programming Courses",
+    "Software Training",
+    "DevForDevs Academy"
+  ],
+
+  alternates: {
+    canonical: "https://www.devfordevs.in/courses",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  openGraph: {
+    title:
+      "Professional IT Training Courses | DevForDevs Academy",
+
+    description:
+      "Learn MERN Stack, React.js, Next.js, Node.js, Web Development, Mobile App Development, UI/UX Design and AI with practical projects.",
+
+    url: "https://www.devfordevs.in/courses",
+
+    siteName: "DevForDevs",
+
+    locale: "en_IN",
+
+    type: "website",
+
+    images: [
+      {
+        url: "/logo-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "DevForDevs Courses",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title:
+      "IT Training Courses | DevForDevs",
+
+    description:
+      "Professional MERN Stack, React.js, Full Stack, UI/UX and App Development Courses.",
+
+    images: ["/logo-image.jpg"],
+  },
+}
 export default function CoursesPage() {
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col">

@@ -11,7 +11,7 @@ export function PromptSpecialClass() {
     triggerOnce: true,
   })
 
-  const containerVariants = {
+  const containerVariants: any = {
     hidden: { opacity: 0, y: 40 },
     visible: {
       opacity: 1,

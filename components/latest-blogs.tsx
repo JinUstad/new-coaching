@@ -12,7 +12,7 @@ export function LatestBlogs() {
     triggerOnce: true,
   })
 
-  const containerVariants = {
+  const containerVariants: any = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,

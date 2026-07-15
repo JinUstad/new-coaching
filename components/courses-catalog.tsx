@@ -53,12 +53,11 @@ export function CoursesCatalog() {
         {/* Title */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
-            Our Syllabus Programs
+            Professional IT Training Courses
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choose from our specialized programs. Structured timelines, live coding review sprints, and hands-on deliverables.
-          </p>
+            Learn MERN Stack, React.js, Next.js, Node.js, Full Stack Development, UI/UX Design, Mobile App Development, Video Editing and AI through live classes, real-world projects and industry-focused training.          </p>
         </div>
 
         {/* Catalog Grid */}
@@ -91,8 +90,8 @@ export function CoursesCatalog() {
                   <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
                     {course.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                    {course.description}
+                  <p className="text-xs text-primary font-medium mb-3">
+                    Professional IT Training Program
                   </p>
 
                   {/* Meta Badges */}

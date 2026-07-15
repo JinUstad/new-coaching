@@ -43,7 +43,7 @@ export function CoursesHero() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold tracking-wide"
           >
             <Sparkles className="w-4 h-4" />
-            <span>LEARNING PROGRAMS</span>
+            <span>🚀 Professional IT Training & Development Courses</span>
           </motion.div>
 
           {/* Heading */}
@@ -51,18 +51,23 @@ export function CoursesHero() {
             variants={itemVariants}
             className="text-4xl sm:text-6xl font-extrabold leading-tight text-balance text-foreground"
           >
-            Elevate Your{' '}
+            MERN Stack,{" "}
             <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              Digital Craft
+              Full Stack Development
             </span>
+            <br />
+            & Professional IT Training
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-balance"
+            className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance"
           >
-            Master industry-standard coding languages and creative frameworks. Our syllabus combines theory lectures with live coding sprint execution.
+            Learn MERN Stack, React.js, Next.js, Node.js, MongoDB, Full Stack Web
+            Development, UI/UX Design, Mobile App Development, AI Tools and Professional
+            Programming Skills through real-world projects, live classes and industry
+            mentorship.
           </motion.p>
 
           {/* Scroll Hint */}
@@ -81,7 +86,7 @@ export function CoursesHero() {
                 })
               }}
             >
-              <span>Explore course catalog</span>
+              <span>Explore Our Courses</span>
               <ArrowDown className="w-4 h-4" />
             </motion.div>
           </motion.div>

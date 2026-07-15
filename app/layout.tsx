@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     description:
       "Professional Website Development, App Development, SEO Services and IT Training.",
 
-    images: ["/og-image.jpg"],
+    images: ["/logo-image.jpg"],
 
     creator: "@DevForDevs",
   },

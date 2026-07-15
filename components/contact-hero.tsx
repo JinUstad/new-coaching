@@ -43,7 +43,7 @@ export function ContactHero() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold tracking-wide"
           >
             <Sparkles className="w-4 h-4" />
-            <span>GET IN TOUCH</span>
+            <span>🚀 Contact Our Website Development Experts</span>
           </motion.div>
 
           {/* Heading */}
@@ -51,18 +51,23 @@ export function ContactHero() {
             variants={itemVariants}
             className="text-4xl sm:text-6xl font-extrabold leading-tight text-balance"
           >
-            Let&apos;s Build Something{' '}
+            Contact{" "}
             <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              Extraordinary
+              DevForDevs
             </span>
+            <br />
+            Website Development & IT Training Experts
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-balance"
+            className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed text-balance"
           >
-            Have a project in mind, want to scale your digital presence, or learn about our design and development sprints? We are here to connect.
+            Contact DevForDevs for Website Development, Mobile App Development,
+            School ERP Software, UI/UX Design, SEO Services, AI Solutions and
+            Professional IT Training. Get a free consultation and discuss your
+            project with our experienced development team.
           </motion.p>
         </motion.div>
       </div>
