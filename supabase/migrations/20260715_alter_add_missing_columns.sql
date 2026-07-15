@@ -14,6 +14,7 @@ ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS image_prompt     TEXT     NOT 
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS reading_time     INTEGER  NOT NULL DEFAULT 5;
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS status           TEXT     NOT NULL DEFAULT 'draft';
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS featured         BOOLEAN  NOT NULL DEFAULT FALSE;
+ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS source           TEXT     NOT NULL DEFAULT 'ai';
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS faq              JSONB             DEFAULT '[]'::jsonb;
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS internal_links   JSONB             DEFAULT '[]'::jsonb;
 ALTER TABLE public.blogs ADD COLUMN IF NOT EXISTS published_at     TIMESTAMPTZ;

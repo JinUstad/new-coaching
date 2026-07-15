@@ -1,12 +1,11 @@
-import { GoogleGenerativeAI, GoogleGenerativeAIError } from '@google/generative-ai'
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
-
-// Model priority list: try flash first, fall back to flash-lite on quota errors
-const MODEL_PRIORITY = ['gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-8b']
-
-const MAX_RETRIES = 4
-const BASE_DELAY_MS = 5000 // 5 s base — doubles each retry (5s, 10s, 20s, 40s)
+/**
+ * Gemini AI Blog Generator — Dynamic Model Discovery
+ *
+ * 1. Fetches available models from Gemini REST API
+ * 2. Filters for models that support generateContent
+ * 3. Tries each model until one succeeds
+ * 4. Returns null if ALL models fail (caller handles dummy fallback)
+ */
 
 const INTERNAL_LINKS = [
   { text: 'Website Development Services', href: '/services' },
@@ -21,19 +20,57 @@ const INTERNAL_LINKS = [
   { text: 'Contact DevForDevs', href: '/contact' },
 ]
 
-function is429(err: any): boolean {
-  const msg: string = String(err?.message ?? err ?? '')
-  return (
-    msg.includes('429') ||
-    msg.toLowerCase().includes('quota') ||
-    msg.toLowerCase().includes('too many requests') ||
-    msg.toLowerCase().includes('resource has been exhausted')
-  )
+// ── Model discovery ──────────────────────────────────────────────────────────
+
+interface GeminiModelInfo {
+  name: string            // e.g. "models/gemini-2.0-flash"
+  displayName: string
+  supportedGenerationMethods: string[]
 }
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms))
+/**
+ * Calls GET /v1beta/models to discover every available model,
+ * then returns only those that support "generateContent", sorted so
+ * "flash" models come first (cheapest / highest quota).
+ */
+async function getAvailableModels(apiKey: string): Promise<string[]> {
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`,
+      { cache: 'no-store' }
+    )
+
+    if (!res.ok) {
+      console.error(`[gemini] Failed to list models: ${res.status} ${res.statusText}`)
+      return []
+    }
+
+    const data = await res.json()
+    const models: GeminiModelInfo[] = data.models ?? []
+
+    const contentModels = models
+      .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+      .map((m) => m.name.replace('models/', ''))  // strip "models/" prefix
+      .sort((a, b) => {
+        // Prefer flash-lite → flash → pro (cheapest first)
+        const score = (name: string) => {
+          if (name.includes('flash-lite') || name.includes('flash-8b')) return 0
+          if (name.includes('flash')) return 1
+          if (name.includes('pro')) return 2
+          return 3
+        }
+        return score(a) - score(b)
+      })
+
+    console.log(`[gemini] Discovered ${contentModels.length} models: ${contentModels.join(', ')}`)
+    return contentModels
+  } catch (err: any) {
+    console.error(`[gemini] Model discovery failed: ${err.message}`)
+    return []
+  }
 }
+
+// ── Blog generation ──────────────────────────────────────────────────────────
 
 function buildPrompt(topic: string): string {
   return `
@@ -90,56 +127,91 @@ RETURN ONLY valid JSON with this EXACT structure (no extra keys, no markdown wra
 `
 }
 
-export async function generateSeoBlog(topic: string): Promise<any> {
-  if (!process.env.GEMINI_API_KEY) {
-    throw new Error('[gemini] Missing GEMINI_API_KEY environment variable')
+function sleep(ms: number): Promise<void> {
+  return new Promise((r) => setTimeout(r, ms))
+}
+
+function isRetryable(err: any): boolean {
+  const msg = String(err?.message ?? err ?? '').toLowerCase()
+  return (
+    msg.includes('429') ||
+    msg.includes('quota') ||
+    msg.includes('too many requests') ||
+    msg.includes('resource has been exhausted') ||
+    msg.includes('503') ||
+    msg.includes('overloaded')
+  )
+}
+
+/**
+ * Dynamically discovers models, then tries each one.
+ * Returns the parsed blog JSON on success, or null if every model fails.
+ */
+export async function generateSeoBlog(topic: string): Promise<any | null> {
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) {
+    console.error('[gemini] GEMINI_API_KEY is not set or empty')
+    return null
   }
 
+  // Verify key is valid by listing models
+  const models = await getAvailableModels(apiKey)
+
+  if (models.length === 0) {
+    console.error('[gemini] No available models found — API key may be invalid')
+    return null
+  }
+
+  const { GoogleGenerativeAI } = await import('@google/generative-ai')
+  const genAI = new GoogleGenerativeAI(apiKey)
   const prompt = buildPrompt(topic)
-  let lastError: any = null
 
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    // Pick a model — escalate to cheaper model after first 2 failures
-    const modelName = MODEL_PRIORITY[Math.min(Math.floor(attempt / 2), MODEL_PRIORITY.length - 1)]
+  for (const modelName of models) {
+    // Each model gets 2 attempts with exponential back-off
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        console.log(`[gemini] Trying model "${modelName}" (attempt ${attempt + 1}/2)`)
 
-    try {
-      console.log(`[gemini] Attempt ${attempt + 1}/${MAX_RETRIES + 1} using model: ${modelName}`)
+        const model = genAI.getGenerativeModel({
+          model: modelName,
+          generationConfig: { responseMimeType: 'application/json' },
+        })
 
-      const model = genAI.getGenerativeModel({
-        model: modelName,
-        generationConfig: { responseMimeType: 'application/json' },
-      })
+        const result = await model.generateContent(prompt)
+        const text = result.response.text()
+        const parsed = JSON.parse(text)
 
-      const result = await model.generateContent(prompt)
-      const responseText = result.response.text()
+        console.log(`[gemini] ✅ Success with model "${modelName}"`)
+        return parsed
 
-      const parsed = JSON.parse(responseText)
-      console.log(`[gemini] Success on attempt ${attempt + 1} using ${modelName}`)
-      return parsed
+      } catch (err: any) {
+        const msg = String(err?.message ?? err)
+        const retryable = isRetryable(err)
 
-    } catch (err: any) {
-      lastError = err
+        console.error(
+          `[gemini] ❌ Model "${modelName}" attempt ${attempt + 1} failed: ${msg}`
+        )
 
-      const errorMsg: string = String(err?.message ?? err ?? 'Unknown error')
-      const isQuotaError = is429(err)
+        // If it's a 404 (model doesn't exist for this key), skip to next model immediately
+        if (msg.includes('404') || msg.includes('not found')) {
+          console.warn(`[gemini] Model "${modelName}" not available, skipping...`)
+          break
+        }
 
-      console.error(
-        `[gemini] Attempt ${attempt + 1} failed (model: ${modelName}) — ` +
-        `${isQuotaError ? '429 QUOTA EXCEEDED' : 'ERROR'}: ${errorMsg}`
-      )
+        // On retryable errors, wait before next attempt on same model
+        if (retryable && attempt === 0) {
+          const waitMs = 10000 + Math.random() * 5000
+          console.warn(`[gemini] Rate-limited, waiting ${(waitMs / 1000).toFixed(1)}s...`)
+          await sleep(waitMs)
+          continue
+        }
 
-      if (attempt === MAX_RETRIES) break
-
-      // Exponential back-off: 5s, 10s, 20s, 40s
-      // On 429 errors add extra 15s penalty on top
-      const delay = BASE_DELAY_MS * Math.pow(2, attempt) + (isQuotaError ? 15000 : 0)
-      console.warn(`[gemini] Waiting ${delay / 1000}s before retry...`)
-      await sleep(delay)
+        // Non-retryable or final attempt → move to next model
+        break
+      }
     }
   }
 
-  throw new Error(
-    `[gemini] Failed to generate blog after ${MAX_RETRIES + 1} attempts. ` +
-    `Last error: ${lastError?.message ?? lastError}`
-  )
+  console.error(`[gemini] All ${models.length} models exhausted — returning null`)
+  return null
 }

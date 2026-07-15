@@ -26,6 +26,8 @@ CREATE TABLE public.blogs (
   status           TEXT         NOT NULL DEFAULT 'draft'
                    CHECK (status IN ('draft', 'published', 'archived')),
   featured         BOOLEAN      NOT NULL DEFAULT FALSE,
+  source           TEXT         NOT NULL DEFAULT 'ai'
+                   CHECK (source IN ('ai', 'dummy', 'manual')),
   faq              JSONB                 DEFAULT '[]'::jsonb,
   internal_links   JSONB                 DEFAULT '[]'::jsonb,
   published_at     TIMESTAMPTZ,

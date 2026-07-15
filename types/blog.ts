@@ -15,6 +15,7 @@ export interface Blog {
   reading_time: number
   status?: 'draft' | 'published' | 'archived'
   featured?: boolean
+  source?: 'ai' | 'dummy' | 'manual'
   faq?: Array<{ question: string; answer: string }>
   internal_links?: Array<{ text: string; href: string }>
   published_at?: string
@@ -34,6 +35,7 @@ export interface BlogSummary {
   reading_time: number
   status?: string
   featured?: boolean
+  source?: string
   published_at?: string
   created_at?: string
 }
