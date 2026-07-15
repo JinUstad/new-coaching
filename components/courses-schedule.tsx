@@ -11,7 +11,7 @@ export function CoursesSchedule() {
     triggerOnce: true,
   })
 
-  const containerVariants = {
+  const containerVariants: any = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -21,7 +21,7 @@ export function CoursesSchedule() {
     },
   }
 
-  const cardVariants = {
+  const cardVariants: any = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,

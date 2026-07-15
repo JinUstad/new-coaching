@@ -1,0 +1,104 @@
+import { supabase } from './supabase'
+import { Blog } from '@/types/blog'
+
+export async function getAllBlogs(): Promise<Blog[]> {
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    console.error('Error fetching all blogs:', error)
+    throw new Error('Failed to fetch blogs')
+  }
+
+  return data as Blog[]
+}
+
+export async function getBlogBySlug(slug: string): Promise<Blog | null> {
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .eq('slug', slug)
+    .single()
+
+  if (error && error.code !== 'PGRST116') {
+    console.error(`Error fetching blog by slug ${slug}:`, error)
+    return null
+  }
+
+  return (data as Blog) || null
+}
+
+export async function createBlog(blog: Blog): Promise<Blog> {
+  const { data, error } = await supabase
+    .from('blogs')
+    .insert([blog])
+    .select()
+    .single()
+
+  if (error) {
+    console.error('Error creating blog:', error)
+    throw new Error('Failed to create blog: ' + error.message)
+  }
+
+  return data as Blog
+}
+
+export async function updateBlog(id: string, updates: Partial<Blog>): Promise<Blog> {
+  const { data, error } = await supabase
+    .from('blogs')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) {
+    console.error(`Error updating blog ${id}:`, error)
+    throw new Error('Failed to update blog: ' + error.message)
+  }
+
+  return data as Blog
+}
+
+export async function deleteBlog(id: string): Promise<void> {
+  const { error } = await supabase
+    .from('blogs')
+    .delete()
+    .eq('id', id)
+
+  if (error) {
+    console.error(`Error deleting blog ${id}:`, error)
+    throw new Error('Failed to delete blog: ' + error.message)
+  }
+}
+
+export async function checkDuplicateSlug(slug: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('id')
+    .eq('slug', slug)
+    .limit(1)
+
+  if (error) {
+    console.error(`Error checking duplicate slug ${slug}:`, error)
+    throw new Error('Failed to check duplicate slug: ' + error.message)
+  }
+
+  return data && data.length > 0
+}
+
+export async function getRecentBlogs(limit: number = 3): Promise<Blog[]> {
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(limit)
+
+  if (error) {
+    console.error('Error fetching recent blogs:', error)
+    throw new Error('Failed to fetch recent blogs: ' + error.message)
+  }
+
+  return data as Blog[]
+}

@@ -9,8 +9,11 @@ import { PromptSpecialClass } from '@/components/prompt-special-class'
 import { LatestBlogs } from '@/components/latest-blogs'
 import { Process } from '@/components/process'
 import { Footer } from '@/components/footer'
+import { getRecentBlogs } from '@/lib/blog-service'
 
-export default function Home() {
+export default async function Home() {
+  const recentBlogs = await getRecentBlogs(3);
+
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
@@ -21,7 +24,7 @@ export default function Home() {
       <Statistics />
       <WhyChooseMe />
       <Courses />
-      <LatestBlogs />
+      <LatestBlogs blogs={recentBlogs} />
       <Process />
       <Footer />
     </main>

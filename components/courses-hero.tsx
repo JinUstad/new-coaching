@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Sparkles, ArrowDown } from 'lucide-react'
 
 export function CoursesHero() {
-  const containerVariants = {
+  const containerVariants: any = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -15,7 +15,7 @@ export function CoursesHero() {
     },
   }
 
-  const itemVariants = {
+  const itemVariants: any = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,

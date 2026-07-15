@@ -4,9 +4,14 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react'
-import { blogs } from '@/lib/blogs-data'
+import { Blog } from '@/types/blog'
+import { formatDate } from '@/lib/utils'
 
-export function LatestBlogs() {
+interface LatestBlogsProps {
+  blogs: Blog[];
+}
+
+export function LatestBlogs({ blogs }: LatestBlogsProps) {
   const { ref, inView } = useInView({
     threshold: 0.15,
     triggerOnce: true,
@@ -22,7 +27,7 @@ export function LatestBlogs() {
     },
   }
 
-  const cardVariants = {
+  const cardVariants: any = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
@@ -70,7 +75,7 @@ export function LatestBlogs() {
               key={post.id}
               variants={cardVariants}
               whileHover={{ y: -8 }}
-              className={`group relative rounded-2xl bg-background border border-border p-6 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl ${post.borderColor}`}
+              className={`group relative rounded-2xl bg-background border border-border p-6 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl hover:border-primary/50`}
             >
               {/* Background Accent glow */}
               <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-primary/5 to-transparent opacity-40 z-0`} />
@@ -78,13 +83,13 @@ export function LatestBlogs() {
               <div className="relative z-10 flex-grow">
                 {/* Category & Metadata */}
                 <div className="flex justify-between items-center mb-5">
-                  <span className={`text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-card border border-border ${post.color}`}>
+                  <span className={`text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-card border border-border text-primary`}>
                     {post.category}
                   </span>
                   <div className="flex items-center gap-3 text-muted-foreground text-xs">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
-                      {post.date}
+                      {post.created_at ? formatDate(post.created_at) : ''}
                     </span>
                   </div>
                 </div>
@@ -104,27 +109,24 @@ export function LatestBlogs() {
               <div className="relative z-10 border-t border-border/60 pt-4 mt-4 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary text-white font-bold text-xs flex items-center justify-center">
-                    {post.author.avatar}
+                    {post.author ? post.author[0] : 'D'}
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-foreground leading-none mb-0.5">
-                      {post.author.name}
+                      {post.author}
                     </h4>
-                    <p className="text-[10px] text-muted-foreground leading-none">
-                      {post.author.role}
-                    </p>
                   </div>
                 </div>
                 
                 <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-card px-2 py-1 rounded border border-border shrink-0">
                   <Clock className="w-3 h-3 text-secondary" />
-                  {post.readTime}
+                  {post.read_time}
                 </span>
               </div>
 
               {/* Read Link */}
               <div className="mt-5 relative z-10">
-                <Link href={`/blog#${post.id}`}>
+                <Link href={`/blog/${post.slug}`}>
                   <motion.div
                     whileTap={{ scale: 0.95 }}
                     className="w-full py-2.5 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground hover:text-primary rounded-xl text-center text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
