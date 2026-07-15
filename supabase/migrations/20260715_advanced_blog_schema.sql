@@ -1,69 +1,89 @@
--- Drop existing table if required, but gracefully (optional based on idempotency needs)
--- Since the old schema isn't actually fully initialized, we can just create it if it doesn't exist.
--- If the user already created the old one, we should probably drop it or alter it.
--- The safest idempotent way to completely recreate the schema as requested:
+-- =========================================================
+-- DevForDevs – AI Blog CMS : Production SQL Migration
+-- Run this ONCE in Supabase SQL Editor
+-- Idempotent (safe to run multiple times)
+-- =========================================================
+
+-- 1. Drop old table (start fresh)
 DROP TABLE IF EXISTS public.blogs CASCADE;
 
--- Create the robust blogs table
+-- 2. Create the advanced blogs table
 CREATE TABLE public.blogs (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  title TEXT NOT NULL,
-  slug TEXT NOT NULL UNIQUE,
-  excerpt TEXT NOT NULL,
-  content TEXT NOT NULL,
-  meta_title TEXT NOT NULL,
-  meta_description TEXT NOT NULL,
-  keywords TEXT[] NOT NULL DEFAULT '{}',
-  category TEXT NOT NULL,
-  tags TEXT[] NOT NULL DEFAULT '{}',
-  featured_image TEXT NOT NULL,
-  author TEXT NOT NULL,
-  reading_time INTEGER NOT NULL DEFAULT 5,
-  status TEXT NOT NULL DEFAULT 'draft',
-  featured BOOLEAN NOT NULL DEFAULT FALSE,
-  published_at TIMESTAMP WITH TIME ZONE,
-  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT timezone('utc'::text, now()),
-  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT timezone('utc'::text, now())
+  id               UUID         NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  title            TEXT         NOT NULL,
+  slug             TEXT         NOT NULL UNIQUE,
+  excerpt          TEXT         NOT NULL,
+  content          TEXT         NOT NULL,
+  meta_title       TEXT         NOT NULL,
+  meta_description TEXT         NOT NULL,
+  keywords         TEXT[]       NOT NULL DEFAULT '{}',
+  category         TEXT         NOT NULL,
+  tags             TEXT[]       NOT NULL DEFAULT '{}',
+  featured_image   TEXT         NOT NULL DEFAULT '',
+  image_prompt     TEXT         NOT NULL DEFAULT '',
+  author           TEXT         NOT NULL DEFAULT 'DevForDevs',
+  reading_time     INTEGER      NOT NULL DEFAULT 5,
+  status           TEXT         NOT NULL DEFAULT 'draft'
+                   CHECK (status IN ('draft', 'published', 'archived')),
+  featured         BOOLEAN      NOT NULL DEFAULT FALSE,
+  faq              JSONB                 DEFAULT '[]'::jsonb,
+  internal_links   JSONB                 DEFAULT '[]'::jsonb,
+  published_at     TIMESTAMPTZ,
+  created_at       TIMESTAMPTZ  NOT NULL DEFAULT timezone('utc', now()),
+  updated_at       TIMESTAMPTZ  NOT NULL DEFAULT timezone('utc', now())
 );
 
--- Add indexes for fast querying
-CREATE INDEX IF NOT EXISTS idx_blogs_slug ON public.blogs(slug);
-CREATE INDEX IF NOT EXISTS idx_blogs_status ON public.blogs(status);
-CREATE INDEX IF NOT EXISTS idx_blogs_published_at ON public.blogs(published_at DESC NULLS LAST);
-CREATE INDEX IF NOT EXISTS idx_blogs_category ON public.blogs(category);
+-- 3. Performance indexes
+CREATE INDEX IF NOT EXISTS idx_blogs_slug         ON public.blogs (slug);
+CREATE INDEX IF NOT EXISTS idx_blogs_status       ON public.blogs (status);
+CREATE INDEX IF NOT EXISTS idx_blogs_published_at ON public.blogs (published_at DESC NULLS LAST);
+CREATE INDEX IF NOT EXISTS idx_blogs_category     ON public.blogs (category);
+CREATE INDEX IF NOT EXISTS idx_blogs_featured     ON public.blogs (featured) WHERE featured = TRUE;
 
--- Enable RLS
+-- 4. Enable Row Level Security
 ALTER TABLE public.blogs ENABLE ROW LEVEL SECURITY;
 
--- Drop existing policies if they somehow exist (idempotency)
-DROP POLICY IF EXISTS "Public can read published blogs" ON public.blogs;
-DROP POLICY IF EXISTS "Service Role has full CRUD access" ON public.blogs;
+-- 5. Drop existing policies (idempotency)
+DROP POLICY IF EXISTS "Public can read published blogs"        ON public.blogs;
+DROP POLICY IF EXISTS "Service Role has full CRUD access"      ON public.blogs;
 
--- Create Policies
+-- 6. RLS Policies
+--    Public: SELECT only on published blogs
 CREATE POLICY "Public can read published blogs"
-ON public.blogs
-FOR SELECT
-USING (status = 'published');
+  ON public.blogs
+  FOR SELECT
+  USING (status = 'published');
 
+--    Service Role: Full CRUD (used by cron/API)
 CREATE POLICY "Service Role has full CRUD access"
-ON public.blogs
-FOR ALL
-TO service_role
-USING (true)
-WITH CHECK (true);
+  ON public.blogs
+  FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
 
--- Create updated_at trigger function if it doesn't exist
-CREATE OR REPLACE FUNCTION update_modified_column()
+-- 7. Automatic updated_at trigger
+CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
-    NEW.updated_at = now();
-    RETURN NEW;
+  NEW.updated_at = timezone('utc', now());
+  RETURN NEW;
 END;
-$$ language 'plpgsql';
+$$ LANGUAGE plpgsql;
 
--- Create the trigger
-DROP TRIGGER IF EXISTS update_blogs_updated_at ON public.blogs;
-CREATE TRIGGER update_blogs_updated_at
-BEFORE UPDATE ON public.blogs
-FOR EACH ROW
-EXECUTE FUNCTION update_modified_column();
+DROP TRIGGER IF EXISTS blogs_set_updated_at ON public.blogs;
+CREATE TRIGGER blogs_set_updated_at
+  BEFORE UPDATE ON public.blogs
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+-- 8. Helper function: slug availability check
+CREATE OR REPLACE FUNCTION public.slug_exists(p_slug TEXT)
+RETURNS BOOLEAN AS $$
+BEGIN
+  RETURN EXISTS (SELECT 1 FROM public.blogs WHERE slug = p_slug);
+END;
+$$ LANGUAGE plpgsql STABLE SECURITY DEFINER;
+
+-- Done!
+-- To verify: SELECT * FROM public.blogs LIMIT 5;

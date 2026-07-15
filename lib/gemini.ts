@@ -1,68 +1,94 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
-const apiKey = process.env.GEMINI_API_KEY || ''
-const genAI = new GoogleGenerativeAI(apiKey)
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
 
-export async function generateSeoBlog(topic: string) {
-  if (!apiKey) {
+const INTERNAL_LINKS = [
+  { text: 'Website Development Services', href: '/services' },
+  { text: 'Mobile App Development', href: '/services' },
+  { text: 'School ERP Software', href: '/services' },
+  { text: 'UI/UX Design Services', href: '/services' },
+  { text: 'SEO Services', href: '/services' },
+  { text: 'IT Training Institute', href: '/courses' },
+  { text: 'MERN Stack Course', href: '/courses' },
+  { text: 'React Course', href: '/courses' },
+  { text: 'Backend Development Course', href: '/courses' },
+  { text: 'Contact DevForDevs', href: '/contact' },
+]
+
+export async function generateSeoBlog(topic: string, retryCount: number = 0): Promise<any> {
+  if (!process.env.GEMINI_API_KEY) {
     throw new Error('Missing GEMINI_API_KEY environment variable')
   }
 
   const model = genAI.getGenerativeModel({
     model: 'gemini-2.5-pro',
-    generationConfig: {
-      responseMimeType: 'application/json',
-    }
+    generationConfig: { responseMimeType: 'application/json' },
   })
 
   const prompt = `
-You are an Expert Technical Content Writer, Senior SEO Specialist, and Senior Full Stack Developer.
-Write a production-ready, highly technical, and educational SEO blog article about: "${topic}".
+You are a Senior Technical Content Writer, SEO Specialist, and Full Stack Developer at DevForDevs.
+Write a production-ready, comprehensive SEO blog article about: "${topic}"
 
-Requirements:
-1. Length: The content should be extensive (roughly equivalent to 1800-2500 words). Expand every section deeply.
-2. Tone: Professional, human-written, educational, and easy to understand.
-3. No AI-sounding phrases (avoid words like: revolutionary, unlock, game changing, cutting edge).
-4. Content Structure must include: Introduction, Why it matters, Step-by-Step Guide, Best Practices, Common Mistakes, Real World Example, Pro Tips, Frequently Asked Questions (5 FAQs), Conclusion, Call To Action.
-5. Formatting: Use proper Markdown syntax (##, ###, bullet points, bold) in a SINGLE string for the 'content' field.
-6. Internal Linking: Naturally mention placeholders for: Website Development Services, Mobile App Development, School ERP Software, UI/UX Design Services, SEO Services, IT Training, MERN Stack Course, React Course, Backend Development Course, Contact DevForDevs. Do NOT use HTML tags, just text placeholders.
-7. Slug: SEO friendly (e.g., best-react-projects-2026).
-8. Meta Title: Max 60 characters.
-9. Meta Description: Max 155 characters.
-10. Keywords: Array of high-value SEO strings.
-11. Reading Time: Provide ONLY an integer representing minutes (e.g., 8).
-12. Author: 'DevForDevs'.
-13. Featured Image: '/images/blogs/${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg'.
-14. Tags: Array of 3-5 string tags.
+STRICT REQUIREMENTS:
+- Minimum 1800 words of content (count carefully, expand every section)
+- Professional, human-written tone (never use: revolutionary, unlock, game-changing, cutting-edge)
+- Proper SEO heading structure: one H1 (title), multiple H2s, multiple H3s inside each H2
 
-Return ONLY valid JSON with this exact structure:
+CONTENT STRUCTURE (use these Markdown headings exactly):
+## Introduction
+## Why ${topic} Matters in 2026
+## Getting Started with ${topic}
+## Step-by-Step Guide
+## Best Practices and Tips
+## Common Mistakes to Avoid  
+## Real-World Example
+## Pro Tips from Experts
+## Frequently Asked Questions
+## Conclusion
+## Ready to Get Started?
+
+INTERNAL LINKS — naturally mention these in the content body (do not use HTML, just note them as: "[Link Text]"):
+${INTERNAL_LINKS.map(l => `- ${l.text}`).join('\n')}
+
+RETURN ONLY valid JSON with this EXACT structure (no extra keys, no markdown wrapper):
 {
-  "title": "",
-  "slug": "",
-  "excerpt": "",
-  "category": "Development",
-  "content": "single markdown formatted string containing the entire article body",
-  "meta_title": "",
-  "meta_description": "",
-  "keywords": ["tag1", "tag2"],
-  "tags": ["tag1", "tag2"],
-  "featured_image": "",
-  "reading_time": 8,
-  "status": "published",
-  "featured": false,
-  "author": "DevForDevs"
+  "title": "SEO optimized H1 title (include year 2026 if relevant)",
+  "slug": "seo-friendly-slug-with-hyphens",
+  "excerpt": "Compelling 150-160 character meta excerpt",
+  "category": "one of: Web Development | React | Next.js | Node.js | MERN | JavaScript | TypeScript | School ERP | AI | SEO | Digital Marketing | UI/UX | Mobile Apps | Business",
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
+  "content": "FULL ARTICLE BODY here as a single Markdown string. Must be 1800+ words. Include H2/H3 headings, bullet points, bold text, internal link mentions.",
+  "faq": [
+    { "question": "FAQ question 1?", "answer": "Detailed answer paragraph." },
+    { "question": "FAQ question 2?", "answer": "Detailed answer paragraph." },
+    { "question": "FAQ question 3?", "answer": "Detailed answer paragraph." },
+    { "question": "FAQ question 4?", "answer": "Detailed answer paragraph." },
+    { "question": "FAQ question 5?", "answer": "Detailed answer paragraph." }
+  ],
+  "meta_title": "SEO meta title max 60 chars",
+  "meta_description": "Compelling meta description max 155 chars",
+  "keywords": ["primary keyword", "secondary keyword 1", "secondary keyword 2", "long tail keyword 1", "long tail keyword 2"],
+  "image_prompt": "Detailed photorealistic AI image generation prompt for featured image representing this article",
+  "reading_time": 9,
+  "author": "DevForDevs",
+  "internal_links": [
+    { "text": "Website Development Services", "href": "/services" },
+    { "text": "Contact DevForDevs", "href": "/contact" }
+  ]
 }
 `
 
   try {
     const result = await model.generateContent(prompt)
     const responseText = result.response.text()
-    
-    // Parse the JSON strictly
-    const parsedData = JSON.parse(responseText)
-    return parsedData
-  } catch (error: any) {
-    console.error('Error generating blog with Gemini:', error)
-    throw new Error('Failed to generate SEO blog: ' + error.message)
+    const parsed = JSON.parse(responseText)
+    return parsed
+  } catch (err: any) {
+    if (retryCount < 2) {
+      console.warn(`[gemini] Retry ${retryCount + 1} for topic: ${topic}`)
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      return generateSeoBlog(topic, retryCount + 1)
+    }
+    throw new Error(`Failed to generate blog after retries: ${err.message}`)
   }
 }
