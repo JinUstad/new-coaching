@@ -250,7 +250,11 @@ export default async function BlogPostPage({
           {/* Featured Image */}
           {blog.featured_image && (
             <div className="mb-12 w-full h-[350px] md:h-[480px] rounded-3xl overflow-hidden border border-border bg-card flex items-center justify-center">
-              <img src={blog.featured_image} alt={blog.title} className="w-full h-full object-cover" />
+              <img 
+                src={blog.featured_image.startsWith('/images/') ? `https://placehold.co/1200x630/1a1a2e/ffffff?text=${encodeURIComponent(blog.title.substring(0, 40))}` : blog.featured_image} 
+                alt={blog.title} 
+                className="w-full h-full object-cover" 
+              />
             </div>
           )}
 
