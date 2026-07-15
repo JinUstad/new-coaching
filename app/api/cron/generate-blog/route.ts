@@ -54,10 +54,13 @@ export async function GET(request: Request) {
       meta_title: rawBlogData.meta_title || rawBlogData.title.substring(0, 60),
       meta_description: rawBlogData.meta_description || rawBlogData.excerpt?.substring(0, 155) || '',
       keywords: Array.isArray(rawBlogData.keywords) ? rawBlogData.keywords : [],
-      cover_image: rawBlogData.cover_image || '/images/blogs/default-tech.jpg',
-      read_time: rawBlogData.read_time || '5 min read',
-      published: true,
-      author: rawBlogData.author || 'DevForDevs'
+      tags: Array.isArray(rawBlogData.tags) ? rawBlogData.tags : [rawBlogData.category || 'Development'],
+      featured_image: rawBlogData.featured_image || '/images/blogs/default-tech.jpg',
+      reading_time: typeof rawBlogData.reading_time === 'number' ? rawBlogData.reading_time : 5,
+      status: 'published',
+      featured: false,
+      author: rawBlogData.author || 'DevForDevs',
+      published_at: new Date().toISOString(),
     }
 
     const savedBlog = await createBlog(blogToInsert)

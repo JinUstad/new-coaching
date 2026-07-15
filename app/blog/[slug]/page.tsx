@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { Calendar, Clock, ArrowLeft, ChevronRight, User } from 'lucide-react'
-import { getBlogBySlug, getRecentBlogs } from '@/lib/blog-service'
+import { Calendar, Clock, ChevronRight } from 'lucide-react'
+import { getBlogBySlug } from '@/lib/blog-service'
 import { formatDate } from '@/lib/utils'
 
 export const revalidate = 3600
@@ -32,11 +32,11 @@ export async function generateMetadata(
       description: blog.meta_description,
       url: `https://www.devfordevs.in/blog/${blog.slug}`,
       type: 'article',
-      publishedTime: blog.created_at,
+      publishedTime: blog.published_at || blog.created_at,
       authors: [blog.author],
       images: [
         {
-          url: blog.cover_image,
+          url: blog.featured_image,
           width: 1200,
           height: 630,
           alt: blog.title,
@@ -47,7 +47,7 @@ export async function generateMetadata(
       card: 'summary_large_image',
       title: blog.meta_title,
       description: blog.meta_description,
-      images: [blog.cover_image],
+      images: [blog.featured_image],
     },
   }
 }
@@ -68,9 +68,9 @@ export default async function BlogPostPage({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: blog.title,
-    image: [`https://www.devfordevs.in${blog.cover_image}`],
-    datePublished: blog.created_at,
-    dateModified: blog.created_at,
+    image: [`https://www.devfordevs.in${blog.featured_image}`],
+    datePublished: blog.published_at || blog.created_at,
+    dateModified: blog.updated_at || blog.created_at,
     author: {
       '@type': 'Organization',
       name: blog.author,
@@ -112,7 +112,9 @@ export default async function BlogPostPage({
     ],
   }
 
-  // Simple Markdown-style parser for the content array
+  const contentBlocks = (blog.content || '').split('\n').filter(b => b.trim() !== '')
+
+  // Simple Markdown-style parser for the content blocks
   const renderContentBlock = (block: string, index: number) => {
     if (block.startsWith('### ')) {
       return <h3 key={index} className="text-2xl font-bold text-foreground mt-10 mb-4">{block.replace('### ', '')}</h3>
@@ -166,18 +168,38 @@ export default async function BlogPostPage({
               </div>
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
-                {blog.created_at ? formatDate(blog.created_at) : ''}
+                {blog.published_at ? formatDate(blog.published_at) : (blog.created_at ? formatDate(blog.created_at) : '')}
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4" />
-                {blog.read_time}
+                {blog.reading_time} min read
               </div>
+            </div>
+            
+            <div className="flex flex-wrap justify-center gap-2 mt-6">
+              {blog.tags?.map((tag, i) => (
+                <span key={i} className="px-3 py-1 text-xs font-medium bg-secondary/10 text-secondary border border-secondary/20 rounded-full">
+                  #{tag}
+                </span>
+              ))}
             </div>
           </div>
 
+          {/* Featured Image */}
+          {blog.featured_image && (
+            <div className="mb-12 w-full h-[400px] md:h-[500px] rounded-3xl overflow-hidden border border-border relative">
+              {/* Using a standard img since we don't know if domain is configured for next/image */}
+              <img 
+                src={blog.featured_image} 
+                alt={blog.title} 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
+
           {/* Content */}
           <div className="prose prose-invert max-w-none">
-            {blog.content.map((block, index) => renderContentBlock(block, index))}
+            {contentBlocks.map((block, index) => renderContentBlock(block, index))}
           </div>
 
           {/* Footer CTA */}

@@ -32,9 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogRoutes: MetadataRoute.Sitemap = []
   try {
     const blogs = await getAllBlogs()
-    blogRoutes = blogs.filter(b => b.published).map((blog) => ({
+    blogRoutes = blogs.filter(b => b.status === 'published').map((blog) => ({
       url: `${baseUrl}/blog/${blog.slug}`,
-      lastModified: blog.created_at ? new Date(blog.created_at) : new Date(),
+      lastModified: blog.published_at ? new Date(blog.published_at) : (blog.created_at ? new Date(blog.created_at) : new Date()),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))

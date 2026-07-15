@@ -98,6 +98,11 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
                 <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
                   {post.title}
                 </h3>
+                <div className="mb-3 text-xs font-semibold text-primary">
+                  {post.tags?.slice(0, 3).map((tag, i) => (
+                    <span key={i} className="mr-2 px-2 py-0.5 bg-primary/10 rounded-full">{tag}</span>
+                  ))}
+                </div>
                 
                 {/* Excerpt */}
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-3">
@@ -120,7 +125,7 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
                 
                 <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-card px-2 py-1 rounded border border-border shrink-0">
                   <Clock className="w-3 h-3 text-secondary" />
-                  {post.read_time}
+                  {post.reading_time} min read
                 </span>
               </div>
 

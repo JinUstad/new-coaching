@@ -27,7 +27,7 @@ export default async function BlogPage({
   const allBlogs = await getAllBlogs()
 
   // Apply filters
-  let filteredBlogs = allBlogs.filter(blog => blog.published)
+  let filteredBlogs = allBlogs.filter(blog => blog.status === 'published')
   
   if (search) {
     filteredBlogs = filteredBlogs.filter(blog => 
@@ -137,7 +137,7 @@ export default async function BlogPage({
                   </div>
                   <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-background px-2 py-1 rounded border border-border">
                     <Clock className="w-3 h-3 text-secondary" />
-                    {blog.read_time}
+                    {blog.reading_time} min read
                   </span>
                 </div>
               </Link>
