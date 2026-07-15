@@ -57,6 +57,12 @@ BEGIN
   END IF;
 END $$;
 
+-- Drop ALL old RLS policies FIRST (before dropping columns they may depend on)
+DROP POLICY IF EXISTS "Public can read published blogs"              ON public.blogs;
+DROP POLICY IF EXISTS "Allow public read access to published blogs"  ON public.blogs;
+DROP POLICY IF EXISTS "Allow inserts from authenticated services"    ON public.blogs;
+DROP POLICY IF EXISTS "Service Role has full CRUD access"            ON public.blogs;
+
 -- If the old schema used a BOOLEAN "published" column instead of TEXT "status":
 DO $$
 BEGIN
