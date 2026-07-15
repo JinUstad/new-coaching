@@ -8,7 +8,7 @@ export async function getAllBlogs(): Promise<Blog[]> {
     .order('created_at', { ascending: false })
 
   if (error) {
-    console.error('Error fetching blogs:', error.message)
+    console.log('Notice: Blogs table not found or error fetching blogs. Please run the SQL migration.')
     return []
   }
 
@@ -96,7 +96,7 @@ export async function getRecentBlogs(limit: number = 3): Promise<Blog[]> {
     .limit(limit)
 
   if (error) {
-    console.error('Error fetching recent blogs:', error.message)
+    console.log('Notice: Blogs table not found or error fetching recent blogs. Please run the SQL migration.')
     return []
   }
 
