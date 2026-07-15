@@ -1,6 +1,12 @@
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { GoogleGenerativeAI, GoogleGenerativeAIError } from '@google/generative-ai'
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
+
+// Model priority list: try flash first, fall back to flash-lite on quota errors
+const MODEL_PRIORITY = ['gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-8b']
+
+const MAX_RETRIES = 4
+const BASE_DELAY_MS = 5000 // 5 s base — doubles each retry (5s, 10s, 20s, 40s)
 
 const INTERNAL_LINKS = [
   { text: 'Website Development Services', href: '/services' },
@@ -15,17 +21,22 @@ const INTERNAL_LINKS = [
   { text: 'Contact DevForDevs', href: '/contact' },
 ]
 
-export async function generateSeoBlog(topic: string, retryCount: number = 0): Promise<any> {
-  if (!process.env.GEMINI_API_KEY) {
-    throw new Error('Missing GEMINI_API_KEY environment variable')
-  }
+function is429(err: any): boolean {
+  const msg: string = String(err?.message ?? err ?? '')
+  return (
+    msg.includes('429') ||
+    msg.toLowerCase().includes('quota') ||
+    msg.toLowerCase().includes('too many requests') ||
+    msg.toLowerCase().includes('resource has been exhausted')
+  )
+}
 
-  const model = genAI.getGenerativeModel({
-    model: 'gemini-2.5-pro',
-    generationConfig: { responseMimeType: 'application/json' },
-  })
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
 
-  const prompt = `
+function buildPrompt(topic: string): string {
+  return `
 You are a Senior Technical Content Writer, SEO Specialist, and Full Stack Developer at DevForDevs.
 Write a production-ready, comprehensive SEO blog article about: "${topic}"
 
@@ -40,7 +51,7 @@ CONTENT STRUCTURE (use these Markdown headings exactly):
 ## Getting Started with ${topic}
 ## Step-by-Step Guide
 ## Best Practices and Tips
-## Common Mistakes to Avoid  
+## Common Mistakes to Avoid
 ## Real-World Example
 ## Pro Tips from Experts
 ## Frequently Asked Questions
@@ -48,7 +59,7 @@ CONTENT STRUCTURE (use these Markdown headings exactly):
 ## Ready to Get Started?
 
 INTERNAL LINKS — naturally mention these in the content body (do not use HTML, just note them as: "[Link Text]"):
-${INTERNAL_LINKS.map(l => `- ${l.text}`).join('\n')}
+${INTERNAL_LINKS.map((l) => `- ${l.text}`).join('\n')}
 
 RETURN ONLY valid JSON with this EXACT structure (no extra keys, no markdown wrapper):
 {
@@ -77,18 +88,58 @@ RETURN ONLY valid JSON with this EXACT structure (no extra keys, no markdown wra
   ]
 }
 `
+}
 
-  try {
-    const result = await model.generateContent(prompt)
-    const responseText = result.response.text()
-    const parsed = JSON.parse(responseText)
-    return parsed
-  } catch (err: any) {
-    if (retryCount < 2) {
-      console.warn(`[gemini] Retry ${retryCount + 1} for topic: ${topic}`)
-      await new Promise(resolve => setTimeout(resolve, 3000))
-      return generateSeoBlog(topic, retryCount + 1)
-    }
-    throw new Error(`Failed to generate blog after retries: ${err.message}`)
+export async function generateSeoBlog(topic: string): Promise<any> {
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error('[gemini] Missing GEMINI_API_KEY environment variable')
   }
+
+  const prompt = buildPrompt(topic)
+  let lastError: any = null
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    // Pick a model — escalate to cheaper model after first 2 failures
+    const modelName = MODEL_PRIORITY[Math.min(Math.floor(attempt / 2), MODEL_PRIORITY.length - 1)]
+
+    try {
+      console.log(`[gemini] Attempt ${attempt + 1}/${MAX_RETRIES + 1} using model: ${modelName}`)
+
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        generationConfig: { responseMimeType: 'application/json' },
+      })
+
+      const result = await model.generateContent(prompt)
+      const responseText = result.response.text()
+
+      const parsed = JSON.parse(responseText)
+      console.log(`[gemini] Success on attempt ${attempt + 1} using ${modelName}`)
+      return parsed
+
+    } catch (err: any) {
+      lastError = err
+
+      const errorMsg: string = String(err?.message ?? err ?? 'Unknown error')
+      const isQuotaError = is429(err)
+
+      console.error(
+        `[gemini] Attempt ${attempt + 1} failed (model: ${modelName}) — ` +
+        `${isQuotaError ? '429 QUOTA EXCEEDED' : 'ERROR'}: ${errorMsg}`
+      )
+
+      if (attempt === MAX_RETRIES) break
+
+      // Exponential back-off: 5s, 10s, 20s, 40s
+      // On 429 errors add extra 15s penalty on top
+      const delay = BASE_DELAY_MS * Math.pow(2, attempt) + (isQuotaError ? 15000 : 0)
+      console.warn(`[gemini] Waiting ${delay / 1000}s before retry...`)
+      await sleep(delay)
+    }
+  }
+
+  throw new Error(
+    `[gemini] Failed to generate blog after ${MAX_RETRIES + 1} attempts. ` +
+    `Last error: ${lastError?.message ?? lastError}`
+  )
 }
