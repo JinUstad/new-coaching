@@ -12,7 +12,7 @@ import { Footer } from '@/components/footer'
 import { getRecentBlogs } from '@/lib/blog-service'
 
 export default async function Home() {
-  const recentBlogs = await getRecentBlogs(3);
+  const recentBlogs = await getRecentBlogs(6);
 
   return (
     <main className="min-h-screen bg-background">

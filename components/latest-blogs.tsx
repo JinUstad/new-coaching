@@ -70,7 +70,7 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
           animate={inView ? 'visible' : 'hidden'}
           className="grid lg:grid-cols-3 md:grid-cols-2 gap-8 mb-16"
         >
-          {blogs.slice(0, 3).map((post) => (
+          {blogs.slice(0, 6).map((post) => (
             <motion.div
               key={post.id}
               variants={cardVariants}

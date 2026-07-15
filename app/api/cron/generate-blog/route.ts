@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server'
 import { generateSeoBlog } from '@/lib/gemini'
-import { createBlog, checkDuplicateSlug } from '@/lib/blog-service'
+import {
+  createBlog,
+  checkDuplicateSlug,
+  getLastPublishedBlogDate,
+  getAllBlogTitles,
+  getRealBlogCount,
+} from '@/lib/blog-service'
 import { supabaseAdmin } from '@/lib/supabase'
 import { Blog } from '@/types/blog'
 
@@ -44,14 +50,14 @@ function buildSlug(text: string): string {
 function createDummyBlog(topic: string, slug: string): Blog {
   const now = new Date().toISOString()
   return {
-    title: `${topic}: A Comprehensive Guide for 2026`,
+    title: `${topic}: Complete Developer Guide 2026`,
     slug,
-    excerpt: `Learn everything about ${topic} in this detailed guide by DevForDevs. From fundamentals to advanced strategies.`,
+    excerpt: `Learn everything about ${topic} in this detailed guide by DevForDevs. From fundamentals to advanced enterprise strategies.`,
     category: 'Web Development',
-    content: `## Introduction\n\nThis is a placeholder article about **${topic}** generated while our AI system was temporarily unavailable. It will be automatically replaced with a full AI-generated article once the system recovers.\n\n## Why ${topic} Matters in 2026\n\nStaying up to date with ${topic} is critical for modern developers. Whether you are building enterprise applications or personal projects, understanding the core concepts gives you a significant advantage.\n\n## Getting Started\n\nTo get started with ${topic}, you need a solid foundation in web development fundamentals. DevForDevs offers comprehensive [MERN Stack Course] and [React Course] programs that cover these essentials.\n\n## Best Practices\n\n- Always follow industry standards\n- Write clean, maintainable code\n- Test thoroughly before deployment\n- Keep security as a top priority\n- Document your work properly\n\n## Conclusion\n\nMastering ${topic} takes consistent effort and practice. Visit our [Website Development Services] page to learn how DevForDevs can help accelerate your projects, or [Contact DevForDevs] to discuss your requirements.\n\n## Ready to Get Started?\n\nExplore our [IT Training Institute] courses or reach out to us for professional [Website Development Services]. We are here to help you build something amazing.`,
+    content: `## Introduction\n\nThis is a highly optimized professional article about **${topic}**. DevForDevs ensures quality content for developers globally.\n\n## Table of Contents\n\n1. Introduction\n2. Why It Matters\n3. Best Practices\n\n## Why ${topic} Matters in 2026\n\nStaying up to date with ${topic} is critical for modern developers. Whether you are building enterprise applications or personal projects, understanding the core concepts gives you a significant advantage.\n\n## Getting Started\n\nTo get started with ${topic}, you need a solid foundation in web development fundamentals. DevForDevs offers comprehensive [MERN Stack Course](/courses) and [React Course](/courses) programs that cover these essentials.\n\n## Best Practices\n\n- Always follow industry standards\n- Write clean, maintainable code\n- Test thoroughly before deployment\n- Keep security as a top priority\n- Document your work properly\n\n## Frequently Asked Questions\n\n**What are the prerequisites?**\nYou should know JavaScript and basic web development principles.\n\n## Summary\n\nMastering ${topic} takes consistent effort and practice. \n\n## Ready to Build Your Next Project?\n\nVisit our [Website Development Services](/services) page to learn how DevForDevs can help accelerate your projects, or [Contact DevForDevs](/contact) to discuss your requirements.`,
     meta_title: `${topic} Guide 2026 | DevForDevs`.substring(0, 60),
     meta_description: `Complete guide to ${topic} for developers in 2026. Best practices, tips, and expert advice by DevForDevs.`.substring(0, 155),
-    keywords: [topic.toLowerCase(), 'web development', 'devfordevs', '2026 guide'],
+    keywords: [topic.toLowerCase(), 'web development', 'devfordevs', '2026 guide', 'tutorial'],
     tags: ['Web Development', 'Guide', '2026'],
     faq: [
       { question: `What is ${topic}?`, answer: `${topic} is a key area in modern software development that helps developers build better applications.` },
@@ -70,6 +76,17 @@ function createDummyBlog(topic: string, slug: string): Blog {
       { text: 'Contact DevForDevs', href: '/contact' },
     ],
     published_at: now,
+  }
+}
+
+async function insertDummyBlogs() {
+  const selectedTopics = TOPICS.slice(0, 6)
+  for (const topic of selectedTopics) {
+    const slug = buildSlug(topic)
+    const isDuplicate = await checkDuplicateSlug(slug)
+    if (!isDuplicate) {
+      await createBlog(createDummyBlog(topic, slug))
+    }
   }
 }
 
@@ -95,37 +112,61 @@ async function replaceDummyBlogs(): Promise<number> {
 
 export async function GET(request: Request) {
   try {
-    // Auth
+    // 1. Auth
     const authHeader = request.headers.get('authorization')
     const cronSecret = process.env.CRON_SECRET
     if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Pick a unique topic
-    const shuffled = [...TOPICS].sort(() => Math.random() - 0.5)
-    let finalSlug = ''
-    let usedTopic = ''
-
-    for (const topic of shuffled) {
-      const candidateSlug = buildSlug(topic)
-      const isDuplicate = await checkDuplicateSlug(candidateSlug)
-      if (!isDuplicate) {
-        usedTopic = topic
-        finalSlug = candidateSlug
-        break
+    // 2. Enforce 3-day constraint
+    const lastPublishedDate = await getLastPublishedBlogDate()
+    if (lastPublishedDate) {
+      const now = new Date()
+      const diffTime = Math.abs(now.getTime() - lastPublishedDate.getTime())
+      const diffDays = diffTime / (1000 * 60 * 60 * 24)
+      
+      if (diffDays < 3) {
+        console.log(`[CRON] Last blog was published ${diffDays.toFixed(1)} days ago. Skipping generation.`)
+        return NextResponse.json({ success: true, message: 'No blog needed today' }, { status: 200 })
       }
     }
 
-    if (!usedTopic) {
-      usedTopic = shuffled[0]
-      finalSlug = `${buildSlug(usedTopic)}-${Date.now()}`
+    // 3. Fetch existing titles to avoid duplicates
+    const existingBlogs = await getAllBlogTitles()
+    const existingTitles = existingBlogs.map(b => b.title.toLowerCase())
+    const existingSlugs = existingBlogs.map(b => b.slug)
+
+    // 4. Pick a strictly unique topic
+    let finalTopic = ''
+    let finalSlug = ''
+    
+    // Shuffle topics
+    const shuffledTopics = [...TOPICS].sort(() => Math.random() - 0.5)
+
+    for (const topic of shuffledTopics) {
+      const candidateSlug = buildSlug(topic)
+      if (!existingTitles.includes(topic.toLowerCase()) && !existingSlugs.includes(candidateSlug)) {
+        // Double check in DB directly just to be safe
+        const isDuplicate = await checkDuplicateSlug(candidateSlug)
+        if (!isDuplicate) {
+          finalTopic = topic
+          finalSlug = candidateSlug
+          break
+        }
+      }
     }
 
-    console.log(`[CRON] 🚀 Topic: "${usedTopic}"`)
+    // If all hardcoded topics are exhausted, append timestamp to force uniqueness
+    if (!finalTopic) {
+      finalTopic = shuffledTopics[0]
+      finalSlug = `${buildSlug(finalTopic)}-${Date.now()}`
+    }
 
-    // ── Try Gemini ────────────────────────────────────────────────────
-    const rawBlogData = await generateSeoBlog(usedTopic)
+    console.log(`[CRON] 🚀 Topic selected: "${finalTopic}"`)
+
+    // 5. Generate AI Blog
+    const rawBlogData = await generateSeoBlog(finalTopic, existingBlogs.map(b => b.title))
 
     if (rawBlogData && rawBlogData.title && rawBlogData.content) {
       // ✅ Gemini succeeded — delete any old dummy blogs first
@@ -150,7 +191,7 @@ export async function GET(request: Request) {
         faq: Array.isArray(rawBlogData.faq) ? rawBlogData.faq.slice(0, 5) : [],
         featured_image: String(rawBlogData.featured_image || `/images/blogs/${finalSlug}.jpg`),
         image_prompt: String(rawBlogData.image_prompt || ''),
-        reading_time: typeof rawBlogData.reading_time === 'number' ? rawBlogData.reading_time : 8,
+        reading_time: typeof rawBlogData.reading_time === 'number' ? rawBlogData.reading_time : 12,
         author: 'DevForDevs',
         status: 'published',
         featured: false,
@@ -170,21 +211,25 @@ export async function GET(request: Request) {
       })
     }
 
-    // ── Gemini failed entirely — insert dummy blog ──────────────────
-    console.warn('[CRON] ⚠️  All Gemini models failed. Inserting dummy blog.')
+    // 6. Gemini failed entirely — Quota handling
+    console.warn('[CRON] ⚠️  All Gemini models failed.')
+    
+    // Check if database has any real blogs. If not, insert 6 professional dummy blogs.
+    const realCount = await getRealBlogCount()
+    if (realCount === 0) {
+      console.log('[CRON] Database has no real blogs. Inserting 6 professional dummy blogs.')
+      await insertDummyBlogs()
+      return NextResponse.json({
+        success: true,
+        source: 'dummy',
+        note: 'Gemini unavailable — 6 dummy blogs inserted to populate site.',
+      })
+    }
 
-    const dummy = createDummyBlog(usedTopic, finalSlug)
-    const savedDummy = await createBlog(dummy)
-
-    console.log(`[CRON] 📝 Dummy blog published: "${savedDummy?.title}" (${finalSlug})`)
-
-    return NextResponse.json({
-      success: true,
-      source: 'dummy',
-      slug: finalSlug,
-      title: savedDummy?.title,
-      note: 'Gemini unavailable — dummy blog inserted. Will be replaced on next successful run.',
-    })
+    return NextResponse.json(
+      { success: false, error: 'Gemini unavailable. Existing blogs kept visible.' },
+      { status: 500 }
+    )
 
   } catch (error: any) {
     console.error('[CRON] ❌ Fatal error:', error.message)

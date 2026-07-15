@@ -8,7 +8,7 @@ import { Blog, BlogSummary } from '@/types/blog'
 export async function getAllBlogs(): Promise<BlogSummary[]> {
   const { data, error } = await supabase
     .from('blogs')
-    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,published_at,created_at')
+    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,source,published_at,created_at')
     .eq('status', 'published')
     .order('published_at', { ascending: false })
 
@@ -22,7 +22,7 @@ export async function getAllBlogs(): Promise<BlogSummary[]> {
 export async function getPublishedBlogs(limit?: number): Promise<BlogSummary[]> {
   let query = supabase
     .from('blogs')
-    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,published_at,created_at')
+    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,source,published_at,created_at')
     .eq('status', 'published')
     .order('published_at', { ascending: false })
 
@@ -37,7 +37,7 @@ export async function getPublishedBlogs(limit?: number): Promise<BlogSummary[]> 
   return (data ?? []) as BlogSummary[]
 }
 
-export async function getRecentBlogs(limit: number = 3): Promise<BlogSummary[]> {
+export async function getRecentBlogs(limit: number = 6): Promise<BlogSummary[]> {
   return getPublishedBlogs(limit)
 }
 
@@ -58,10 +58,42 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
   return data as Blog
 }
 
+export async function getRelatedBlogs(currentSlug: string, category: string, limit: number = 3): Promise<BlogSummary[]> {
+  // Try to find blogs in the same category
+  let { data, error } = await supabase
+    .from('blogs')
+    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,source,published_at,created_at')
+    .eq('status', 'published')
+    .eq('category', category)
+    .neq('slug', currentSlug)
+    .order('published_at', { ascending: false })
+    .limit(limit)
+    
+  if (error) {
+    console.log('[blog-service] getRelatedBlogs:', error.message)
+    return []
+  }
+
+  // If not enough related blogs in category, fallback to just recent blogs
+  if (!data || data.length < limit) {
+    const { data: fallbackData } = await supabase
+      .from('blogs')
+      .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,source,published_at,created_at')
+      .eq('status', 'published')
+      .neq('slug', currentSlug)
+      .order('published_at', { ascending: false })
+      .limit(limit)
+      
+    return (fallbackData ?? []) as BlogSummary[]
+  }
+
+  return (data ?? []) as BlogSummary[]
+}
+
 export async function getFeaturedBlogs(limit: number = 3): Promise<BlogSummary[]> {
   const { data, error } = await supabase
     .from('blogs')
-    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,published_at,created_at')
+    .select('id,title,slug,excerpt,category,tags,featured_image,author,reading_time,status,featured,source,published_at,created_at')
     .eq('status', 'published')
     .eq('featured', true)
     .order('published_at', { ascending: false })
@@ -75,7 +107,7 @@ export async function getFeaturedBlogs(limit: number = 3): Promise<BlogSummary[]
 }
 
 // ─────────────────────────────────────────
-// WRITE — uses admin client (bypasses RLS)
+// WRITE & CRON OPS — uses admin client
 // ─────────────────────────────────────────
 
 export async function createBlog(blog: Blog): Promise<Blog | null> {
@@ -131,4 +163,52 @@ export async function checkDuplicateSlug(slug: string): Promise<boolean> {
     console.log('[blog-service] checkDuplicateSlug:', error.message)
   }
   return !!data
+}
+
+export async function getAllBlogTitles(): Promise<{ title: string, slug: string }[]> {
+  const { data, error } = await supabaseAdmin
+    .from('blogs')
+    .select('title, slug')
+    
+  if (error) {
+    console.log('[blog-service] getAllBlogTitles:', error.message)
+    return []
+  }
+  return data ?? []
+}
+
+export async function getLastPublishedBlogDate(): Promise<Date | null> {
+  const { data, error } = await supabaseAdmin
+    .from('blogs')
+    .select('published_at')
+    .neq('source', 'dummy') // Only check real AI or manual blogs
+    .order('published_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+    
+  if (error || !data || !data.published_at) {
+    return null
+  }
+  
+  return new Date(data.published_at)
+}
+
+export async function getDummyBlogCount(): Promise<number> {
+  const { count, error } = await supabaseAdmin
+    .from('blogs')
+    .select('*', { count: 'exact', head: true })
+    .eq('source', 'dummy')
+    
+  if (error) return 0
+  return count ?? 0
+}
+
+export async function getRealBlogCount(): Promise<number> {
+  const { count, error } = await supabaseAdmin
+    .from('blogs')
+    .select('*', { count: 'exact', head: true })
+    .neq('source', 'dummy')
+    
+  if (error) return 0
+  return count ?? 0
 }
