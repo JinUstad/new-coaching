@@ -8,8 +8,8 @@ export async function getAllBlogs(): Promise<Blog[]> {
     .order('created_at', { ascending: false })
 
   if (error) {
-    console.error('Error fetching all blogs:', error)
-    throw new Error('Failed to fetch blogs')
+    console.error('Error fetching blogs:', error.message)
+    return []
   }
 
   return data as Blog[]
@@ -96,8 +96,8 @@ export async function getRecentBlogs(limit: number = 3): Promise<Blog[]> {
     .limit(limit)
 
   if (error) {
-    console.error('Error fetching recent blogs:', error)
-    throw new Error('Failed to fetch recent blogs: ' + error.message)
+    console.error('Error fetching recent blogs:', error.message)
+    return []
   }
 
   return data as Blog[]
