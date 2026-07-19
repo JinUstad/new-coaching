@@ -215,7 +215,7 @@ export default async function BlogPostPage({
             <span className="inline-block px-3 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary text-xs font-extrabold uppercase tracking-wider mb-6">
               {blog.category}
             </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-foreground leading-tight mb-8">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-foreground leading-tight mb-8 break-words">
               {blog.title}
             </h1>
 
@@ -249,7 +249,7 @@ export default async function BlogPostPage({
 
           {/* Featured Image */}
           {blog.featured_image && (
-            <div className="mb-12 w-full h-[350px] md:h-[480px] rounded-3xl overflow-hidden border border-border bg-card flex items-center justify-center">
+            <div className="mb-12 w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-border bg-card flex items-center justify-center">
               <img 
                 src={blog.featured_image.startsWith('/images/') ? `https://placehold.co/1200x630/1a1a2e/ffffff?text=${encodeURIComponent(blog.title.substring(0, 40))}` : blog.featured_image} 
                 alt={blog.title} 
