@@ -126,7 +126,9 @@ export async function GET(request: Request) {
       const diffTime = Math.abs(now.getTime() - lastPublishedDate.getTime())
       const diffDays = diffTime / (1000 * 60 * 60 * 24)
       
-      if (diffDays < 3) {
+      // Allow slight time variations (e.g., 2.8 days instead of strictly 3.0) 
+      // in case the cron job runs a bit early relative to the exact last publication time
+      if (diffDays < 2.8) {
         console.log(`[CRON] Last blog was published ${diffDays.toFixed(1)} days ago. Skipping generation.`)
         return NextResponse.json({ success: true, message: 'No blog needed today' }, { status: 200 })
       }
