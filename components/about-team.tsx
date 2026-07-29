@@ -43,7 +43,7 @@ export function AboutTeam() {
     },
   }
 
-  const cardVariants = {
+  const cardVariants: any = {
     hidden: { opacity: 0, scale: 0.95, y: 30 },
     visible: {
       opacity: 1,

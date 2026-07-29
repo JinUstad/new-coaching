@@ -47,7 +47,7 @@ export function AboutValues() {
     },
   }
 
-  const cardVariants = {
+  const cardVariants: any = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,

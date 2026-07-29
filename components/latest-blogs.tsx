@@ -4,11 +4,11 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react'
-import { Blog } from '@/types/blog'
+import { Blog, BlogSummary } from '@/types/blog'
 import { formatDate } from '@/lib/utils'
 
 interface LatestBlogsProps {
-  blogs: Blog[];
+  blogs: (BlogSummary | Blog)[];
 }
 
 export function LatestBlogs({ blogs }: LatestBlogsProps) {
