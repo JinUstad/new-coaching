@@ -18,7 +18,7 @@ export function Footer() {
     ],
     Resources: [
       'Blog',
-      'Tutorials',
+      'Portfolio',
       'Case Studies',
       'FAQ',
     ],
@@ -85,6 +85,7 @@ export function Footer() {
                   let href = '/blog'
                   if (item === 'FAQ') href = '/about#faq'
                   if (item === 'Case Studies') href = '/case-studies'
+                  if (item === 'Portfolio') href = '/portfolio'
                   return (
                     <li key={item}>
                       <Link href={href}>
