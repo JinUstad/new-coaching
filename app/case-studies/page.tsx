@@ -287,7 +287,7 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      {/* CLIENT TESTIMONIAL SHOWCASE */}
+      {/* FOUNDER & CEO SHOWCASE */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-card/40 border-b border-border">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <div className="flex items-center justify-center gap-1 text-amber-500">
@@ -301,12 +301,12 @@ export default function CaseStudiesPage() {
           <Quote className="w-12 h-12 text-primary/30 mx-auto" />
           
           <blockquote className="text-xl sm:text-2xl font-semibold text-foreground leading-relaxed italic max-w-3xl mx-auto">
-            &ldquo;DevforDevs is the rare software partner that delivers speed, enterprise-grade architecture, and immediate business ROI. They built our entire platform from scratch with incredible precision.&rdquo;
+            &ldquo;At DevforDevs, our mission is to eliminate technical debt, engineer high-availability cloud architecture, and deliver immediate, measurable ROI for every software solution we craft.&rdquo;
           </blockquote>
           
           <div>
-            <div className="font-bold text-foreground text-base">Dr. Marcus Vance</div>
-            <div className="text-xs text-muted-foreground">Chief Technology Officer, HealthTech Solutions USA</div>
+            <div className="font-bold text-foreground text-lg">Gul Mohammad</div>
+            <div className="text-xs font-medium text-primary uppercase tracking-wider">CEO & Founder, DevforDevs</div>
           </div>
         </div>
       </section>
