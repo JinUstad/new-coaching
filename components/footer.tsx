@@ -81,15 +81,20 @@ export function Footer() {
             >
               <h4 className="font-semibold text-foreground mb-4">Resources</h4>
               <ul className="space-y-2">
-                {footerLinks.Resources.map((item) => (
-                  <li key={item}>
-                    <Link href={item === 'FAQ' ? '/about#faq' : '/blog'}>
-                      <span className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer">
-                        {item}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {footerLinks.Resources.map((item) => {
+                  let href = '/blog'
+                  if (item === 'FAQ') href = '/about#faq'
+                  if (item === 'Case Studies') href = '/case-studies'
+                  return (
+                    <li key={item}>
+                      <Link href={href}>
+                        <span className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer">
+                          {item}
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             </motion.div>
 
