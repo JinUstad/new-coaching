@@ -1,17 +1,23 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Sun, Moon } from 'lucide-react'
+import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react'
+import { ServicesDropdown } from '@/components/services-dropdown'
+import { OUR_SERVICES, FIXES_BY_AREA } from '@/lib/services-data'
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
+  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const [mobileServicesExpanded, setMobileServicesExpanded] = useState(false)
+  
   const pathname = usePathname()
   const isHome = pathname === '/'
+  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,13 +30,25 @@ export function Navbar() {
       const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null
       if (savedTheme) {
         setTheme(savedTheme)
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark')
+        } else {
+          document.documentElement.classList.remove('dark')
+        }
       } else {
         setTheme('dark')
+        document.documentElement.classList.add('dark')
       }
     } catch (e) {}
 
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Close dropdown on route change
+  useEffect(() => {
+    setIsServicesOpen(false)
+    setIsOpen(false)
+  }, [pathname])
 
   const toggleTheme = () => {
     const nextTheme = theme === 'light' ? 'dark' : 'light'
@@ -45,10 +63,23 @@ export function Navbar() {
     } catch (e) {}
   }
 
+  const handleMouseEnterServices = () => {
+    if (dropdownTimeoutRef.current) {
+      clearTimeout(dropdownTimeoutRef.current)
+    }
+    setIsServicesOpen(true)
+  }
+
+  const handleMouseLeaveServices = () => {
+    dropdownTimeoutRef.current = setTimeout(() => {
+      setIsServicesOpen(false)
+    }, 150)
+  }
+
   const menuItems = [
     { name: 'Home', href: isHome ? '#home' : '/' },
     { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
+    { name: 'Services', href: '/services', hasDropdown: true },
     { name: 'Courses', href: '/courses' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
@@ -59,32 +90,70 @@ export function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
+      aria-label="Main Navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg shadow-lg' : 'bg-transparent'
+        scrolled ? 'bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-lg border-b border-border/50' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <motion.div
             whileHover={{ scale: 1.05 }}
             className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent cursor-pointer"
           >
-            <Link href="/">DevforDevs</Link>
+            <Link href="/" title="DevforDevs Homepage">DevforDevs</Link>
           </motion.div>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            {menuItems.map((item) => (
-              <Link key={item.name} href={item.href}>
-                <motion.span
-                  whileHover={{ color: '#2563eb' }}
-                  className="text-foreground hover:text-primary transition-colors text-sm font-medium cursor-pointer"
-                >
-                  {item.name}
-                </motion.span>
-              </Link>
-            ))}
+            {menuItems.map((item) => {
+              if (item.hasDropdown) {
+                return (
+                  <div
+                    key={item.name}
+                    className="py-6 flex items-center gap-1 cursor-pointer group"
+                    onMouseEnter={handleMouseEnterServices}
+                    onMouseLeave={handleMouseLeaveServices}
+                  >
+                    <Link href={item.href} title="Explore all software development services">
+                      <motion.span
+                        whileHover={{ color: '#2563eb' }}
+                        className={`text-sm font-medium transition-colors ${
+                          pathname.startsWith('/services') ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
+                        }`}
+                      >
+                        {item.name}
+                      </motion.span>
+                    </Link>
+                    <button
+                      onClick={() => setIsServicesOpen(!isServicesOpen)}
+                      className="focus:outline-none"
+                      aria-expanded={isServicesOpen}
+                      aria-label="Toggle Services Dropdown"
+                    >
+                      <ChevronDown
+                        size={14}
+                        className={`text-foreground/70 transition-transform duration-200 ${
+                          isServicesOpen ? 'rotate-180 text-primary' : 'group-hover:text-primary'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                )
+              }
+
+              return (
+                <Link key={item.name} href={item.href} title={item.name}>
+                  <motion.span
+                    whileHover={{ color: '#2563eb' }}
+                    className="text-foreground hover:text-primary transition-colors text-sm font-medium cursor-pointer"
+                  >
+                    {item.name}
+                  </motion.span>
+                </Link>
+              )
+            })}
           </div>
 
           {/* Controls - Desktop */}
@@ -99,7 +168,7 @@ export function Navbar() {
             </button>
 
             {/* CTA Button */}
-            <Link href="/contact">
+            <Link href="/contact" title="Get in touch with DevforDevs">
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -125,11 +194,25 @@ export function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-foreground p-1 hover:text-primary transition-colors focus:outline-none cursor-pointer"
+              aria-label="Toggle Navigation Menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
+
+        {/* Desktop Mega Menu Dropdown Container */}
+        <AnimatePresence>
+          {isServicesOpen && (
+            <div
+              className="hidden md:flex absolute top-[calc(100%-8px)] left-0 right-0 z-50 justify-center px-4"
+              onMouseEnter={handleMouseEnterServices}
+              onMouseLeave={handleMouseLeaveServices}
+            >
+              <ServicesDropdown onClose={() => setIsServicesOpen(false)} />
+            </div>
+          )}
+        </AnimatePresence>
 
         {/* Mobile Menu Drawer */}
         {isOpen && (
@@ -137,24 +220,105 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden pb-6 border-t border-border bg-background/95 backdrop-blur-md"
+            className="md:hidden pb-6 border-t border-border bg-background/95 backdrop-blur-md max-h-[85vh] overflow-y-auto"
           >
-            <div className="flex flex-col gap-4 pt-4">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                >
-                  <span className="text-foreground hover:text-primary transition-colors text-sm font-medium block py-2">
-                    {item.name}
-                  </span>
-                </Link>
-              ))}
-              <Link href="/contact">
+            <div className="flex flex-col gap-3 pt-4">
+              {menuItems.map((item) => {
+                if (item.hasDropdown) {
+                  return (
+                    <div key={item.name} className="flex flex-col">
+                      <div className="flex items-center justify-between py-2 border-b border-border/40">
+                        <Link href="/services" onClick={() => setIsOpen(false)} title="All Services">
+                          <span className="text-foreground hover:text-primary transition-colors text-sm font-semibold">
+                            Services
+                          </span>
+                        </Link>
+                        <button
+                          onClick={() => setMobileServicesExpanded(!mobileServicesExpanded)}
+                          className="p-1 text-muted-foreground hover:text-primary"
+                          aria-label="Expand Services Submenu"
+                        >
+                          <ChevronDown
+                            size={16}
+                            className={`transition-transform ${mobileServicesExpanded ? 'rotate-180 text-primary' : ''}`}
+                          />
+                        </button>
+                      </div>
+
+                      {/* Mobile Services Accordion */}
+                      {mobileServicesExpanded && (
+                        <div className="pl-3 py-3 flex flex-col gap-3 border-l-2 border-primary/40 my-2 bg-card/60 rounded-r-xl">
+                          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                            <span>OUR SERVICES</span>
+                            <Link
+                              href="/services"
+                              onClick={() => setIsOpen(false)}
+                              className="text-[11px] text-primary font-semibold hover:underline"
+                            >
+                              View all →
+                            </Link>
+                          </div>
+                          <div className="grid grid-cols-1 gap-2">
+                            {OUR_SERVICES.map((s) => (
+                              <Link
+                                key={s.id}
+                                href={`/services/${s.slug}`}
+                                onClick={() => setIsOpen(false)}
+                                title={s.title}
+                                className="text-xs text-foreground/80 hover:text-primary py-1 font-medium block"
+                              >
+                                {s.title}
+                              </Link>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground pt-3 border-t border-border/40">
+                            <span>FIXES BY AREA</span>
+                            <Link
+                              href="/services"
+                              onClick={() => setIsOpen(false)}
+                              className="text-[11px] text-primary font-semibold hover:underline"
+                            >
+                              View all →
+                            </Link>
+                          </div>
+                          <div className="grid grid-cols-1 gap-1.5">
+                            {FIXES_BY_AREA.map((f) => (
+                              <Link
+                                key={f.id}
+                                href={`/services/${f.slug}`}
+                                onClick={() => setIsOpen(false)}
+                                title={f.title}
+                                className="text-xs text-foreground/80 hover:text-primary py-0.5 flex items-center gap-2"
+                              >
+                                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: f.color }} />
+                                <span className="truncate">{f.title}</span>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )
+                }
+
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    title={item.name}
+                  >
+                    <span className="text-foreground hover:text-primary transition-colors text-sm font-medium block py-2 border-b border-border/30">
+                      {item.name}
+                    </span>
+                  </Link>
+                )
+              })}
+              <Link href="/contact" title="Contact Us">
                 <motion.div
                   whileTap={{ scale: 0.95 }}
-                  className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium text-center cursor-pointer block text-sm"
+                  className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium text-center cursor-pointer block text-sm mt-3"
                   onClick={() => setIsOpen(false)}
                 >
                   Let&apos;s Work Together
@@ -165,5 +329,5 @@ export function Navbar() {
         )}
       </div>
     </motion.nav>
-  );
+  )
 }

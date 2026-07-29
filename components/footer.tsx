@@ -111,13 +111,13 @@ export function Footer() {
                   <span>+91 8512889586</span>
                 </a>
                 <a
-                  href="mailto:support.devfordevs@gmail.com"
+                  href="mailto:devfordevs001@gmail.com"
                   className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group/link"
                 >
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover/link:bg-primary group-hover/link:text-primary-foreground transition-all">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <span>support.devfordevs@gmail.com</span>
+                  <span>devfordevs001@gmail.com</span>
                 </a>
                 <div className="mt-2 text-xs text-muted-foreground border-t border-border/60 pt-3">
                   <div className="font-semibold text-foreground mb-1">Our Experience</div>

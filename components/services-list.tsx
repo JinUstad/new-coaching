@@ -1,45 +1,40 @@
 'use client'
 
+import React from 'react'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Laptop, Server, Smartphone, Compass, LineChart, Film } from 'lucide-react'
+import {
+  Bot,
+  Code2,
+  Globe,
+  Smartphone,
+  Wrench,
+  Palette,
+  Cpu,
+  RefreshCw,
+  Rocket,
+  ArrowRight,
+  Sparkles,
+  Wrench as WrenchIcon
+} from 'lucide-react'
+import { OUR_SERVICES, FIXES_BY_AREA } from '@/lib/services-data'
 
-const serviceItems = [
-  {
-    icon: Laptop,
-    title: 'Website Development',
-    description: 'Stunning marketing sites, portfolio directories, and interactive landing pages. Optimized for fast load times, perfect responsiveness, and semantic code structures.',
-  },
-  {
-    icon: Server,
-    title: 'Full Stack Development',
-    description: 'Custom SaaS dashboards, dynamic databases, and API console integrations. Built with Next.js, Node.js, Express, MongoDB, and secure token authentication.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Mobile App Development',
-    description: 'Fluid, cross-platform mobile solutions matching native experiences. Focused on smooth touch dynamics, performance optimization, and clean state operations.',
-  },
-  {
-    icon: Compass,
-    title: 'UI/UX Design',
-    description: 'High-fidelity figma mockups, interactive wireframes, and standardized component-based design languages built from scratch to establish your product brand.',
-  },
-  {
-    icon: LineChart,
-    title: 'SEO & Growth Audits',
-    description: 'Technical page audits, schema configuration, site maps, speed indexing, and organic keyword targeting to rank your company at the top of Google searches.',
-  },
-  {
-    icon: Film,
-    title: 'Video & Motion Production',
-    description: 'Cinematic commercials, short-form reels, typography animations, and video adjustments. Designed to capture customer interest within the first 3 seconds.',
-  },
-]
+const ICON_MAP: Record<string, React.ElementType> = {
+  Bot,
+  Code2,
+  Globe,
+  Smartphone,
+  Wrench,
+  Palette,
+  Cpu,
+  RefreshCw,
+  Rocket,
+}
 
 export function ServicesList() {
   const { ref, inView } = useInView({
-    threshold: 0.1,
+    threshold: 0.05,
     triggerOnce: true,
   })
 
@@ -48,7 +43,7 @@ export function ServicesList() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.08,
       },
     },
   }
@@ -58,59 +53,131 @@ export function ServicesList() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
+      transition: { duration: 0.5, ease: 'easeOut' },
     },
   }
 
   return (
     <section ref={ref} className="py-24 px-4 sm:px-6 lg:px-8 bg-card border-y border-border">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
-            Services We Provide
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A look at our digital toolkit and production standards. Every project is crafted to perform exceptionally.
-          </p>
+      <div className="max-w-6xl mx-auto space-y-24">
+        
+        {/* SECTION 1: OUR SERVICES */}
+        <div>
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              OUR SERVICES
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
+              End-to-End Software Delivery
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              From artificial intelligence to high-converting web and mobile applications, we craft custom solutions by discipline.
+            </p>
+          </div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate={inView ? 'visible' : 'hidden'}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            {OUR_SERVICES.map((service) => {
+              const IconComp = ICON_MAP[service.iconName] || Sparkles
+
+              return (
+                <motion.div
+                  key={service.id}
+                  variants={cardVariants}
+                  whileHover={{
+                    y: -8,
+                    boxShadow: '0 20px 25px -5px rgba(37, 99, 235, 0.08)',
+                  }}
+                  className="p-8 rounded-2xl bg-background border border-border hover:border-primary/50 transition-all group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mb-6 group-hover:from-primary/25 group-hover:to-secondary/25 transition-colors">
+                      <IconComp className="w-6 h-6 text-primary" />
+                    </div>
+
+                    <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                      {service.description}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:translate-x-1 transition-transform"
+                  >
+                    <span>Learn Details</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </motion.div>
+              )
+            })}
+          </motion.div>
         </div>
 
-        {/* Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {serviceItems.map((service) => {
-            const Icon = service.icon
-            return (
+        {/* SECTION 2: FIXES BY AREA */}
+        <div className="pt-12 border-t border-border/70">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+              <WrenchIcon className="w-3.5 h-3.5" />
+              FIXES BY AREA
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
+              Hire a Senior Engineer for Specific Tasks
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 mx-auto rounded-full mb-6" />
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Got a specific technical bottleneck, bug, or performance degradation? Hire our expert engineers to audit, refactor, and fix it fast.
+            </p>
+          </div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate={inView ? 'visible' : 'hidden'}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {FIXES_BY_AREA.map((fix) => (
               <motion.div
-                key={service.title}
+                key={fix.id}
                 variants={cardVariants}
-                whileHover={{
-                  y: -8,
-                  boxShadow: '0 20px 25px -5px rgba(37, 99, 235, 0.08)',
-                }}
-                className="p-8 rounded-2xl bg-background border border-border hover:border-primary/50 transition-all group flex flex-col items-start"
+                whileHover={{ y: -4 }}
+                className="p-6 rounded-2xl bg-background border border-border hover:border-emerald-500/40 transition-all flex flex-col justify-between group"
               >
-                {/* Icon Circle */}
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center mb-6 group-hover:from-primary/25 group-hover:to-secondary/25 transition-colors">
-                  <Icon className="w-6 h-6 text-primary" />
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span
+                      className="w-3 h-3 rounded-full shrink-0"
+                      style={{ backgroundColor: fix.color || '#10b981' }}
+                    />
+                    <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                      {fix.title}
+                    </h3>
+                  </div>
+                  <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mb-4">
+                    {fix.description}
+                  </p>
                 </div>
 
-                {/* Info */}
-                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                  {service.description}
-                </p>
+                <Link
+                  href={`/services/${fix.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform"
+                >
+                  <span>Explore Fix Scope</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </motion.div>
-            )
-          })}
-        </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
       </div>
     </section>
   )

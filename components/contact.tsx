@@ -217,9 +217,10 @@ export function Contact() {
             </motion.a>
 
             {/* Email Info */}
-            <motion.div
+            <motion.a
+              href="mailto:devfordevs001@gmail.com"
               whileHover={{ scale: 1.05 }}
-              className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors"
+              className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors block"
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -227,10 +228,10 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground">Email</h4>
-                  <p className="text-muted-foreground">support.devfordevs@gmail.com</p>
+                  <p className="text-muted-foreground">devfordevs001@gmail.com</p>
                 </div>
               </div>
-            </motion.div>
+            </motion.a>
 
             {/* Phone Info */}
             <motion.div

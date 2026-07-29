@@ -168,7 +168,7 @@ export default function RootLayout({
               image: "https://www.devfordevs.in/favicon-icon.png",
               description:
                 "DevForDevs is a Website Development Company providing Web Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training.",
-              email: "support.devfordevs@gmail.com",
+              email: "devfordevs001@gmail.com",
               telephone: "+91-8512889586",
 
               address: {

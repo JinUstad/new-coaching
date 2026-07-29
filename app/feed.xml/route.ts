@@ -21,7 +21,7 @@ export async function GET() {
       <guid isPermaLink="true">${BASE_URL}/blog/${blog.slug}</guid>
       <description><![CDATA[${blog.excerpt}]]></description>
       <pubDate>${pubDate}</pubDate>
-      <author>support.devfordevs@gmail.com (${blog.author})</author>
+      <author>devfordevs001@gmail.com (${blog.author})</author>
       <category><![CDATA[${blog.category}]]></category>
     </item>`
       })
