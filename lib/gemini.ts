@@ -46,10 +46,25 @@ async function getAvailableModels(apiKey: string): Promise<string[]> {
     const contentModels = models
       .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
       .map((m) => m.name.replace('models/', ''))
+      .filter((name) => !name.includes('tts') && !name.includes('image') && !name.includes('robotics'))
       .sort((a, b) => {
-        // Prefer flash-lite → flash → pro (cheapest first)
+        // Prioritize known stable working models first
+        const priorityOrder = [
+          'gemini-flash-latest',
+          'gemini-flash-lite-latest',
+          'gemini-3.1-flash-lite',
+          'gemini-3.5-flash',
+          'gemini-pro-latest',
+          'gemini-3.1-pro-preview'
+        ]
+        const idxA = priorityOrder.indexOf(a)
+        const idxB = priorityOrder.indexOf(b)
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB
+        if (idxA !== -1) return -1
+        if (idxB !== -1) return 1
+
         const score = (name: string) => {
-          if (name.includes('flash-lite') || name.includes('flash-8b')) return 0
+          if (name.includes('flash-lite')) return 0
           if (name.includes('flash')) return 1
           if (name.includes('pro')) return 2
           return 3
@@ -57,11 +72,11 @@ async function getAvailableModels(apiKey: string): Promise<string[]> {
         return score(a) - score(b)
       })
 
-    console.log(`[gemini] Discovered ${contentModels.length} models. Priority: ${contentModels.join(', ')}`)
+    console.log(`[gemini] Discovered ${contentModels.length} text models. Priority: ${contentModels.slice(0, 5).join(', ')}`)
     return contentModels
   } catch (err: any) {
     console.error(`[gemini] Model discovery failed: ${err.message}`)
-    return []
+    return ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-pro-latest']
   }
 }
 
@@ -148,7 +163,7 @@ function isRetryable(err: any): boolean {
  * Returns the parsed blog JSON on success, or null if every model fails.
  */
 export async function generateSeoBlog(topic: string, existingTitles: string[] = []): Promise<any | null> {
-  const apiKey = process.env.GEMINI_API_KEY
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim()
   if (!apiKey) {
     console.error('[gemini] GEMINI_API_KEY is not set or empty')
     return null

@@ -49,76 +49,208 @@ export async function generateMetadata(
   }
 }
 
-// ── Lightweight Markdown renderer ──────────────────────────────────────────────
+// ── Rich Markdown renderer ──────────────────────────────────────────────
+function parseFormattedText(text: string): React.ReactNode[] {
+  // Regex to match:
+  // 1. [text](url)
+  // 2. **bold**
+  // 3. `inline code`
+  const tokenRegex = /(\[.*?\]\(.*?\)|\*\*.*?\*\*|`.*?`)/g
+  const parts = text.split(tokenRegex)
+
+  return parts.map((part, i) => {
+    if (!part) return null
+
+    // Link: [Text](URL)
+    const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/)
+    if (linkMatch) {
+      const linkText = linkMatch[1]
+      const linkHref = linkMatch[2]
+      const isInternal = linkHref.startsWith('/') || linkHref.startsWith('#')
+      if (isInternal) {
+        return (
+          <Link
+            key={i}
+            href={linkHref}
+            className="text-primary hover:underline font-medium inline-flex items-center gap-0.5"
+          >
+            {linkText}
+          </Link>
+        )
+      }
+      return (
+        <a
+          key={i}
+          href={linkHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary hover:underline font-medium inline-flex items-center gap-0.5"
+        >
+          {linkText}
+        </a>
+      )
+    }
+
+    // Bold: **Text**
+    if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
+      return (
+        <strong key={i} className="text-foreground font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+
+    // Inline code: `code`
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+      return (
+        <code
+          key={i}
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-muted text-primary text-sm font-mono border border-border"
+        >
+          {part.slice(1, -1)}
+        </code>
+      )
+    }
+
+    return <span key={i}>{part}</span>
+  })
+}
+
 function renderContent(raw: string) {
   const lines = raw.split('\n')
   const elements: React.ReactNode[] = []
   let listBuffer: string[] = []
+  let orderedListBuffer: string[] = []
+  let inCodeBlock = false
+  let codeBlockLanguage = ''
+  let codeBlockLines: string[] = []
 
-  const flushList = (key: string) => {
+  const flushLists = (key: string) => {
     if (listBuffer.length > 0) {
       elements.push(
-        <ul key={key} className="list-disc ml-6 mb-6 space-y-1.5">
+        <ul key={`ul-${key}`} className="list-disc ml-6 mb-6 space-y-2">
           {listBuffer.map((item, i) => (
             <li key={i} className="text-muted-foreground text-lg leading-relaxed">
-              {parseBold(item.replace(/^[-*]\s+/, ''))}
+              {parseFormattedText(item.replace(/^[-*]\s+/, ''))}
             </li>
           ))}
         </ul>
       )
       listBuffer = []
     }
+    if (orderedListBuffer.length > 0) {
+      elements.push(
+        <ol key={`ol-${key}`} className="list-decimal ml-6 mb-6 space-y-2">
+          {orderedListBuffer.map((item, i) => (
+            <li key={i} className="text-muted-foreground text-lg leading-relaxed">
+              {parseFormattedText(item.replace(/^\d+\.\s+/, ''))}
+            </li>
+          ))}
+        </ol>
+      )
+      orderedListBuffer = []
+    }
   }
 
   lines.forEach((line, idx) => {
     const trimmed = line.trim()
-    if (!trimmed) {
-      flushList(`ul-${idx}`)
+
+    // Handle code blocks
+    if (trimmed.startsWith('```')) {
+      flushLists(`code-start-${idx}`)
+      if (inCodeBlock) {
+        // Close code block
+        elements.push(
+          <div key={`code-${idx}`} className="my-6 rounded-2xl overflow-hidden border border-border bg-card/90 shadow-md">
+            {codeBlockLanguage && (
+              <div className="px-4 py-2 bg-muted/60 border-b border-border text-xs font-mono text-muted-foreground flex justify-between items-center">
+                <span>{codeBlockLanguage}</span>
+                <span className="text-[10px] uppercase tracking-wider text-primary font-semibold">DevForDevs Code</span>
+              </div>
+            )}
+            <pre className="p-5 overflow-x-auto text-sm font-mono text-foreground leading-relaxed">
+              <code>{codeBlockLines.join('\n')}</code>
+            </pre>
+          </div>
+        )
+        inCodeBlock = false
+        codeBlockLanguage = ''
+        codeBlockLines = []
+      } else {
+        // Open code block
+        inCodeBlock = true
+        codeBlockLanguage = trimmed.replace(/^```/, '').trim()
+        codeBlockLines = []
+      }
       return
     }
-    if (/^#{1}\s/.test(trimmed)) {
-      flushList(`ul-${idx}`)
-      // Skip H1 — already rendered as blog title
-    } else if (/^#{3}\s/.test(trimmed)) {
-      flushList(`ul-${idx}`)
+
+    if (inCodeBlock) {
+      codeBlockLines.push(line)
+      return
+    }
+
+    if (!trimmed) {
+      flushLists(`blank-${idx}`)
+      return
+    }
+
+    // Horizontal Rule
+    if (trimmed === '---' || trimmed === '***' || trimmed === '___') {
+      flushLists(`hr-${idx}`)
+      elements.push(<hr key={`hr-${idx}`} className="my-10 border-border" />)
+      return
+    }
+
+    // Headings
+    if (/^####\s/.test(trimmed)) {
+      flushLists(`h4-${idx}`)
       elements.push(
-        <h3 key={idx} className="text-2xl font-bold text-foreground mt-10 mb-4">
-          {parseBold(trimmed.replace(/^#{3}\s/, ''))}
+        <h4 key={`h4-${idx}`} className="text-xl font-bold text-foreground mt-8 mb-3">
+          {parseFormattedText(trimmed.replace(/^####\s/, ''))}
+        </h4>
+      )
+    } else if (/^###\s/.test(trimmed)) {
+      flushLists(`h3-${idx}`)
+      elements.push(
+        <h3 key={`h3-${idx}`} className="text-2xl font-bold text-foreground mt-10 mb-4">
+          {parseFormattedText(trimmed.replace(/^###\s/, ''))}
         </h3>
       )
-    } else if (/^#{2}\s/.test(trimmed)) {
-      flushList(`ul-${idx}`)
+    } else if (/^##\s/.test(trimmed)) {
+      flushLists(`h2-${idx}`)
       elements.push(
-        <h2 key={idx} className="text-3xl font-extrabold text-foreground mt-12 mb-5 pb-3 border-b border-border">
-          {parseBold(trimmed.replace(/^#{2}\s/, ''))}
+        <h2 key={`h2-${idx}`} className="text-3xl font-extrabold text-foreground mt-14 mb-6 pb-3 border-b border-border">
+          {parseFormattedText(trimmed.replace(/^##\s/, ''))}
         </h2>
+      )
+    } else if (/^#\s/.test(trimmed)) {
+      // Skip top-level H1 as it is rendered in header
+      flushLists(`h1-${idx}`)
+    } else if (/^>\s/.test(trimmed)) {
+      // Blockquote
+      flushLists(`quote-${idx}`)
+      elements.push(
+        <blockquote key={`quote-${idx}`} className="border-l-4 border-primary pl-4 py-2 my-6 bg-primary/5 rounded-r-xl italic text-foreground text-lg">
+          {parseFormattedText(trimmed.replace(/^>\s/, ''))}
+        </blockquote>
       )
     } else if (/^[-*]\s/.test(trimmed)) {
       listBuffer.push(trimmed)
+    } else if (/^\d+\.\s/.test(trimmed)) {
+      orderedListBuffer.push(trimmed)
     } else {
-      flushList(`ul-${idx}`)
+      flushLists(`p-${idx}`)
       elements.push(
-        <p key={idx} className="text-muted-foreground text-lg leading-relaxed mb-5">
-          {parseBold(trimmed)}
+        <p key={`p-${idx}`} className="text-muted-foreground text-lg leading-relaxed mb-6">
+          {parseFormattedText(trimmed)}
         </p>
       )
     }
   })
-  flushList('ul-end')
-  return elements
-}
 
-function parseBold(text: string): React.ReactNode {
-  const parts = text.split(/\*\*([^*]+)\*\*/)
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <strong key={i} className="text-foreground font-semibold">
-        {part}
-      </strong>
-    ) : (
-      part
-    )
-  )
+  flushLists('end')
+  return elements
 }
 
 // ───────────────────────────────────────────────────────────────────────────────
