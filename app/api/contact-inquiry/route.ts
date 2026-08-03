@@ -1,0 +1,86 @@
+import { NextRequest, NextResponse } from 'next/server'
+import {
+  createContactInquiry,
+  getContactInquiries,
+  updateContactInquiryStatus,
+  deleteContactInquiry,
+} from '@/lib/inquiry-service'
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { name, email, phone, service, message } = body
+
+    if (!name || !email || !service || !message) {
+      return NextResponse.json(
+        { error: 'Please provide name, email, service, and message.' },
+        { status: 400 }
+      )
+    }
+
+    const result = await createContactInquiry({
+      name,
+      email,
+      phone,
+      service,
+      message,
+    })
+
+    if (!result.success) {
+      return NextResponse.json({ error: result.error || 'Failed to save inquiry' }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true, data: result.data }, { status: 201 })
+  } catch (error: any) {
+    return NextResponse.json({ error: error?.message || 'Internal Server Error' }, { status: 500 })
+  }
+}
+
+export async function GET() {
+  try {
+    const inquiries = await getContactInquiries()
+    return NextResponse.json({ success: true, data: inquiries })
+  } catch (error: any) {
+    return NextResponse.json({ error: error?.message || 'Internal Server Error' }, { status: 500 })
+  }
+}
+
+export async function PATCH(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { id, status, adminNotes } = body
+
+    if (!id || !status) {
+      return NextResponse.json({ error: 'Missing id or status' }, { status: 400 })
+    }
+
+    const result = await updateContactInquiryStatus(id, status, adminNotes)
+    if (!result.success) {
+      return NextResponse.json({ error: result.error }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true, data: result.data })
+  } catch (error: any) {
+    return NextResponse.json({ error: error?.message || 'Internal Server Error' }, { status: 500 })
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url)
+    const id = searchParams.get('id')
+
+    if (!id) {
+      return NextResponse.json({ error: 'Missing inquiry ID' }, { status: 400 })
+    }
+
+    const result = await deleteContactInquiry(id)
+    if (!result.success) {
+      return NextResponse.json({ error: result.error }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true })
+  } catch (error: any) {
+    return NextResponse.json({ error: error?.message || 'Internal Server Error' }, { status: 500 })
+  }
+}

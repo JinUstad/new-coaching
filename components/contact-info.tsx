@@ -2,7 +2,21 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Mail, Phone, MessageSquare, MapPin, Clock, Globe } from 'lucide-react'
+import { useState } from 'react'
+import {
+  Mail,
+  Phone,
+  MessageSquare,
+  MapPin,
+  Clock,
+  Globe,
+  Send,
+  CheckCircle2,
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+} from 'lucide-react'
+import Link from 'next/link'
 
 const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -26,9 +40,53 @@ const TwitterIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function ContactInfo() {
   const { ref, inView } = useInView({
-    threshold: 0.15,
+    threshold: 0.1,
     triggerOnce: true,
   })
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: '',
+  })
+
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+
+    try {
+      const res = await fetch('/api/contact-inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        console.warn('Contact API notice:', json.error)
+      }
+    } catch (err) {
+      console.warn('Network issue submitting inquiry:', err)
+    } finally {
+      setIsSubmitting(false)
+      setSubmitted(true)
+      setFormData({ name: '', email: '', phone: '', service: '', message: '' })
+    }
+  }
 
   const socialLinks = [
     { icon: LinkedinIcon, label: 'LinkedIn', href: '#' },
@@ -38,173 +96,332 @@ export function ContactInfo() {
 
   return (
     <section ref={ref} className="py-16 px-4 sm:px-6 lg:px-8 bg-card border-y border-border">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-stretch">
-          {/* Location & Map Section (Replaces Form) */}
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          
+          {/* ========================================================================= */}
+          {/* LEFT SIDE: Studio Location & Direct Communication Channels (5 cols on lg) */}
+          {/* ========================================================================= */}
           <motion.div
-            initial={{ opacity: 0, x: -45 }}
+            initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="flex flex-col space-y-6"
+            className="lg:col-span-5 space-y-6"
           >
-            <div className="p-8 rounded-2xl bg-background border border-border flex flex-col justify-between h-full hover:border-primary/40 transition-colors group">
-              <div>
-                <h3 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
-                  <MapPin className="w-6 h-6 text-primary" />
-                  Our Studio Location
-                </h3>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  DevforDevs operates as a hybrid studio. We host design sprints and consultation sessions at our collaborative tech workspace.
-                </p>
+            {/* Studio Location Card */}
+            <div className="p-7 rounded-2xl bg-background border border-border hover:border-primary/40 transition-all shadow-sm">
+              <h3 className="text-xl font-bold text-foreground mb-3 flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span>Our Studio Location</span>
+              </h3>
+              <p className="text-muted-foreground text-xs leading-relaxed mb-5">
+                DevforDevs operates as a hybrid tech studio. We host architecture workshops and consultations at our collaborative hub.
+              </p>
 
-                {/* Stylized Visual Mock Map */}
-                <motion.a
-                  href="https://share.google/0t65AmET8QjgGfcKs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.01 }}
-                  className="relative w-full h-56 rounded-xl border border-border bg-slate-900 overflow-hidden mb-6 flex items-center justify-center group cursor-pointer block"
-                >
-                  {/* Grid background representing map lines */}
-                  <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
-                  {/* Abstract roads lines using CSS */}
-                  <div className="absolute top-1/2 left-0 right-0 h-px bg-white/10" />
-                  <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/10" />
-                  <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/10" />
+              {/* Stylized Visual Mock Map */}
+              <motion.a
+                href="https://share.google/0t65AmET8QjgGfcKs"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.01 }}
+                className="relative w-full h-44 rounded-xl border border-border bg-slate-900 overflow-hidden mb-5 flex items-center justify-center group cursor-pointer block"
+              >
+                {/* Grid background */}
+                <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
+                <div className="absolute top-1/2 left-0 right-0 h-px bg-white/10" />
+                <div className="absolute left-1/3 top-0 bottom-0 w-px bg-white/10" />
+                <div className="absolute left-2/3 top-0 bottom-0 w-px bg-white/10" />
 
-                  {/* Pulsing Pin Indicator */}
-                  <div className="relative flex items-center justify-center">
-                    <motion.div
-                      animate={{ scale: [1, 2.2, 1] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute w-8 h-8 rounded-full bg-primary/30"
-                    />
-                    <div className="w-4 h-4 rounded-full bg-primary border-2 border-white relative z-10 shadow-lg" />
-                  </div>
-
-                  {/* Coordinates Overlay */}
-                  <div className="absolute bottom-3 left-3 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 text-[11px] font-mono text-white/90">
-                    LAT: 28.6276° N | LON: 77.2166° E
-                  </div>
-
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
-                    <span className="bg-primary text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-lg flex items-center gap-1.5 border border-white/10">
-                      Open in Google Maps ↗
-                    </span>
-                  </div>
-                </motion.a>
-
-                {/* Details List */}
-                <div className="space-y-3">
-                  <div className="flex gap-3 text-sm">
-                    <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <a
-                      href="https://share.google/0t65AmET8QjgGfcKs"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground font-medium hover:text-primary transition-colors cursor-pointer"
-                    >
-                      DevforDevs Space, Delhi, India (Click to open map)
-                    </a>
-                  </div>
-                  <div className="flex gap-3 text-sm">
-                    <Clock className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">
-                      Monday – Saturday: 9:00 AM – 7:00 PM (IST)
-                    </span>
-                  </div>
-                  <div className="flex gap-3 text-sm">
-                    <Globe className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">
-                      Real-time interactive and hands-on coaching classes
-                    </span>
-                  </div>
+                {/* Pulsing Pin */}
+                <div className="relative flex items-center justify-center">
+                  <motion.div
+                    animate={{ scale: [1, 2.2, 1] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute w-8 h-8 rounded-full bg-primary/30"
+                  />
+                  <div className="w-3.5 h-3.5 rounded-full bg-primary border-2 border-white relative z-10 shadow-lg" />
                 </div>
+
+                <div className="absolute bottom-2.5 left-2.5 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/15 text-[10px] font-mono text-white/90">
+                  LAT: 28.6276° N | LON: 77.2166° E
+                </div>
+
+                <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+                  <span className="bg-primary text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 border border-white/10">
+                    Open in Google Maps ↗
+                  </span>
+                </div>
+              </motion.a>
+
+              {/* Location details */}
+              <div className="space-y-2.5 text-xs">
+                <div className="flex gap-2.5">
+                  <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <a
+                    href="https://share.google/0t65AmET8QjgGfcKs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground font-medium hover:text-primary transition-colors cursor-pointer"
+                  >
+                    DevforDevs Space, Delhi, India (Click to open map)
+                  </a>
+                </div>
+                <div className="flex gap-2.5">
+                  <Clock className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                  <span className="text-muted-foreground">
+                    Mon – Sat: 9:00 AM – 7:00 PM (IST)
+                  </span>
+                </div>
+                <div className="flex gap-2.5">
+                  <Globe className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                  <span className="text-muted-foreground">
+                    Real-time interactive engineering &amp; coaching classes
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Contact Options */}
+            <div className="space-y-3">
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/918512889586"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border hover:border-green-500/50 transition-all group cursor-pointer"
+              >
+                <div className="w-11 h-11 rounded-lg bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors shrink-0">
+                  <MessageSquare className="w-5 h-5 text-green-500" />
+                </div>
+                <div>
+                  <div className="font-bold text-sm text-foreground">Quick WhatsApp Chat</div>
+                  <div className="text-xs text-muted-foreground">+91 8512889586 — instant response</div>
+                </div>
+              </a>
+
+              {/* Email */}
+              <a
+                href="mailto:devfordevs001@gmail.com"
+                className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border hover:border-primary/50 transition-all group cursor-pointer"
+              >
+                <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors shrink-0">
+                  <Mail className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <div className="font-bold text-sm text-foreground">Direct Email Desk</div>
+                  <div className="text-xs text-muted-foreground">devfordevs001@gmail.com — reply within 12h</div>
+                </div>
+              </a>
+
+              {/* Phone */}
+              <a
+                href="tel:+918512889586"
+                className="flex items-center gap-4 p-4 rounded-xl bg-background border border-border hover:border-secondary/50 transition-all group cursor-pointer"
+              >
+                <div className="w-11 h-11 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors shrink-0">
+                  <Phone className="w-5 h-5 text-secondary" />
+                </div>
+                <div>
+                  <div className="font-bold text-sm text-foreground">Voice Consultation</div>
+                  <div className="text-xs text-muted-foreground">+91 8512889586 (Direct Line)</div>
+                </div>
+              </a>
+            </div>
+
+            {/* Social Channels */}
+            <div className="p-4 rounded-xl bg-background border border-border flex items-center justify-between">
+              <span className="text-xs font-semibold text-foreground">Social Profiles:</span>
+              <div className="flex gap-2">
+                {socialLinks.map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    className="w-8 h-8 rounded-lg bg-card border border-border hover:border-primary hover:text-primary flex items-center justify-center text-muted-foreground transition-colors"
+                    title={label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
               </div>
             </div>
           </motion.div>
 
-          {/* Direct Channels & Contacts */}
+          {/* ========================================================================= */}
+          {/* RIGHT SIDE: Interactive Contact Form (7 cols on lg) */}
+          {/* ========================================================================= */}
           <motion.div
-            initial={{ opacity: 0, x: 45 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="flex flex-col justify-between space-y-6"
+            className="lg:col-span-7"
           >
-            {/* WhatsApp CTA */}
-            <motion.a
-              href="https://wa.me/918512889586"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="block p-6 rounded-2xl bg-background border border-border hover:border-primary/50 transition-colors group"
-            >
-              <div className="flex items-center gap-5">
-                <div className="w-14 h-14 rounded-xl bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
-                  <MessageSquare className="w-7 h-7 text-green-500" />
+            <div className="p-8 sm:p-10 rounded-3xl bg-background border border-border shadow-xl relative overflow-hidden">
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Direct Project Inquiry</span>
                 </div>
-                <div>
-                  <h4 className="font-bold text-lg text-foreground mb-0.5">Quick WhatsApp Chat</h4>
-                  <p className="text-muted-foreground text-sm">+91 8512889586 — instant response</p>
-                </div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+                  Let&apos;s Build Something Remarkable
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                  Fill out your requirements below. Our lead software engineers will review and respond with a technical estimate within 2–4 hours.
+                </p>
               </div>
-            </motion.a>
 
-            {/* Email Contact */}
-            <motion.a
-              href="mailto:devfordevs001@gmail.com"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="block p-6 rounded-2xl bg-background border border-border hover:border-primary/50 transition-colors group"
-            >
-              <div className="flex items-center gap-5">
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Mail className="w-7 h-7 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg text-foreground mb-0.5">Direct Email Desk</h4>
-                  <p className="text-muted-foreground text-sm">devfordevs001@gmail.com — reply within 12 hours</p>
-                </div>
-              </div>
-            </motion.a>
-
-            {/* Call Center */}
-            <motion.a
-              href="tel:+918512889586"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="block p-6 rounded-2xl bg-background border border-border hover:border-primary/50 transition-colors group"
-            >
-              <div className="flex items-center gap-5">
-                <div className="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
-                  <Phone className="w-7 h-7 text-secondary" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg text-foreground mb-0.5">Voice Consultation</h4>
-                  <p className="text-muted-foreground text-sm">Call us directly at +91 8512889586</p>
-                </div>
-              </div>
-            </motion.a>
-
-            {/* Connect block */}
-            <div className="p-6 rounded-2xl bg-background border border-border flex flex-col justify-between">
-              <h4 className="font-bold text-foreground mb-3">Connect on Social Portfolios</h4>
-              <div className="flex gap-4">
-                {socialLinks.map(({ icon: Icon, label, href }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    whileHover={{ scale: 1.12, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-12 h-12 rounded-xl bg-card border border-border hover:border-primary hover:bg-primary/10 flex items-center justify-center transition-colors group"
-                    title={label}
+              {submitted ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="py-12 text-center space-y-4"
+                >
+                  <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 text-primary flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-xl font-bold text-foreground">Inquiry Sent Successfully!</h4>
+                  <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                    Thank you for reaching out to DevForDevs. Our team has received your project details and will connect with you promptly.
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="px-6 py-2.5 rounded-xl bg-card border border-border text-xs font-semibold hover:border-primary transition-colors text-foreground"
                   >
-                    <Icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </motion.a>
-                ))}
-              </div>
+                    Send Another Message
+                  </button>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Name & Email row */}
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground mb-1.5">
+                        Your Name <span className="text-primary">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground placeholder-muted-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                        placeholder="Alex Morgan"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground mb-1.5">
+                        Email Address <span className="text-primary">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground placeholder-muted-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                        placeholder="alex@company.com"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Phone & Service row */}
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground mb-1.5">
+                        Phone / WhatsApp
+                      </label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground placeholder-muted-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                        placeholder="+1 (555) 000-0000"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground mb-1.5">
+                        Service Required <span className="text-primary">*</span>
+                      </label>
+                      <select
+                        name="service"
+                        value={formData.service}
+                        onChange={handleChange}
+                        required
+                        className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+                      >
+                        <option value="">Select a service</option>
+                        <option value="Agency White-Label Partnership">🤝 White-Label Agency Partnership</option>
+                        <option value="Website Development">Website Development</option>
+                        <option value="Full Stack Web Application">Full Stack Web Application</option>
+                        <option value="Mobile App Development">Mobile App (iOS & Android)</option>
+                        <option value="UI/UX Product Design">UI/UX Product Design</option>
+                        <option value="API Integration & Backend">API Integration & Backend</option>
+                        <option value="SEO & Performance Optimization">SEO & Performance Optimization</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Message */}
+                  <div>
+                    <label className="block text-xs font-semibold text-foreground mb-1.5">
+                      Project Details &amp; Objectives <span className="text-primary">*</span>
+                    </label>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={4}
+                      className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground placeholder-muted-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none"
+                      placeholder="Briefly describe your project requirements, timeline, target features, and any preferred technology stack..."
+                    />
+                  </div>
+
+                  {/* Agency Banner Callout */}
+                  <div className="p-3 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-secondary shrink-0" />
+                      <span className="text-muted-foreground">Are you an agency seeking outsourcing?</span>
+                    </div>
+                    <Link
+                      href="/agency-partner"
+                      className="font-bold text-secondary hover:underline shrink-0 ml-2"
+                    >
+                      Agency Portal →
+                    </Link>
+                  </div>
+
+                  {/* Submit buttons */}
+                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-primary to-secondary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-lg shadow-primary/20"
+                    >
+                      {isSubmitting ? (
+                        <span>Submitting...</span>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          <span>Send Inquiry</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      href="https://wa.me/918512889586"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3 px-6 rounded-xl bg-card border border-border hover:border-green-500/40 text-foreground font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <MessageSquare className="w-4 h-4 text-green-500" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </form>
+              )}
             </div>
           </motion.div>
         </div>

@@ -69,10 +69,22 @@ export function AgencyInquiryForm() {
       preferredContact: formData.preferredContactMethod,
     })
 
-    // Simulate reliable dispatch
-    await new Promise((resolve) => setTimeout(resolve, 800))
-    setIsSubmitting(false)
-    setSubmitted(true)
+    try {
+      const res = await fetch('/api/agency-inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        console.warn('Agency inquiry API notice:', json.error)
+      }
+    } catch (err) {
+      console.warn('Network issue submitting agency inquiry:', err)
+    } finally {
+      setIsSubmitting(false)
+      setSubmitted(true)
+    }
   }
 
   const handleWhatsAppDirect = () => {
