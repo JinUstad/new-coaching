@@ -62,8 +62,47 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     notFound()
   }
 
+  const siteUrl = 'https://www.devfordevs.in'
+
+  const caseStudySchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: cs.title,
+    description: cs.summary,
+    author: {
+      '@type': 'Organization',
+      name: 'DevForDevs',
+      url: siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'DevForDevs',
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/logo-image.jpg` },
+    },
+    mainEntityOfPage: `${siteUrl}/case-studies/${cs.slug}`,
+    keywords: (cs.technologies || []).join(', '),
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Case Studies', item: `${siteUrl}/case-studies` },
+      { '@type': 'ListItem', position: 3, name: cs.title, item: `${siteUrl}/case-studies/${cs.slug}` },
+    ],
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Navbar />
 
       {/* HERO BANNER */}

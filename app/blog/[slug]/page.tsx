@@ -276,7 +276,7 @@ export default async function BlogPostPage({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: blog.title,
-    image: [blog.featured_image?.startsWith('http') ? blog.featured_image : `${siteUrl}${blog.featured_image || ''}`],
+    image: [blog.featured_image && blog.featured_image.startsWith('http') ? blog.featured_image : `${siteUrl}/logo-image.jpg`],
     datePublished: blog.published_at ?? blog.created_at,
     dateModified: blog.updated_at ?? blog.created_at,
     author: { '@type': 'Organization', name: blog.author, url: siteUrl },

@@ -66,8 +66,43 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
     notFound()
   }
 
+  const siteUrl = 'https://www.devfordevs.in'
+
+  const projectSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    headline: project.tagline || project.title,
+    description: project.fullDescription || project.description,
+    author: {
+      '@type': 'Organization',
+      name: 'DevForDevs',
+      url: siteUrl,
+    },
+    url: `${siteUrl}/portfolio/${project.slug}`,
+    keywords: (project.technologies || []).join(', '),
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${siteUrl}/portfolio` },
+      { '@type': 'ListItem', position: 3, name: project.title, item: `${siteUrl}/portfolio/${project.slug}` },
+    ],
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Navbar />
 
       {/* HERO BANNER */}

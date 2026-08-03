@@ -79,8 +79,64 @@ export const metadata: Metadata = {
   },
 }
 export default function CoursesPage() {
+  const siteUrl = 'https://www.devfordevs.in'
+
+  const courseListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: [
+      {
+        '@type': 'Course',
+        name: 'Full Stack MERN & Next.js Development',
+        description: 'Complete hands-on course covering MongoDB, Express.js, React.js, Node.js, Next.js, and TypeScript with real-world industry projects.',
+        provider: {
+          '@type': 'Organization',
+          name: 'DevForDevs',
+          url: siteUrl,
+        },
+      },
+      {
+        '@type': 'Course',
+        name: 'React.js & Modern Frontend Architecture',
+        description: 'Master modern React, state management with Redux/Zustand, Tailwind CSS, performance optimization, and SSR.',
+        provider: {
+          '@type': 'Organization',
+          name: 'DevForDevs',
+          url: siteUrl,
+        },
+      },
+      {
+        '@type': 'Course',
+        name: 'Mobile App Development with React Native',
+        description: 'Build cross-platform iOS and Android applications with React Native, Expo, offline storage, and push notifications.',
+        provider: {
+          '@type': 'Organization',
+          name: 'DevForDevs',
+          url: siteUrl,
+        },
+      },
+    ],
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: `${siteUrl}/courses` },
+    ],
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Navbar />
       <div className="flex-grow">
         <CoursesHero />

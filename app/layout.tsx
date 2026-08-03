@@ -160,32 +160,43 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              "@id": "https://www.devfordevs.in/#organization",
-              name: "DevForDevs",
-              url: "https://www.devfordevs.in",
-              logo: "https://www.devfordevs.in/logo.png",
-              image: "https://www.devfordevs.in/favicon-icon.png",
-              description:
-                "DevForDevs is a Website Development Company providing Web Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training.",
-              email: "devfordevs001@gmail.com",
-              telephone: "+91-8512889586",
-
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Rafikabad Colony Dasna Ghaziabad Uttar Pradesh",
-                addressLocality: "Ghaziabad",
-                addressRegion: "Uttar Pradesh",
-                postalCode: "201001",
-                addressCountry: "IN",
-              },
-
-              // sameAs: [
-              //   "https://www.facebook.com/yourpage",
-              //   "https://www.instagram.com/yourpage",
-              //   "https://www.linkedin.com/company/yourcompany",
-              //   "https://www.youtube.com/@yourchannel"
-              // ],
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.devfordevs.in/#organization",
+                  name: "DevForDevs",
+                  url: "https://www.devfordevs.in",
+                  logo: "https://www.devfordevs.in/logo-image.jpg",
+                  image: "https://www.devfordevs.in/favicon-icon.png",
+                  description:
+                    "DevForDevs is a Website Development Company providing Web Development, Mobile App Development, School ERP, UI/UX Design, SEO Services and IT Training.",
+                  email: "devfordevs001@gmail.com",
+                  telephone: "+91-8512889586",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Rafikabad Colony Dasna Ghaziabad Uttar Pradesh",
+                    addressLocality: "Ghaziabad",
+                    addressRegion: "Uttar Pradesh",
+                    postalCode: "201001",
+                    addressCountry: "IN",
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.devfordevs.in/#website",
+                  url: "https://www.devfordevs.in",
+                  name: "DevForDevs",
+                  description: "Website Development Company, App Development & IT Training Institute",
+                  publisher: {
+                    "@id": "https://www.devfordevs.in/#organization",
+                  },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: "https://www.devfordevs.in/blog?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+              ],
             }),
           }}
         />

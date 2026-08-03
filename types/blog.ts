@@ -9,8 +9,8 @@ export interface Blog {
   keywords: string[]
   category: string
   tags: string[]
-  featured_image: string
-  image_prompt: string
+  featured_image?: string
+  image_prompt?: string
   author: string
   reading_time: number
   status?: 'draft' | 'published' | 'archived'
@@ -30,7 +30,7 @@ export interface BlogSummary {
   excerpt: string
   category: string
   tags: string[]
-  featured_image: string
+  featured_image?: string
   author: string
   reading_time: number
   status?: string

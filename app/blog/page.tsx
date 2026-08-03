@@ -8,7 +8,26 @@ import { formatDate } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Blog & Technical Articles | DevForDevs',
-  description: 'Explore the latest articles, tutorials, and insights on Website Development, Mobile App Development, Next.js, and Software Engineering.',
+  description: 'Explore the latest articles, tutorials, and insights on Website Development, Mobile App Development, Next.js, AI, and Software Engineering by DevForDevs.',
+  keywords: [
+    'Web Development Blog',
+    'Next.js Tutorials',
+    'React 19 Guides',
+    'Mobile App Development Articles',
+    'Software Architecture',
+    'Full Stack Guides',
+    'DevForDevs'
+  ],
+  alternates: {
+    canonical: 'https://www.devfordevs.in/blog',
+  },
+  openGraph: {
+    title: 'Blog & Technical Articles | DevForDevs',
+    description: 'Explore the latest articles, tutorials, and insights on Website Development, Mobile App Development, Next.js, AI, and Software Engineering.',
+    url: 'https://www.devfordevs.in/blog',
+    type: 'website',
+    images: ['/logo-image.jpg'],
+  },
 }
 
 // Ensure the page is dynamically rendered to reflect database changes and URL search queries
@@ -48,9 +67,40 @@ export default async function BlogPage({
   const paginatedBlogs = filteredBlogs.slice((page - 1) * itemsPerPage, page * itemsPerPage)
 
   const uniqueCategories = Array.from(new Set(allBlogs.map(b => b.category)))
+  const siteUrl = 'https://www.devfordevs.in'
+
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'DevForDevs Technical Blog & Tutorials',
+    description: 'Explore software development tutorials, web architectures, and engineering articles.',
+    url: `${siteUrl}/blog`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'DevForDevs',
+      url: siteUrl,
+    },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+    ],
+  }
 
   return (
     <main className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Navbar />
 
       {/* Hero Section */}
