@@ -6,6 +6,7 @@ import { Footer } from '@/components/footer'
 import { Calendar, Clock, ChevronRight, ExternalLink } from 'lucide-react'
 import { getBlogBySlug, getAllBlogs, getRelatedBlogs } from '@/lib/blog-service'
 import { formatDate } from '@/lib/utils'
+import { BlogFeaturedImage } from '@/components/blog-featured-image'
 
 export const revalidate = 3600
 
@@ -273,7 +274,7 @@ export default async function BlogPostPage({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: blog.title,
-    image: [`${siteUrl}${blog.featured_image}`],
+    image: [blog.featured_image?.startsWith('http') ? blog.featured_image : `${siteUrl}${blog.featured_image || ''}`],
     datePublished: blog.published_at ?? blog.created_at,
     dateModified: blog.updated_at ?? blog.created_at,
     author: { '@type': 'Organization', name: blog.author, url: siteUrl },
@@ -380,15 +381,16 @@ export default async function BlogPostPage({
           </header>
 
           {/* Featured Image */}
-          {blog.featured_image && (
-            <div className="mb-12 w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-border bg-card flex items-center justify-center">
-              <img 
-                src={blog.featured_image.startsWith('/images/') ? `https://placehold.co/1200x630/1a1a2e/ffffff?text=${encodeURIComponent(blog.title.substring(0, 40))}` : blog.featured_image} 
-                alt={blog.title} 
-                className="w-full h-full object-cover" 
-              />
-            </div>
-          )}
+          <div className="mb-12">
+            <BlogFeaturedImage
+              src={blog.featured_image}
+              alt={blog.title}
+              title={blog.title}
+              category={blog.category}
+              priority={true}
+              aspectRatio="hero"
+            />
+          </div>
 
           {/* Article Body */}
           <div className="prose-container">
@@ -435,13 +437,24 @@ export default async function BlogPostPage({
               <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-8">Related Articles</h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {relatedBlogs.map((post) => (
-                  <Link href={`/blog/${post.slug}`} key={post.id} className="group block bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-primary/10 text-primary mb-4 inline-block">
-                      {post.category}
-                    </span>
-                    <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
-                      {post.title}
-                    </h3>
+                  <Link href={`/blog/${post.slug}`} key={post.id} className="group flex flex-col bg-card border border-border rounded-2xl p-5 hover:border-primary/50 hover:shadow-xl transition-all overflow-hidden">
+                    <div className="mb-4 rounded-xl overflow-hidden">
+                      <BlogFeaturedImage
+                        src={post.featured_image}
+                        alt={post.title}
+                        title={post.title}
+                        category={post.category}
+                        aspectRatio="card"
+                      />
+                    </div>
+                    <div className="flex-grow">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-primary/10 text-primary mb-3 inline-block">
+                        {post.category}
+                      </span>
+                      <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
+                        {post.title}
+                      </h3>
+                    </div>
                     <div className="text-xs text-muted-foreground flex items-center gap-1.5 mt-auto pt-4 border-t border-border/50">
                       <Clock className="w-3.5 h-3.5" />
                       {post.reading_time} min read

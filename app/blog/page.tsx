@@ -5,6 +5,7 @@ import { Footer } from '@/components/footer'
 import { Calendar, Clock, ArrowRight, Search } from 'lucide-react'
 import { getAllBlogs } from '@/lib/blog-service'
 import { formatDate } from '@/lib/utils'
+import { BlogFeaturedImage } from '@/components/blog-featured-image'
 
 export const metadata: Metadata = {
   title: 'Blog & Technical Articles | DevForDevs',
@@ -105,10 +106,18 @@ export default async function BlogPage({
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {paginatedBlogs.map(blog => (
               <Link key={blog.id} href={`/blog/${blog.slug}`} className="group relative rounded-2xl bg-card border border-border p-6 flex flex-col justify-between transition-all hover:shadow-xl hover:border-primary/50 overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-primary/5 to-transparent opacity-40 z-0" />
-                
+                <div className="relative z-10 mb-4 rounded-xl overflow-hidden">
+                  <BlogFeaturedImage
+                    src={blog.featured_image}
+                    alt={blog.title}
+                    title={blog.title}
+                    category={blog.category}
+                    aspectRatio="card"
+                  />
+                </div>
+
                 <div className="relative z-10 flex-grow">
-                  <div className="flex justify-between items-center mb-5">
+                  <div className="flex justify-between items-center mb-4">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-background border border-border text-primary">
                       {blog.category}
                     </span>

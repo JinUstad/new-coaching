@@ -9,7 +9,7 @@ const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey)
 async function main() {
   const { data, error } = await supabaseAdmin
     .from('blogs')
-    .select('id, title, slug, published_at, category, created_at')
+    .select('id, title, slug, published_at, category, featured_image')
     .order('published_at', { ascending: false })
 
   if (error) {
@@ -19,7 +19,9 @@ async function main() {
 
   console.log(`Total blogs: ${data.length}`)
   data.forEach((b, i) => {
-    console.log(`${i + 1}. [ID: ${b.id}] (${b.published_at}) [${b.category}] ${b.title} (slug: ${b.slug})`)
+    console.log(`${i + 1}. [${b.category}] ${b.title}`)
+    console.log(`   slug: ${b.slug}`)
+    console.log(`   featured_image: ${b.featured_image}\n`)
   })
 }
 
