@@ -144,6 +144,29 @@ export function Services() {
             )
           })}
         </motion.div>
+
+        {/* Agency White-Label Callout Banner */}
+        <div className="mt-12 p-6 rounded-2xl bg-card border border-secondary/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-secondary/10 border border-secondary/20 text-secondary flex items-center justify-center shrink-0">
+              <Code2 className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-foreground">
+                Digital &amp; Marketing Agencies: Outsource Technical Execution
+              </div>
+              <div className="text-xs text-muted-foreground">
+                All development services are available under 100% white-label delivery with strict NDA protection.
+              </div>
+            </div>
+          </div>
+          <a
+            href="/agency-partner"
+            className="px-5 py-2.5 bg-secondary text-secondary-foreground rounded-xl text-xs font-bold hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
+          >
+            Agency Partnership →
+          </a>
+        </div>
       </div>
     </section>
   )

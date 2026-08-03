@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Briefcase, Code, Heart, Play, Mail, ArrowUp, Phone } from 'lucide-react'
+import { Mail, ArrowUp, Phone, ShieldCheck } from 'lucide-react'
 
 export function Footer() {
   const scrollToTop = () => {
@@ -11,22 +11,22 @@ export function Footer() {
 
   const footerLinks = {
     Services: [
-      'Website Development',
-      'Full Stack Development',
-      'Mobile Apps',
-      'UI/UX Design',
+      { name: 'Website Development', href: '/services' },
+      { name: 'Full Stack Development', href: '/services' },
+      { name: 'Mobile Apps', href: '/services' },
+      { name: 'UI/UX Design', href: '/services' },
+    ],
+    Agencies: [
+      { name: 'Agency Partnership', href: '/agency-partner' },
+      { name: 'White-Label Web Dev', href: '/agency-partner#services' },
+      { name: 'Engagement Models', href: '/agency-partner#engagement-models' },
+      { name: 'How It Works (5-Steps)', href: '/agency-partner#how-it-works' },
     ],
     Resources: [
-      'Blog',
-      'Portfolio',
-      'Case Studies',
-      'FAQ',
-    ],
-    Social: [
-      'LinkedIn',
-      'GitHub',
-      'Instagram',
-      'YouTube',
+      { name: 'Blog', href: '/blog' },
+      { name: 'Portfolio', href: '/portfolio' },
+      { name: 'Case Studies', href: '/case-studies' },
+      { name: 'Courses', href: '/courses' },
     ],
   }
 
@@ -34,21 +34,26 @@ export function Footer() {
     <footer className="bg-card border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-16">
-          <div className="grid md:grid-cols-5 gap-12 mb-12">
+          <div className="grid md:grid-cols-5 gap-10 mb-12">
             {/* Logo & Description */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
+              className="md:col-span-2"
             >
               <div className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4">
                 DevforDevs
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Building digital experiences that drive results. Full-stack development,
-                design, and digital marketing solutions.
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                High-performance full-stack web and app engineering for direct businesses and
+                trusted white-label offshore development partner for digital &amp; marketing agencies worldwide.
               </p>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-xs font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>100% White-Label &bull; NDA Friendly</span>
+              </div>
             </motion.div>
 
             {/* Services Links */}
@@ -61,10 +66,34 @@ export function Footer() {
               <h4 className="font-semibold text-foreground mb-4">Services</h4>
               <ul className="space-y-2">
                 {footerLinks.Services.map((item) => (
-                  <li key={item}>
-                    <Link href="/services">
+                  <li key={item.name}>
+                    <Link href={item.href}>
                       <span className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer">
-                        {item}
+                        {item.name}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* Agency Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="font-semibold text-foreground mb-4 flex items-center gap-1.5">
+                <span>For Agencies</span>
+                <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+              </h4>
+              <ul className="space-y-2">
+                {footerLinks.Agencies.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.href}>
+                      <span className="text-muted-foreground hover:text-secondary transition-colors text-sm cursor-pointer">
+                        {item.name}
                       </span>
                     </Link>
                   </li>
@@ -81,58 +110,40 @@ export function Footer() {
             >
               <h4 className="font-semibold text-foreground mb-4">Resources</h4>
               <ul className="space-y-2">
-                {footerLinks.Resources.map((item) => {
-                  let href = '/blog'
-                  if (item === 'FAQ') href = '/about#faq'
-                  if (item === 'Case Studies') href = '/case-studies'
-                  if (item === 'Portfolio') href = '/portfolio'
-                  return (
-                    <li key={item}>
-                      <Link href={href}>
-                        <span className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer">
-                          {item}
-                        </span>
-                      </Link>
-                    </li>
-                  )
-                })}
+                {footerLinks.Resources.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.href}>
+                      <span className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer">
+                        {item.name}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </motion.div>
+          </div>
 
-            {/* Contact & Experience */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="md:col-span-1"
-            >
-              <h4 className="font-semibold text-foreground mb-4">Contact</h4>
-              <div className="flex flex-col gap-3">
-                <a
-                  href="tel:+918512889586"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm flex items-center gap-2"
-                >
-                  <Phone className="w-4 h-4 text-primary shrink-0" />
-                  <span>+91 8512889586</span>
-                </a>
-                <a
-                  href="mailto:devfordevs001@gmail.com"
-                  className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group/link"
-                >
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover/link:bg-primary group-hover/link:text-primary-foreground transition-all">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <span>devfordevs001@gmail.com</span>
-                </a>
-                <div className="mt-2 text-xs text-muted-foreground border-t border-border/60 pt-3">
-                  <div className="font-semibold text-foreground mb-1">Our Experience</div>
-                  <p className="leading-relaxed">
-                    5+ years of delivering high-performance full-stack web applications, custom UI/UX design, and hands-on developer training.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+          {/* Contact Bar */}
+          <div className="py-6 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href="tel:+918512889586"
+                className="hover:text-primary transition-colors flex items-center gap-1.5"
+              >
+                <Phone className="w-3.5 h-3.5 text-primary" />
+                <span>+91 8512889586</span>
+              </a>
+              <a
+                href="mailto:devfordevs001@gmail.com"
+                className="hover:text-primary transition-colors flex items-center gap-1.5"
+              >
+                <Mail className="w-3.5 h-3.5 text-primary" />
+                <span>devfordevs001@gmail.com</span>
+              </a>
+            </div>
+            <div>
+              <span>India-based engineering team collaborating globally across USA, UK, UAE &amp; Europe</span>
+            </div>
           </div>
 
           {/* Divider */}
@@ -153,7 +164,7 @@ export function Footer() {
               viewport={{ once: true }}
               className="text-muted-foreground text-sm"
             >
-              © 2026 DevforDevs. All Rights Reserved.
+              &copy; 2026 DevforDevs. All Rights Reserved.
             </motion.p>
 
             {/* Back to Top Button */}

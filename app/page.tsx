@@ -3,6 +3,7 @@ import { Hero } from '@/components/hero'
 import { About } from '@/components/about'
 import { Services } from '@/components/services'
 import { Statistics } from '@/components/statistics'
+import { AgencyBridgeSection } from '@/components/agency-bridge-section'
 import { WhyChooseMe } from '@/components/why-choose-me'
 import { Courses } from '@/components/courses'
 import { PromptSpecialClass } from '@/components/prompt-special-class'
@@ -22,6 +23,7 @@ export default async function Home() {
       <PromptSpecialClass />
       <Services />
       <Statistics />
+      <AgencyBridgeSection />
       <WhyChooseMe />
       <Courses />
       <LatestBlogs blogs={recentBlogs} />

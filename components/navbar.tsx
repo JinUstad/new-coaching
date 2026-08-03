@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react'
 import { ServicesDropdown } from '@/components/services-dropdown'
 import { OUR_SERVICES, FIXES_BY_AREA } from '@/lib/services-data'
+import { trackEvent } from '@/lib/analytics'
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -78,12 +79,13 @@ export function Navbar() {
 
   const menuItems = [
     { name: 'Home', href: isHome ? '#home' : '/' },
-    { name: 'About', href: '/about' },
     { name: 'Services', href: '/services', hasDropdown: true },
     { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Agency Partner', href: '/agency-partner', isPartner: true },
     { name: 'Case Studies', href: '/case-studies' },
     { name: 'Courses', href: '/courses' },
     { name: 'Blog', href: '/blog' },
+    { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ]
 
@@ -97,18 +99,18 @@ export function Navbar() {
         scrolled ? 'bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-lg border-b border-border/50' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent cursor-pointer"
+            className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent cursor-pointer shrink-0"
           >
             <Link href="/" title="DevforDevs Homepage">DevforDevs</Link>
           </motion.div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-7">
             {menuItems.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -145,11 +147,37 @@ export function Navbar() {
                 )
               }
 
+              if (item.isPartner) {
+                const isActive = pathname === '/agency-partner'
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    title="White-Label Development Partner for Agencies"
+                    onClick={() => trackEvent('agency_partner_click', { source: 'navbar_desktop' })}
+                    className="relative group"
+                  >
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                        isActive
+                          ? 'bg-secondary text-secondary-foreground shadow-sm ring-1 ring-secondary/50'
+                          : 'bg-secondary/10 text-secondary border border-secondary/30 hover:bg-secondary/20 hover:border-secondary/50'
+                      }`}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+                      Agency Partner
+                    </span>
+                  </Link>
+                )
+              }
+
               return (
                 <Link key={item.name} href={item.href} title={item.name}>
                   <motion.span
                     whileHover={{ color: '#2563eb' }}
-                    className="text-foreground hover:text-primary transition-colors text-sm font-medium cursor-pointer"
+                    className={`transition-colors text-sm font-medium cursor-pointer ${
+                      pathname === item.href ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
+                    }`}
                   >
                     {item.name}
                   </motion.span>
@@ -159,22 +187,26 @@ export function Navbar() {
           </div>
 
           {/* Controls - Desktop */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-lg border border-border hover:border-primary/50 bg-background text-muted-foreground hover:text-primary transition-all flex items-center justify-center shrink-0 cursor-pointer"
+              className="p-2 rounded-lg border border-border hover:border-primary/50 bg-background text-muted-foreground hover:text-primary transition-all flex items-center justify-center shrink-0 cursor-pointer"
               aria-label="Toggle Theme"
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
             {/* CTA Button */}
-            <Link href="/contact" title="Get in touch with DevforDevs">
+            <Link
+              href="/contact"
+              title="Get in touch with DevforDevs"
+              onClick={() => trackEvent('start_project_click', { source: 'navbar_desktop' })}
+            >
               <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium hover:shadow-lg transition-shadow cursor-pointer block text-sm"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className="px-5 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-shadow cursor-pointer block text-xs tracking-wide"
               >
                 Let&apos;s Work Together
               </motion.div>
@@ -182,7 +214,7 @@ export function Navbar() {
           </div>
 
           {/* Controls - Mobile Row */}
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-3 lg:hidden">
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -207,7 +239,7 @@ export function Navbar() {
         <AnimatePresence>
           {isServicesOpen && (
             <div
-              className="hidden md:flex absolute top-[calc(100%-8px)] left-0 right-0 z-50 justify-center px-4"
+              className="hidden lg:flex absolute top-[calc(100%-8px)] left-0 right-0 z-50 justify-center px-4"
               onMouseEnter={handleMouseEnterServices}
               onMouseLeave={handleMouseLeaveServices}
             >
@@ -222,7 +254,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden pb-6 border-t border-border bg-background/95 backdrop-blur-md max-h-[85vh] overflow-y-auto"
+            className="lg:hidden pb-6 border-t border-border bg-background/95 backdrop-blur-md max-h-[85vh] overflow-y-auto"
           >
             <div className="flex flex-col gap-3 pt-4">
               {menuItems.map((item) => {
@@ -304,6 +336,30 @@ export function Navbar() {
                   )
                 }
 
+                if (item.isPartner) {
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => {
+                        setIsOpen(false)
+                        trackEvent('agency_partner_click', { source: 'navbar_mobile' })
+                      }}
+                      title="White-Label Development Partner for Agencies"
+                    >
+                      <div className="flex items-center justify-between py-2.5 px-3 rounded-xl bg-secondary/10 border border-secondary/30 text-secondary my-1">
+                        <span className="text-sm font-bold flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                          Agency Partner
+                        </span>
+                        <span className="text-[11px] uppercase tracking-wider font-semibold opacity-80">
+                          White-Label
+                        </span>
+                      </div>
+                    </Link>
+                  )
+                }
+
                 return (
                   <Link
                     key={item.name}
@@ -317,11 +373,17 @@ export function Navbar() {
                   </Link>
                 )
               })}
-              <Link href="/contact" title="Contact Us">
+              <Link
+                href="/contact"
+                title="Contact Us"
+                onClick={() => {
+                  setIsOpen(false)
+                  trackEvent('start_project_click', { source: 'navbar_mobile' })
+                }}
+              >
                 <motion.div
                   whileTap={{ scale: 0.95 }}
-                  className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium text-center cursor-pointer block text-sm mt-3"
-                  onClick={() => setIsOpen(false)}
+                  className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold text-center cursor-pointer block text-sm mt-3"
                 >
                   Let&apos;s Work Together
                 </motion.div>

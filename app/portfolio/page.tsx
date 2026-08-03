@@ -290,17 +290,24 @@ export default function PortfolioPage() {
         <div className="max-w-4xl mx-auto p-10 sm:p-14 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 text-white shadow-2xl relative overflow-hidden">
           <div className="relative z-10">
             <h2 className="text-2xl sm:text-4xl font-extrabold mb-4 leading-tight">
-              Ready to Build Your Custom Software Solution?
+              Have a Similar Project in Mind?
             </h2>
             <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-              Whether you need an esports tournament engine, SaaS dashboard, or cross-platform mobile app, our team is ready.
+              Whether you are a direct business building your own platform, or an agency looking to outsource development for your client, we deliver world-class engineering.
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg hover:scale-105 transition-transform text-sm"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-white font-bold shadow-lg hover:shadow-primary/20 hover:scale-105 transition-all text-sm"
               >
-                <span>Start Your Project</span>
+                <span>Start Direct Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/agency-partner"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-secondary text-secondary-foreground font-bold shadow-lg hover:opacity-95 hover:scale-105 transition-all text-sm"
+              >
+                <span>Agency White-Label Outsourcing</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

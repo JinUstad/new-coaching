@@ -319,14 +319,21 @@ export default function CaseStudiesPage() {
               Have a Technical Challenge or Project in Mind?
             </h2>
             <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-              Let&apos;s build your next high-performance web platform or resolve your critical software bottlenecks.
+              Whether you are an enterprise scaling internal systems or an agency looking for reliable white-label development, we engineer verifiable outcomes.
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg hover:scale-105 transition-transform text-sm"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-white font-bold shadow-lg hover:shadow-primary/20 hover:scale-105 transition-all text-sm"
               >
-                <span>Start Your Project</span>
+                <span>Start Direct Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/agency-partner"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-secondary text-secondary-foreground font-bold shadow-lg hover:opacity-95 hover:scale-105 transition-all text-sm"
+              >
+                <span>Outsource For Your Agency</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

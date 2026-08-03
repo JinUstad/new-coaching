@@ -207,7 +207,9 @@ export default function RootLayout({
         <FloatingContact />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
-      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
     </html>
   )
 }

@@ -134,6 +134,7 @@ export function Contact() {
                   className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 >
                   <option value="">Select a service</option>
+                  <option value="agency-whitelabel">🤝 White-Label Agency Partnership / Outsourcing</option>
                   <option value="website">Website Development</option>
                   <option value="fullstack">Full Stack Development</option>
                   <option value="mobile">Mobile App Development</option>
@@ -143,6 +144,17 @@ export function Contact() {
                   <option value="marketing">Digital Marketing</option>
                   <option value="video">Video Editing</option>
                 </select>
+              </div>
+
+              {/* Agency Quick Callout */}
+              <div className="p-3.5 rounded-xl bg-secondary/10 border border-secondary/20 text-xs text-muted-foreground flex items-center justify-between">
+                <span>Are you a digital/SEO agency looking for white-label outsourcing?</span>
+                <a
+                  href="/agency-partner"
+                  className="font-bold text-secondary hover:underline shrink-0 ml-2"
+                >
+                  Agency Portal →
+                </a>
               </div>
 
               {/* Message */}
