@@ -86,7 +86,7 @@ export function ServicesDropdown({ onClose }: ServicesDropdownProps) {
           {/* OUR SERVICES GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {OUR_SERVICES.map((item) => {
-              const IconComp = ICON_MAP[item.iconName] || Sparkles
+              const IconComp = (item.iconName && ICON_MAP[item.iconName]) ? ICON_MAP[item.iconName] : Sparkles
               const iconStyleClass = ICON_STYLES[item.slug] || 'bg-blue-100 text-blue-600'
 
               return (

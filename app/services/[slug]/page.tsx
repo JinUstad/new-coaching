@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { notFound } from 'next'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -38,7 +38,7 @@ export async function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({ params }: PageProps): Metadata {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params
   const service = getServiceBySlug(resolvedParams.slug)
 

@@ -7,7 +7,7 @@ export interface PortfolioProject {
   description: string
   fullDescription: string
   tagline: string
-  image: string
+  image?: string
   liveUrl?: string
   githubUrl?: string
   date: string

@@ -3,7 +3,7 @@ export interface ServiceItem {
   title: string
   slug: string
   description: string
-  iconName: string
+  iconName?: string
   category: 'our-services' | 'fixes-by-area'
   color?: string
   heroTagline?: string

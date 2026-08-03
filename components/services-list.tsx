@@ -84,7 +84,7 @@ export function ServicesList() {
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {OUR_SERVICES.map((service) => {
-              const IconComp = ICON_MAP[service.iconName] || Sparkles
+              const IconComp = (service.iconName && ICON_MAP[service.iconName]) ? ICON_MAP[service.iconName] : Sparkles
 
               return (
                 <motion.div
