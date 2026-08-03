@@ -14,6 +14,7 @@ export function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    countryCode: '+91',
     phone: '',
     service: '',
     message: '',
@@ -32,17 +33,21 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
+      const submitData = {
+        ...formData,
+        phone: formData.phone ? `${formData.countryCode} ${formData.phone}` : '',
+      }
       await fetch('/api/contact-inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(submitData),
       })
     } catch (err) {
       console.warn('Network issue submitting contact inquiry:', err)
     }
     setSubmitted(true)
     setTimeout(() => setSubmitted(false), 4000)
-    setFormData({ name: '', email: '', phone: '', service: '', message: '' })
+    setFormData({ name: '', email: '', countryCode: '+91', phone: '', service: '', message: '' })
   }
 
   const socialLinks = [
@@ -119,14 +124,35 @@ export function Contact() {
                 <label className="block text-sm font-medium text-foreground mb-2">
                   Phone
                 </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
-                  placeholder="+1 (555) 000-0000"
-                />
+                <div className="flex w-full rounded-lg border border-border bg-card focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all overflow-hidden">
+                  <select
+                    name="countryCode"
+                    value={formData.countryCode}
+                    onChange={handleChange}
+                    className="bg-transparent border-none py-3 pl-3 pr-2 text-foreground focus:outline-none cursor-pointer"
+                  >
+                    <option value="+91">+91 (IN)</option>
+                    <option value="+1">+1 (US)</option>
+                    <option value="+44">+44 (UK)</option>
+                    <option value="+971">+971 (UAE)</option>
+                    <option value="+61">+61 (AU)</option>
+                  </select>
+                  <div className="w-px bg-border my-2.5" />
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                      setFormData((prev) => ({ ...prev, phone: val }));
+                    }}
+                    className="flex-1 px-3 py-3 bg-transparent text-foreground placeholder-muted-foreground focus:outline-none"
+                    placeholder="8512889586"
+                    pattern="[0-9]{10}"
+                    title="Please enter exactly 10 digits"
+                    required
+                  />
+                </div>
               </div>
 
               {/* Service */}

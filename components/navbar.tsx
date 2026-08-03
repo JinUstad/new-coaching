@@ -82,8 +82,6 @@ export function Navbar() {
     { name: 'Services', href: '/services', hasDropdown: true },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Agency Partner', href: '/agency-partner', isPartner: true },
-    { name: 'Case Studies', href: '/case-studies' },
-    { name: 'Courses', href: '/courses' },
     { name: 'Blog', href: '/blog' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },

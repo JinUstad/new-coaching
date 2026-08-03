@@ -47,6 +47,7 @@ export function ContactInfo() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    countryCode: '+91',
     phone: '',
     service: '',
     message: '',
@@ -70,10 +71,14 @@ export function ContactInfo() {
     setIsSubmitting(true)
 
     try {
+      const submitData = {
+        ...formData,
+        phone: formData.phone ? `${formData.countryCode} ${formData.phone}` : '',
+      }
       const res = await fetch('/api/contact-inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(submitData),
       })
       const json = await res.json()
       if (!res.ok) {
@@ -84,7 +89,7 @@ export function ContactInfo() {
     } finally {
       setIsSubmitting(false)
       setSubmitted(true)
-      setFormData({ name: '', email: '', phone: '', service: '', message: '' })
+      setFormData({ name: '', email: '', countryCode: '+91', phone: '', service: '', message: '' })
     }
   }
 
@@ -328,16 +333,37 @@ export function ContactInfo() {
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-foreground mb-1.5">
-                        Phone / WhatsApp
+                        Phone / WhatsApp <span className="text-primary">*</span>
                       </label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground placeholder-muted-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                        placeholder="+1 (555) 000-0000"
-                      />
+                      <div className="flex w-full rounded-xl border border-border bg-card focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                        <select
+                          name="countryCode"
+                          value={formData.countryCode}
+                          onChange={handleChange}
+                          className="bg-transparent border-none py-2.5 pl-3 pr-2 text-foreground text-sm focus:outline-none cursor-pointer"
+                        >
+                          <option value="+91">+91 (IN)</option>
+                          <option value="+1">+1 (US)</option>
+                          <option value="+44">+44 (UK)</option>
+                          <option value="+971">+971 (UAE)</option>
+                          <option value="+61">+61 (AU)</option>
+                        </select>
+                        <div className="w-px bg-border my-2" />
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={(e) => {
+                            const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                            setFormData((prev) => ({ ...prev, phone: val }));
+                          }}
+                          className="flex-1 px-3 py-2.5 bg-transparent text-foreground placeholder-muted-foreground text-sm focus:outline-none"
+                          placeholder="8512889586"
+                          pattern="[0-9]{10}"
+                          title="Please enter exactly 10 digits"
+                          required
+                        />
+                      </div>
                     </div>
 
                     <div>
