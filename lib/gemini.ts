@@ -7,6 +7,8 @@
  * 4. Returns null if ALL models fail
  */
 
+import { generateBlogCoverImage } from './ai-image'
+
 const INTERNAL_LINKS = [
   { text: 'Website Development Services', href: '/services' },
   { text: 'Mobile App Development', href: '/services' },
@@ -196,6 +198,22 @@ export async function generateSeoBlog(topic: string, existingTitles: string[] = 
         const parsed = JSON.parse(text)
 
         console.log(`[gemini] ✅ Success with model "${modelName}"`)
+
+        // Automatically generate and attach AI cover image
+        try {
+          console.log(`[gemini] 🎨 Generating AI cover image for: "${parsed.title || topic}"`)
+          const coverImage = await generateBlogCoverImage({
+            prompt: parsed.image_prompt || '',
+            title: parsed.title || topic,
+            category: parsed.category || 'Web Development',
+            slug: parsed.slug || topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+          })
+          parsed.featured_image = coverImage
+          console.log(`[gemini] 🖼️ Cover image ready: ${coverImage}`)
+        } catch (imgErr: any) {
+          console.warn(`[gemini] Warning: Image generation skipped:`, imgErr.message)
+        }
+
         return parsed
 
       } catch (err: any) {
