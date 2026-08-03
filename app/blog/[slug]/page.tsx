@@ -6,7 +6,6 @@ import { Footer } from '@/components/footer'
 import { Calendar, Clock, ChevronRight, ExternalLink } from 'lucide-react'
 import { getBlogBySlug, getAllBlogs, getRelatedBlogs } from '@/lib/blog-service'
 import { formatDate } from '@/lib/utils'
-import { BlogFeaturedImage } from '@/components/blog-featured-image'
 
 export const revalidate = 3600
 
@@ -25,6 +24,9 @@ export async function generateMetadata(
 
   if (!blog) return { title: 'Article Not Found | DevForDevs' }
 
+  const fallbackImage = 'https://www.devfordevs.in/logo-image.jpg'
+  const ogImage = blog.featured_image || fallbackImage
+
   return {
     title: `${blog.meta_title} | DevForDevs`,
     description: blog.meta_description,
@@ -39,13 +41,13 @@ export async function generateMetadata(
       type: 'article',
       publishedTime: blog.published_at ?? blog.created_at,
       authors: [blog.author],
-      images: [{ url: blog.featured_image, width: 1200, height: 630, alt: blog.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: blog.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: blog.meta_title,
       description: blog.meta_description,
-      images: [blog.featured_image],
+      images: [ogImage],
     },
   }
 }
@@ -380,20 +382,8 @@ export default async function BlogPostPage({
             )}
           </header>
 
-          {/* Featured Image */}
-          <div className="mb-12">
-            <BlogFeaturedImage
-              src={blog.featured_image}
-              alt={blog.title}
-              title={blog.title}
-              category={blog.category}
-              priority={true}
-              aspectRatio="hero"
-            />
-          </div>
-
           {/* Article Body */}
-          <div className="prose-container">
+          <div className="prose-container mt-10">
             {renderContent(blog.content ?? '')}
           </div>
 
@@ -437,27 +427,29 @@ export default async function BlogPostPage({
               <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-8">Related Articles</h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {relatedBlogs.map((post) => (
-                  <Link href={`/blog/${post.slug}`} key={post.id} className="group flex flex-col bg-card border border-border rounded-2xl p-5 hover:border-primary/50 hover:shadow-xl transition-all overflow-hidden">
-                    <div className="mb-4 rounded-xl overflow-hidden">
-                      <BlogFeaturedImage
-                        src={post.featured_image}
-                        alt={post.title}
-                        title={post.title}
-                        category={post.category}
-                        aspectRatio="card"
-                      />
-                    </div>
-                    <div className="flex-grow">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-primary/10 text-primary mb-3 inline-block">
+                  <Link href={`/blog/${post.slug}`} key={post.id} className="group flex flex-col bg-card border border-border rounded-2xl p-6 hover:border-primary/50 hover:shadow-xl transition-all">
+                    <div className="flex justify-between items-center mb-3">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-primary/10 text-primary inline-block">
                         {post.category}
                       </span>
+                      <div className="text-xs text-muted-foreground flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-secondary" />
+                        {post.reading_time} min
+                      </div>
+                    </div>
+                    <div className="flex-grow">
                       <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
                         {post.title}
                       </h3>
+                      <p className="text-muted-foreground text-xs line-clamp-2 leading-relaxed">
+                        {post.excerpt}
+                      </p>
                     </div>
-                    <div className="text-xs text-muted-foreground flex items-center gap-1.5 mt-auto pt-4 border-t border-border/50">
-                      <Clock className="w-3.5 h-3.5" />
-                      {post.reading_time} min read
+                    <div className="text-xs text-muted-foreground flex items-center gap-2 mt-4 pt-4 border-t border-border/50">
+                      <div className="w-5 h-5 rounded-full bg-primary/20 text-primary text-[10px] font-bold flex items-center justify-center">
+                        {post.author ? post.author[0] : 'D'}
+                      </div>
+                      <span>{post.author}</span>
                     </div>
                   </Link>
                 ))}

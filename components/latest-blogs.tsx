@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react'
 import { Blog, BlogSummary } from '@/types/blog'
 import { formatDate } from '@/lib/utils'
-import { BlogFeaturedImage } from '@/components/blog-featured-image'
 
 interface LatestBlogsProps {
   blogs: (BlogSummary | Blog)[];
@@ -76,18 +75,8 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
               key={post.id}
               variants={cardVariants}
               whileHover={{ y: -8 }}
-              className={`group relative rounded-2xl bg-background border border-border p-6 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl hover:border-primary/50`}
+              className={`group relative rounded-2xl bg-background border border-border p-7 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl hover:border-primary/50`}
             >
-              <div className="relative z-10 mb-4 rounded-xl overflow-hidden">
-                <BlogFeaturedImage
-                  src={post.featured_image}
-                  alt={post.title}
-                  title={post.title}
-                  category={post.category}
-                  aspectRatio="card"
-                />
-              </div>
-
               <div className="relative z-10 flex-grow">
                 {/* Category & Metadata */}
                 <div className="flex justify-between items-center mb-4">

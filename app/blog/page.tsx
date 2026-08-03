@@ -5,7 +5,6 @@ import { Footer } from '@/components/footer'
 import { Calendar, Clock, ArrowRight, Search } from 'lucide-react'
 import { getAllBlogs } from '@/lib/blog-service'
 import { formatDate } from '@/lib/utils'
-import { BlogFeaturedImage } from '@/components/blog-featured-image'
 
 export const metadata: Metadata = {
   title: 'Blog & Technical Articles | DevForDevs',
@@ -105,20 +104,10 @@ export default async function BlogPage({
         {paginatedBlogs.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {paginatedBlogs.map(blog => (
-              <Link key={blog.id} href={`/blog/${blog.slug}`} className="group relative rounded-2xl bg-card border border-border p-6 flex flex-col justify-between transition-all hover:shadow-xl hover:border-primary/50 overflow-hidden">
-                <div className="relative z-10 mb-4 rounded-xl overflow-hidden">
-                  <BlogFeaturedImage
-                    src={blog.featured_image}
-                    alt={blog.title}
-                    title={blog.title}
-                    category={blog.category}
-                    aspectRatio="card"
-                  />
-                </div>
-
+              <Link key={blog.id} href={`/blog/${blog.slug}`} className="group relative rounded-2xl bg-card border border-border p-7 flex flex-col justify-between transition-all hover:shadow-xl hover:border-primary/50 overflow-hidden">
                 <div className="relative z-10 flex-grow">
                   <div className="flex justify-between items-center mb-4">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-background border border-border text-primary">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary">
                       {blog.category}
                     </span>
                     <div className="flex items-center gap-3 text-muted-foreground text-xs">
@@ -132,6 +121,17 @@ export default async function BlogPage({
                   <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
                     {blog.title}
                   </h3>
+
+                  {blog.tags && blog.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {blog.tags.slice(0, 3).map((tag, i) => (
+                        <span key={i} className="text-[11px] text-muted-foreground font-medium bg-background px-2 py-0.5 rounded border border-border/60">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-3">
                     {blog.excerpt}
                   </p>
@@ -144,7 +144,7 @@ export default async function BlogPage({
                     </div>
                     <h4 className="text-xs font-bold text-foreground">{blog.author}</h4>
                   </div>
-                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-background px-2 py-1 rounded border border-border">
+                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-background px-2.5 py-1 rounded-md border border-border">
                     <Clock className="w-3 h-3 text-secondary" />
                     {blog.reading_time} min read
                   </span>

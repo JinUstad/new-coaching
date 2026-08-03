@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { generateSeoBlog } from '@/lib/gemini'
-import { generateBlogCoverImage } from '@/lib/ai-image'
 import {
   createBlog,
   checkDuplicateSlug,
@@ -65,8 +64,8 @@ function createDummyBlog(topic: string, slug: string): Blog {
       { question: `Why should I learn ${topic}?`, answer: `Learning ${topic} improves your skills and makes you more competitive in the job market.` },
       { question: `Where can I learn ${topic}?`, answer: `DevForDevs offers professional training courses covering ${topic} and related technologies.` },
     ],
-    featured_image: `https://placehold.co/1200x630/1a1a2e/ffffff?text=${encodeURIComponent(topic.substring(0, 40))}`,
-    image_prompt: `Professional technology blog header image representing ${topic}, modern flat design, blue and purple gradient, clean and minimal`,
+    featured_image: '',
+    image_prompt: '',
     reading_time: 5,
     author: 'DevForDevs',
     status: 'published',
@@ -179,22 +178,6 @@ export async function GET(request: Request) {
       const slugIsDuplicate = geminiSlug !== finalSlug && (await checkDuplicateSlug(geminiSlug))
       finalSlug = slugIsDuplicate ? finalSlug : geminiSlug
 
-      // Ensure AI cover image exists
-      let coverImage = rawBlogData.featured_image
-      if (!coverImage || !coverImage.startsWith('http') || coverImage.includes('placehold.co')) {
-        try {
-          coverImage = await generateBlogCoverImage({
-            prompt: String(rawBlogData.image_prompt || ''),
-            title: String(rawBlogData.title || finalTopic),
-            category: String(rawBlogData.category || 'Web Development'),
-            slug: finalSlug,
-          })
-        } catch (imgErr: any) {
-          console.warn('[CRON] Image generation error:', imgErr.message)
-          coverImage = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalTopic)}?width=1200&height=630&model=flux&nologo=true`
-        }
-      }
-
       const now = new Date().toISOString()
 
       const blogToInsert: Blog = {
@@ -208,8 +191,8 @@ export async function GET(request: Request) {
         keywords: Array.isArray(rawBlogData.keywords) ? rawBlogData.keywords.slice(0, 10) : [],
         tags: Array.isArray(rawBlogData.tags) ? rawBlogData.tags.slice(0, 8) : [],
         faq: Array.isArray(rawBlogData.faq) ? rawBlogData.faq.slice(0, 5) : [],
-        featured_image: String(coverImage),
-        image_prompt: String(rawBlogData.image_prompt || ''),
+        featured_image: '',
+        image_prompt: '',
         reading_time: typeof rawBlogData.reading_time === 'number' ? rawBlogData.reading_time : 12,
         author: 'DevForDevs',
         status: 'published',

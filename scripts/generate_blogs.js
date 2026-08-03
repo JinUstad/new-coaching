@@ -170,63 +170,9 @@ async function generateWithGemini(prompt) {
   throw new Error('All candidate Gemini models failed to generate content.')
 }
 
-async function generateAndUploadAIImage(prompt, title, category, slug) {
-  try {
-    const cleanTitle = title.replace(/[^\w\s-]/g, '').trim()
-    const finalPrompt = prompt && prompt.length > 20
-      ? `${prompt}, 16:9 aspect ratio, clean modern tech aesthetic, glowing accents, cinematic composition, professional developer publication quality, no text artifacts`
-      : `Ultra-modern 3D high-tech illustration for ${cleanTitle} in ${category}, futuristic neon UI components, dark tech aesthetic, cinematic lighting, 8k resolution, minimalist developer graphic, 16:9`
-
-    console.log(`🎨 Generating AI image for "${slug}"...`)
-    const seed = Math.floor(Math.random() * 1000000)
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=1200&height=630&model=flux&nologo=true&seed=${seed}`
-    
-    const res = await fetch(url)
-    if (res.ok) {
-      const buffer = Buffer.from(await res.arrayBuffer())
-      const filename = `${slug}.jpg`
-
-      // Upload to Supabase Storage
-      const { error: uploadError } = await supabaseAdmin.storage
-        .from('blog-images')
-        .upload(filename, buffer, {
-          contentType: 'image/jpeg',
-          upsert: true
-        })
-
-      if (!uploadError) {
-        const { data: publicUrlData } = supabaseAdmin.storage
-          .from('blog-images')
-          .getPublicUrl(filename)
-        if (publicUrlData?.publicUrl) {
-          console.log(`✅ Uploaded AI image to Supabase: ${publicUrlData.publicUrl}`)
-          return publicUrlData.publicUrl
-        }
-      }
-    }
-  } catch (err) {
-    console.warn('⚠️ AI image generation error:', err.message)
-  }
-  return null
-}
-
-async function publishBlogToSupabase(blogPayload, defaultImage) {
+async function publishBlogToSupabase(blogPayload) {
   const slug = blogPayload.slug ? buildSlug(blogPayload.slug) : buildSlug(blogPayload.title)
   const now = new Date().toISOString()
-
-  // Generate real AI image if not present or placeholder
-  let coverImage = blogPayload.featured_image
-  if (!coverImage || !coverImage.startsWith('http') || coverImage.includes('unsplash') || coverImage.includes('placehold')) {
-    const aiImage = await generateAndUploadAIImage(
-      blogPayload.image_prompt,
-      blogPayload.title,
-      blogPayload.category,
-      slug
-    )
-    if (aiImage) {
-      coverImage = aiImage
-    }
-  }
 
   // Check if blog already exists
   const { data: existing } = await supabaseAdmin
@@ -245,8 +191,8 @@ async function publishBlogToSupabase(blogPayload, defaultImage) {
     meta_title: (blogPayload.meta_title || blogPayload.title).substring(0, 60),
     meta_description: (blogPayload.meta_description || blogPayload.excerpt || '').substring(0, 155),
     keywords: Array.isArray(blogPayload.keywords) ? blogPayload.keywords : [],
-    featured_image: coverImage || defaultImage,
-    image_prompt: blogPayload.image_prompt || '',
+    featured_image: '',
+    image_prompt: '',
     reading_time: typeof blogPayload.reading_time === 'number' ? blogPayload.reading_time : 8,
     author: 'DevForDevs',
     status: 'published',

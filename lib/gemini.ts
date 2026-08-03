@@ -7,8 +7,6 @@
  * 4. Returns null if ALL models fail
  */
 
-import { generateBlogCoverImage } from './ai-image'
-
 const INTERNAL_LINKS = [
   { text: 'Website Development Services', href: '/services' },
   { text: 'Mobile App Development', href: '/services' },
@@ -133,7 +131,6 @@ RETURN ONLY valid JSON with this EXACT structure (NO extra text, NO markdown for
   "meta_title": "SEO meta title max 60 chars",
   "meta_description": "Compelling meta description max 155 chars",
   "keywords": ["primary keyword", "secondary keyword 1", "secondary keyword 2", "long tail keyword 1", "long tail keyword 2"],
-  "image_prompt": "Detailed photorealistic AI image generation prompt for featured image representing this article. Include style details (e.g. flat design, isometric, vibrant tech colors, clean, minimal).",
   "reading_time": 10,
   "author": "DevForDevs",
   "internal_links": [
@@ -198,22 +195,8 @@ export async function generateSeoBlog(topic: string, existingTitles: string[] = 
         const parsed = JSON.parse(text)
 
         console.log(`[gemini] ✅ Success with model "${modelName}"`)
-
-        // Automatically generate and attach AI cover image
-        try {
-          console.log(`[gemini] 🎨 Generating AI cover image for: "${parsed.title || topic}"`)
-          const coverImage = await generateBlogCoverImage({
-            prompt: parsed.image_prompt || '',
-            title: parsed.title || topic,
-            category: parsed.category || 'Web Development',
-            slug: parsed.slug || topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-          })
-          parsed.featured_image = coverImage
-          console.log(`[gemini] 🖼️ Cover image ready: ${coverImage}`)
-        } catch (imgErr: any) {
-          console.warn(`[gemini] Warning: Image generation skipped:`, imgErr.message)
-        }
-
+        parsed.featured_image = ''
+        parsed.image_prompt = ''
         return parsed
 
       } catch (err: any) {
