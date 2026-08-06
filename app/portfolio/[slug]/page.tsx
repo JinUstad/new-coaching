@@ -20,7 +20,9 @@ import {
   Gamepad2,
   Trophy,
   Zap,
-  CheckCircle
+  CheckCircle,
+  ExternalLink,
+  Globe
 } from 'lucide-react'
 
 interface PageProps {
@@ -123,15 +125,43 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-card border border-border text-xs font-semibold text-foreground">
               Client: {project.client}
             </span>
+            {project.liveUrl && (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Live Production Deployment
+              </span>
+            )}
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground mb-6 leading-tight">
             {project.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl leading-relaxed mb-10">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl leading-relaxed mb-8">
             {project.tagline || project.description}
           </p>
+
+          {/* LIVE WEBSITE LINK IF AVAILABLE */}
+          {project.liveUrl && (
+            <div className="flex flex-wrap items-center gap-4 mb-10">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-xl hover:bg-primary/90 hover:scale-105 transition-all group"
+              >
+                <Globe className="w-4 h-4 text-emerald-300" />
+                <span>Visit Live Website</span>
+                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <span className="text-xs text-muted-foreground font-mono">
+                {project.liveUrl}
+              </span>
+            </div>
+          )}
 
           {/* KEY METRICS GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-3xl bg-card border border-border shadow-sm mb-8">

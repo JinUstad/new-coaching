@@ -1,9 +1,18 @@
+export type ProjectCategory =
+  | 'Esports & Gaming'
+  | 'Interior & Architecture'
+  | 'E-Commerce & Retail'
+  | 'Industrial & Safety Tech'
+  | 'SaaS & Cloud'
+  | 'Mobile Apps'
+  | 'Enterprise Systems'
+
 export interface PortfolioProject {
   id: string
   slug: string
   title: string
   client: string
-  category: 'Esports & Gaming' | 'SaaS & Cloud' | 'E-Commerce' | 'Mobile Apps' | 'Enterprise Systems'
+  category: ProjectCategory
   description: string
   fullDescription: string
   tagline: string
@@ -27,57 +36,130 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'xylo-esports',
     slug: 'xylo-esports-platform',
-    title: 'Xylo Esports - Tournament & Live Gaming Platform',
-    client: 'Xylo Gaming Media',
+    title: 'Xylo Esports - India\'s BGMI Tournament & Competitive Gaming Platform',
+    client: 'Xylo Esports',
     category: 'Esports & Gaming',
-    tagline: 'Real-time tournament engine, live brackets & player leaderboard portal',
+    tagline: 'Real-time tournament engine, automated room lobbies & cash prize distribution',
     featured: true,
     date: '2026',
-    description: 'A high-speed esports tournament platform featuring live bracket generation, real-time match scores, automated prize distribution, and team management for 50,000+ gamers.',
-    fullDescription: 'Xylo Esports is a cutting-edge competitive gaming destination engineered to host large-scale battle royale and FPS tournaments. Built with Next.js 15, WebSockets, and Supabase, it allows thousands of concurrent gamers to form rosters, register for daily cups, track kill/death ratios, and view live stream embeds with real-time leaderboard updates.',
+    liveUrl: 'https://www.xyloesports.in/',
+    description: 'India\'s premier competitive gaming and esports tournament platform built for BGMI solo, duo, and squad championship series with automated score calculation and instant payouts.',
+    fullDescription: 'Xylo Esports is a high-octane gaming tournament portal engineered for professional BGMI scrims and mega tournaments. Developed with Next.js 15, WebSockets, Supabase, and custom tactical UI, it powers frictionless registration, automated room ID and password distribution 15 minutes before matches, instant result compilation, and real-time player leaderboards.',
     metrics: [
-      { label: 'Registered Gamers', value: '50,000+' },
+      { label: 'Active Gamers', value: '50,000+' },
       { label: 'Tournaments Hosted', value: '1,200+' },
-      { label: 'Real-time Sync', value: '<30ms' }
+      { label: 'Live Sync Latency', value: '<30ms' }
     ],
     features: [
-      'Automated Single & Double Elimination Tournament Brackets',
-      'Real-Time WebSocket Scoreboards & Live Match Updates',
-      'Player Stats Tracking & Automated Leaderboards',
-      'Team Roster & Clan Management Modules',
-      'Twitch & YouTube Live Stream Embedding with Live Chat'
+      'Solo, Duo & TDM Squad Tournament Registrations',
+      'Automated Room ID & Password Dispatch System',
+      'Fast Anti-Cheat Verification & Live Result Calculation',
+      'Instant Cash Prize Wallet & Payout Gateways',
+      'Dark-Mode Tactical Military UI with Audio Ambience Control'
     ],
-    technologies: ['Next.js 15', 'TypeScript', 'WebSockets', 'Supabase', 'Tailwind CSS', 'Framer Motion'],
+    technologies: ['Next.js 15', 'TypeScript', 'WebSockets', 'Tailwind CSS', 'Framer Motion', 'Supabase'],
     testimonial: {
-      quote: 'DevforDevs built Xylo Esports from scratch into one of the smoothest competitive gaming platforms. The real-time bracket updates and zero-lag leaderboards are incredible.',
+      quote: 'DevforDevs built Xylo Esports into one of India\'s smoothest competitive BGMI tournament engines. Gamers love the dark tactical design and sub-second lobby updates.',
       author: 'Aman "Vortex" Verma',
-      role: 'Founder & CEO',
+      role: 'Founder & Tournament Director',
       company: 'Xylo Esports'
     }
   },
   {
-    id: 'apex-gaming',
-    slug: 'apex-gaming-league-portal',
-    title: 'Apex Gaming League - Live Tournament Stream Engine',
-    client: 'Apex Gaming Network',
-    category: 'Esports & Gaming',
-    tagline: 'Next-gen streaming hub and automated match lobby manager',
+    id: 'livique-space',
+    slug: 'livique-space-interior-design',
+    title: 'Livique Space - Luxury Interior Design & Architectural Solutions',
+    client: 'Livique Space Interior Design',
+    category: 'Interior & Architecture',
+    tagline: 'Modern modular kitchen, luxury living, UPVC & architectural spaces',
     featured: true,
     date: '2026',
-    description: 'An interactive streaming and tournament hub for professional esports leagues with live video overlays, instant match replays, and sponsor banner automation.',
-    fullDescription: 'Apex Gaming League provides esports casters and organizers with a unified control room to broadcast live matches, update tournament brackets in real time, and process team payouts securely.',
+    liveUrl: 'https://www.liviquespace.in/',
+    description: 'A modern, high-conversion digital showcase and lead generation portal for a premier interior design studio specializing in luxury kitchens, modular living spaces, UPVC, and architectural aluminum systems.',
+    fullDescription: 'Livique Space is a bespoke interior design studio transforming residences and commercial spaces since 1991. DevforDevs developed a sophisticated, high-performance web experience featuring interactive service galleries (Kitchen, Living Room, Bedroom, Bathroom, Office, UPVC & Aluminium Door Windows), real-time WhatsApp & Call lead capture, dynamic process milestones, and smooth scroll animations.',
     metrics: [
-      { label: 'Monthly Viewers', value: '250,000+' },
-      { label: 'Live Stream Lag', value: '0.8s' },
-      { label: 'Prize Pool Managed', value: '$150K+' }
+      { label: 'Design Projects Done', value: '48+' },
+      { label: 'Experience in Industry', value: '7+ Years' },
+      { label: 'Client Satisfaction', value: '100%' }
     ],
     features: [
-      'Dynamic OBS Stream Overlays & Custom Graphics',
-      'Instant Match Replay Storage & Clip Sharing',
-      'Automated Sponsor Banner Rotations',
-      'Integrated Player Wallet & Payout Gateways'
+      'Interactive Multi-Category Interior Design Showcase (Kitchen, Living, UPVC, Aluminium)',
+      'Dynamic Hero Carousel with High-Resolution Architectural Renders',
+      'Instant WhatsApp & Direct Call Quote Booking Funnel',
+      'Step-by-Step 4-Stage Work Process Timeline (Consultation to Reveal)',
+      'SEO Optimized with Google Local Business Integration for Greater Noida & NCR'
     ],
-    technologies: ['React 19', 'Node.js', 'Express', 'FFmpeg', 'Socket.io', 'Tailwind CSS']
+    technologies: ['Next.js 15', 'Tailwind CSS', 'AOS Animations', 'TypeScript', 'Responsive Design', 'SEO Schema'],
+    testimonial: {
+      quote: 'DevforDevs designed and developed a stunning web portal for Livique Space. Our clients constantly compliment the elegance and our digital inquiry rate doubled within weeks.',
+      author: 'Puneet Vaid',
+      role: 'Founder & Chief Architect',
+      company: 'Livique Space'
+    }
+  },
+  {
+    id: 'heaven-home',
+    slug: 'heaven-home-luxury-decor',
+    title: 'Heaven Home - Premium Furniture & Kitchen Essentials E-Commerce',
+    client: 'Heaven Home',
+    category: 'E-Commerce & Retail',
+    tagline: 'Handcrafted furniture, modern kitchen sets & luxury home decor store',
+    featured: true,
+    date: '2026',
+    liveUrl: 'https://www.heavenhome.in/',
+    description: 'A luxury e-commerce platform and online catalog for handcrafted furniture, modern lounge chairs, kitchen essentials, and artisanal wall decor.',
+    fullDescription: 'Heaven Home brings luxury living to homes with timeless handcrafted furniture and curated kitchen essentials. DevforDevs engineered a seamless e-commerce experience with an interactive shopping bag, wishlist manager, dynamic product filtering, categorized collections (Premium Lounge, Modern Kitchen Set, Elegant Wall Decor), newsletter automation, and social commerce integration.',
+    metrics: [
+      { label: 'Product Catalog', value: '500+ Items' },
+      { label: 'Lighthouse Performance', value: '98/100' },
+      { label: 'Conversion Uplift', value: '+42%' }
+    ],
+    features: [
+      'Full E-Commerce Catalog & Instant Search / Category Filters',
+      'Dynamic Product Wishlist & Interactive Cart State Management',
+      'High-Resolution Image Galleries & Multi-Variant Product Pickers',
+      'Mobile-First PWA Support & Service Worker Offline Caching',
+      'Direct Instagram & Social Storefront Funneling'
+    ],
+    technologies: ['Next.js 15', 'React 19', 'Tailwind CSS', 'PWA / ServiceWorker', 'TypeScript', 'Lucide Icons'],
+    testimonial: {
+      quote: 'DevforDevs crafted an e-commerce storefront for Heaven Home that matches our brand\'s luxury aesthetic. Smooth shopping, fast load speeds, and great mobile responsiveness.',
+      author: 'Rajat Sharma',
+      role: 'Managing Director',
+      company: 'Heaven Home'
+    }
+  },
+  {
+    id: 'kamka-safety',
+    slug: 'kamka-safety-high-rise-evacuation',
+    title: 'Kamka Safety - High-Rise Emergency Landing Device & Evacuation Kit',
+    client: 'Kamka Safety',
+    category: 'Industrial & Safety Tech',
+    tagline: 'Certified high-rise fire & disaster evacuation bag for Floors 3 to 50',
+    featured: true,
+    date: '2026',
+    liveUrl: 'https://www.kamkasafety.in/',
+    description: 'An authoritative product showcase and emergency equipment ordering platform for certified high-rise emergency landing devices, descent calculators, and safety guides.',
+    fullDescription: 'Kamka Safety manufactures life-saving emergency evacuation systems for high-rise buildings (Floor 3 to 50) supporting evacuee loads up to 150 KG with mechanical speed regulation (3 to 5 ft/s). DevforDevs engineered an industrial dark-themed website complete with interactive 10-photo product showcases, descent velocity calculation tools, 4-step evacuation manuals, emergency call floating hotlines, and WhatsApp ordering.',
+    metrics: [
+      { label: 'Building Floor Range', value: 'Floor 3 to 50' },
+      { label: 'Weight Capacity', value: 'Up to 150 KG' },
+      { label: 'Controlled Descent', value: '3–5 ft/sec' }
+    ],
+    features: [
+      'High-Rise Descent Speed Calculator & Technical Spec Matrix',
+      '10-Photo High-Resolution Product Showcase & Carabiner Inspection Slider',
+      '4-Step Illustrated High-Rise Evacuation Safety Manual',
+      'Emergency Floating Dialers (+91 99900 26562) & WhatsApp Audit Inquiries',
+      'Interactive Emergency FAQ & Video Demo Integration'
+    ],
+    technologies: ['Next.js 15', 'Tailwind CSS', 'TypeScript', 'Framer Motion', 'Lucide Icons', 'PWA'],
+    testimonial: {
+      quote: 'The website built by DevforDevs explains our high-rise life-saving product with precision and authority. Inquiries from builders, high-rise societies, and safety managers have skyrocketed.',
+      author: 'Kamka Safety Team',
+      role: 'Director of Safety Operations',
+      company: 'Kamka Safety'
+    }
   },
   {
     id: 'devflow-saas',
@@ -86,7 +168,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     client: 'DevFlow Inc.',
     category: 'SaaS & Cloud',
     tagline: 'AI-driven code quality metrics and team velocity analytics',
-    featured: true,
+    featured: false,
     date: '2026',
     description: 'A cloud SaaS platform for engineering leaders to monitor GitHub pull request speed, code review bottlenecks, and AI-assisted bug detection in real-time.',
     fullDescription: 'DevFlow integrates with GitHub, GitLab, and Jira to give CTOs and engineering managers actionable insights into team velocity, code churn, and test coverage metrics.',
@@ -132,7 +214,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     slug: 'luxecart-luxury-fashion-storefront',
     title: 'LuxeCart - High-Speed Headless E-Commerce Storefront',
     client: 'LuxeCart Fashion Group',
-    category: 'E-Commerce',
+    category: 'E-Commerce & Retail',
     tagline: 'Sub-second headless e-commerce experience with 3D product previews',
     featured: false,
     date: '2026',
@@ -180,3 +262,4 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export function getPortfolioProjectBySlug(slug: string): PortfolioProject | undefined {
   return PORTFOLIO_PROJECTS.find((p) => p.slug === slug)
 }
+

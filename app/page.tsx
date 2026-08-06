@@ -2,6 +2,7 @@ import { Navbar } from '@/components/navbar'
 import { Hero } from '@/components/hero'
 import { About } from '@/components/about'
 import { Services } from '@/components/services'
+import { FeaturedPortfolio } from '@/components/featured-portfolio'
 import { Statistics } from '@/components/statistics'
 import { AgencyBridgeSection } from '@/components/agency-bridge-section'
 import { WhyChooseMe } from '@/components/why-choose-me'
@@ -22,6 +23,7 @@ export default async function Home() {
       <About />
       <PromptSpecialClass />
       <Services />
+      <FeaturedPortfolio />
       <Statistics />
       <AgencyBridgeSection />
       <WhyChooseMe />
