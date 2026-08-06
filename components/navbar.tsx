@@ -80,6 +80,7 @@ export function Navbar() {
   const menuItems = [
     { name: 'Home', href: isHome ? '#home' : '/' },
     { name: 'Services', href: '/services', hasDropdown: true },
+    { name: 'Courses', href: '/courses' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Agency Partner', href: '/agency-partner', isPartner: true },
     { name: 'Blog', href: '/blog' },
@@ -108,7 +109,7 @@ export function Navbar() {
           </motion.div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-7">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {menuItems.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -169,12 +170,17 @@ export function Navbar() {
                 )
               }
 
+              const isActive =
+                item.href === '/' || item.href.startsWith('#')
+                  ? isHome
+                  : pathname.startsWith(item.href)
+
               return (
                 <Link key={item.name} href={item.href} title={item.name}>
                   <motion.span
                     whileHover={{ color: '#2563eb' }}
                     className={`transition-colors text-sm font-medium cursor-pointer ${
-                      pathname === item.href ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
+                      isActive ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
                     }`}
                   >
                     {item.name}
@@ -358,6 +364,11 @@ export function Navbar() {
                   )
                 }
 
+                const isActive =
+                  item.href === '/' || item.href.startsWith('#')
+                    ? isHome
+                    : pathname.startsWith(item.href)
+
                 return (
                   <Link
                     key={item.name}
@@ -365,7 +376,11 @@ export function Navbar() {
                     onClick={() => setIsOpen(false)}
                     title={item.name}
                   >
-                    <span className="text-foreground hover:text-primary transition-colors text-sm font-medium block py-2 border-b border-border/30">
+                    <span
+                      className={`transition-colors text-sm font-medium block py-2 border-b border-border/30 ${
+                        isActive ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
+                      }`}
+                    >
                       {item.name}
                     </span>
                   </Link>
