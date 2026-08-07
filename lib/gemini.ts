@@ -50,12 +50,13 @@ async function getAvailableModels(apiKey: string): Promise<string[]> {
       .sort((a, b) => {
         // Prioritize known stable working models first
         const priorityOrder = [
+          'gemini-2.0-flash',
+          'gemini-2.0-flash-lite',
+          'gemini-2.5-flash',
+          'gemini-2.5-pro',
           'gemini-flash-latest',
           'gemini-flash-lite-latest',
-          'gemini-3.1-flash-lite',
-          'gemini-3.5-flash',
-          'gemini-pro-latest',
-          'gemini-3.1-pro-preview'
+          'gemini-pro-latest'
         ]
         const idxA = priorityOrder.indexOf(a)
         const idxB = priorityOrder.indexOf(b)
@@ -76,7 +77,7 @@ async function getAvailableModels(apiKey: string): Promise<string[]> {
     return contentModels
   } catch (err: any) {
     console.error(`[gemini] Model discovery failed: ${err.message}`)
-    return ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-pro-latest']
+    return ['gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-pro']
   }
 }
 
