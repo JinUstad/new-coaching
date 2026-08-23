@@ -342,11 +342,11 @@ export function ContactInfo() {
                           onChange={handleChange}
                           className="bg-transparent border-none py-2.5 pl-3 pr-2 text-foreground text-sm focus:outline-none cursor-pointer"
                         >
-                          <option value="+91" className="bg-background text-foreground">+91 (IN)</option>
-                          <option value="+1" className="bg-background text-foreground">+1 (US)</option>
-                          <option value="+44" className="bg-background text-foreground">+44 (UK)</option>
-                          <option value="+971" className="bg-background text-foreground">+971 (UAE)</option>
-                          <option value="+61" className="bg-background text-foreground">+61 (AU)</option>
+                          <option value="+91" className="text-black bg-white">+91 (IN)</option>
+                          <option value="+1" className="text-black bg-white">+1 (US)</option>
+                          <option value="+44" className="text-black bg-white">+44 (UK)</option>
+                          <option value="+971" className="text-black bg-white">+971 (UAE)</option>
+                          <option value="+61" className="text-black bg-white">+61 (AU)</option>
                         </select>
                         <div className="w-px bg-border my-2" />
                         <input
@@ -377,14 +377,14 @@ export function ContactInfo() {
                         required
                         className="w-full px-4 py-2.5 rounded-xl border border-border bg-card text-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                       >
-                        <option value="" className="bg-background text-foreground">Select a service</option>
-                        <option value="Agency White-Label Partnership" className="bg-background text-foreground">🤝 White-Label Agency Partnership</option>
-                        <option value="Website Development" className="bg-background text-foreground">Website Development</option>
-                        <option value="Full Stack Web Application" className="bg-background text-foreground">Full Stack Web Application</option>
-                        <option value="Mobile App Development" className="bg-background text-foreground">Mobile App (iOS & Android)</option>
-                        <option value="UI/UX Product Design" className="bg-background text-foreground">UI/UX Product Design</option>
-                        <option value="API Integration & Backend" className="bg-background text-foreground">API Integration & Backend</option>
-                        <option value="SEO & Performance Optimization" className="bg-background text-foreground">SEO & Performance Optimization</option>
+                        <option value="" className="text-black bg-white">Select a service</option>
+                        <option value="Agency White-Label Partnership" className="text-black bg-white">🤝 White-Label Agency Partnership</option>
+                        <option value="Website Development" className="text-black bg-white">Website Development</option>
+                        <option value="Full Stack Web Application" className="text-black bg-white">Full Stack Web Application</option>
+                        <option value="Mobile App Development" className="text-black bg-white">Mobile App (iOS & Android)</option>
+                        <option value="UI/UX Product Design" className="text-black bg-white">UI/UX Product Design</option>
+                        <option value="API Integration & Backend" className="text-black bg-white">API Integration & Backend</option>
+                        <option value="SEO & Performance Optimization" className="text-black bg-white">SEO & Performance Optimization</option>
                       </select>
                     </div>
                   </div>
