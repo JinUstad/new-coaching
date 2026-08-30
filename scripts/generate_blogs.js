@@ -62,6 +62,36 @@ const TOPIC_CONFIGS = [
     category: 'Mobile Apps',
     defaultImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop',
     tags: ['Mobile Apps', 'React Native', 'Expo', 'iOS Development', 'Android Development', 'TypeScript']
+  },
+  {
+    topic: 'Advanced Server Components in Next.js 15: Architecture and Performance Optimization',
+    category: 'Web Development',
+    defaultImage: 'https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=1200&auto=format&fit=crop',
+    tags: ['Next.js 15', 'Server Components', 'React 19', 'Web Development', 'Performance']
+  },
+  {
+    topic: 'Optimizing PostgreSQL Performance for Node.js Applications',
+    category: 'Web Development',
+    defaultImage: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=1200&auto=format&fit=crop',
+    tags: ['PostgreSQL', 'Node.js', 'Database Optimization', 'Backend Development']
+  },
+  {
+    topic: 'Modern React State Management in 2026: Zustand, Redux Toolkit, and Context API',
+    category: 'React',
+    defaultImage: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?q=80&w=1200&auto=format&fit=crop',
+    tags: ['React.js', 'State Management', 'Zustand', 'Frontend Development']
+  },
+  {
+    topic: 'The Future of AI in Software Engineering: How Gemini API is Transforming Development',
+    category: 'AI',
+    defaultImage: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop',
+    tags: ['AI', 'Software Engineering', 'Gemini API', 'Machine Learning', 'Future Tech']
+  },
+  {
+    topic: 'Securing REST APIs in Express.js: Comprehensive Guide for Backend Developers',
+    category: 'Web Development',
+    defaultImage: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1200&auto=format&fit=crop',
+    tags: ['Express.js', 'API Security', 'Node.js', 'Backend Development', 'Cybersecurity']
   }
 ]
 
