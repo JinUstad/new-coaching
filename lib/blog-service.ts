@@ -212,3 +212,30 @@ export async function getRealBlogCount(): Promise<number> {
   if (error) return 0
   return count ?? 0
 }
+
+/**
+ * Auto-publish scheduled blogs whose published_at date has passed.
+ * Called by the cron job at the start of each run.
+ */
+export async function publishScheduledBlogs(): Promise<number> {
+  const now = new Date().toISOString()
+  
+  const { data, error } = await supabaseAdmin
+    .from('blogs')
+    .update({ status: 'published', updated_at: now })
+    .eq('status', 'scheduled')
+    .lte('published_at', now)
+    .select('id, title, slug')
+  
+  if (error) {
+    console.error('[blog-service] publishScheduledBlogs:', error.message)
+    return 0
+  }
+  
+  const count = data?.length ?? 0
+  if (count > 0) {
+    console.log(`[blog-service] 📢 Auto-published ${count} scheduled blog(s):`)
+    data?.forEach(b => console.log(`  → "${b.title}" (${b.slug})`))
+  }
+  return count
+}

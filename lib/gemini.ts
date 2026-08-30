@@ -97,6 +97,7 @@ STRICT CONTENT REQUIREMENTS:
 - **Length**: MINIMUM 1800 words. (Expand every section with deep technical details, examples, and thorough explanations).
 - **Style**: Human-written tone, professional but conversational. NO keyword stuffing. NO AI-sounding jargon (e.g., avoid "revolutionary, game-changing, cutting-edge, unlocking").
 - **Quality**: EEAT optimized (Experience, Expertise, Authoritativeness, Trustworthiness) and Google Helpful Content Update compliant. Give actionable, expert-level advice.
+- **Location SEO**: Naturally mention that DevForDevs is based in **Ghaziabad, Uttar Pradesh, India**. Where relevant, include phrases like "in Ghaziabad", "Ghaziabad-based", "serving clients in Ghaziabad and NCR region". Do NOT force location mentions — weave them naturally into the content.
 
 STRICT STRUCTURE REQUIREMENTS (Must use EXACT Markdown headings):
 ## Introduction

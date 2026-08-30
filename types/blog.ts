@@ -13,7 +13,7 @@ export interface Blog {
   image_prompt?: string
   author: string
   reading_time: number
-  status?: 'draft' | 'published' | 'archived'
+  status?: 'draft' | 'published' | 'scheduled' | 'archived'
   featured?: boolean
   source?: 'ai' | 'dummy' | 'manual'
   faq?: Array<{ question: string; answer: string }>

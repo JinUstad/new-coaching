@@ -6,6 +6,7 @@ import {
   getLastPublishedBlogDate,
   getAllBlogTitles,
   getRealBlogCount,
+  publishScheduledBlogs,
 } from '@/lib/blog-service'
 import { supabaseAdmin } from '@/lib/supabase'
 import { Blog } from '@/types/blog'
@@ -34,6 +35,17 @@ const TOPICS = [
   'AI-Powered Web Applications with Gemini API',
   'Business Website Best Practices for 2026',
   'TypeScript Strict Mode: Complete Developer Guide',
+  // Ghaziabad-targeted SEO topics
+  'Best Web Development Company in Ghaziabad',
+  'Top App Development Services in Ghaziabad',
+  'Best IT Training Institute in Ghaziabad for Coding',
+  'MERN Stack Developer Course in Ghaziabad',
+  'React.js Frontend Development Training in Ghaziabad',
+  'Professional SEO Services in Ghaziabad',
+  'UI UX Design Services in Ghaziabad',
+  'School ERP Software Development in Ghaziabad',
+  'Digital Marketing Agency in Ghaziabad',
+  'AI Solutions and Custom Software in Ghaziabad',
 ]
 
 function buildSlug(text: string): string {
@@ -117,6 +129,12 @@ export async function GET(request: Request) {
     const cronSecret = process.env.CRON_SECRET
     if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    // 1.5. Auto-publish any scheduled blogs whose publish date has arrived
+    const autoPublished = await publishScheduledBlogs()
+    if (autoPublished > 0) {
+      console.log(`[CRON] 📢 Auto-published ${autoPublished} scheduled blog(s)`)
     }
 
     // 2. Enforce 3-day constraint

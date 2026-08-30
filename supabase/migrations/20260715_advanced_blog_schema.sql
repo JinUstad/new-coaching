@@ -24,7 +24,7 @@ CREATE TABLE public.blogs (
   author           TEXT         NOT NULL DEFAULT 'DevForDevs',
   reading_time     INTEGER      NOT NULL DEFAULT 5,
   status           TEXT         NOT NULL DEFAULT 'draft'
-                   CHECK (status IN ('draft', 'published', 'archived')),
+                   CHECK (status IN ('draft', 'published', 'scheduled', 'archived')),
   featured         BOOLEAN      NOT NULL DEFAULT FALSE,
   source           TEXT         NOT NULL DEFAULT 'ai'
                    CHECK (source IN ('ai', 'dummy', 'manual')),
