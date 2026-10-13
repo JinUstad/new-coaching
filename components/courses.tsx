@@ -58,18 +58,21 @@ export function Courses() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-4">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>LEARN FROM EXPERTS</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+            <span>DEVFORDEVS ACADEMY</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
-            FLAGSHIP TUITION COURSES
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground mb-4 tracking-tight">
+            Flagship Tuition &amp;{' '}
+            <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-300 dark:to-white bg-clip-text text-transparent">
+              Job-Ready IT Courses
+            </span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Practical, project-driven training designed to take you from a curious beginner to a highly employable digital creator.
+          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-500 mx-auto rounded-full mb-6" />
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Practical, project-driven training designed to take you from fundamentals to building production-grade full-stack applications.
           </p>
         </motion.div>
 
@@ -86,8 +89,8 @@ export function Courses() {
               <motion.div
                 key={course.id}
                 variants={cardVariants}
-                whileHover={{ y: -8 }}
-                className={`group relative rounded-2xl bg-background border border-border p-6 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl ${course.borderColor}`}
+                whileHover={{ y: -6 }}
+                className={`group relative rounded-2xl bg-white dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 p-6 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-500/50 ${course.borderColor}`}
               >
                 {/* Background Accent glow */}
                 <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${course.colorFrom} ${course.colorTo} opacity-60 z-0`} />

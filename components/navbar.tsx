@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react'
 import { ServicesDropdown } from '@/components/services-dropdown'
@@ -12,7 +13,7 @@ import { trackEvent } from '@/lib/analytics'
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark')
+  const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const [mobileServicesExpanded, setMobileServicesExpanded] = useState(false)
   
@@ -37,8 +38,8 @@ export function Navbar() {
           document.documentElement.classList.remove('dark')
         }
       } else {
-        setTheme('dark')
-        document.documentElement.classList.add('dark')
+        setTheme('light')
+        document.documentElement.classList.remove('dark')
       }
     } catch (e) {}
 
@@ -95,18 +96,44 @@ export function Navbar() {
       transition={{ duration: 0.5 }}
       aria-label="Main Navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-lg border-b border-border/50' : 'bg-transparent'
+        scrolled
+          ? 'bg-background/85 backdrop-blur-xl shadow-xl shadow-primary/5 border-b border-border/70'
+          : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent cursor-pointer shrink-0"
+          {/* Logo with official emblem */}
+          <Link
+            href="/"
+            title="DevforDevs Homepage"
+            className="flex items-center gap-2.5 cursor-pointer shrink-0 group select-none"
           >
-            <Link href="/" title="DevforDevs Homepage">DevforDevs</Link>
-          </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.08, rotate: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-secondary to-accent p-[1.5px] shadow-lg shadow-primary/25 flex items-center justify-center overflow-hidden"
+            >
+              <div className="w-full h-full rounded-[10px] bg-background/95 flex items-center justify-center p-1 overflow-hidden">
+                <Image
+                  src="/favicon-icon.png"
+                  alt="DevforDevs Logo"
+                  width={30}
+                  height={30}
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            </motion.div>
+            <div className="flex flex-col">
+              <span className="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
+                DevforDevs
+              </span>
+              <span className="text-[9px] tracking-widest uppercase font-semibold text-muted-foreground -mt-1 hidden sm:block">
+                Tech &amp; IT Institute
+              </span>
+            </div>
+          </Link>
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-6">
@@ -120,14 +147,13 @@ export function Navbar() {
                     onMouseLeave={handleMouseLeaveServices}
                   >
                     <Link href={item.href} title="Explore all software development services">
-                      <motion.span
-                        whileHover={{ color: '#2563eb' }}
+                      <span
                         className={`text-sm font-medium transition-colors ${
                           pathname.startsWith('/services') ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
                         }`}
                       >
                         {item.name}
-                      </motion.span>
+                      </span>
                     </Link>
                     <button
                       onClick={() => setIsServicesOpen(!isServicesOpen)}
@@ -137,7 +163,7 @@ export function Navbar() {
                     >
                       <ChevronDown
                         size={14}
-                        className={`text-foreground/70 transition-transform duration-200 ${
+                        className={`text-foreground/70 transition-transform duration-200 group-hover:text-primary ${
                           isServicesOpen ? 'rotate-180 text-primary' : 'group-hover:text-primary'
                         }`}
                       />
@@ -177,14 +203,13 @@ export function Navbar() {
 
               return (
                 <Link key={item.name} href={item.href} title={item.name}>
-                  <motion.span
-                    whileHover={{ color: '#2563eb' }}
+                  <span
                     className={`transition-colors text-sm font-medium cursor-pointer ${
                       isActive ? 'text-primary font-semibold' : 'text-foreground hover:text-primary'
                     }`}
                   >
                     {item.name}
-                  </motion.span>
+                  </span>
                 </Link>
               )
             })}

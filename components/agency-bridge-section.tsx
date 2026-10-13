@@ -47,11 +47,11 @@ export function AgencyBridgeSection() {
   return (
     <section
       ref={ref}
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-card/60 border-y border-border/80 relative overflow-hidden"
+      className="py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#080f1e] border-y border-slate-200 dark:border-blue-900/40 relative overflow-hidden"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-secondary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-sky-400/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -62,14 +62,14 @@ export function AgencyBridgeSection() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-bold uppercase tracking-wider mb-5">
-              <Building2 className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-5">
+              <Building2 className="w-3.5 h-3.5 text-blue-500" />
               <span>Agency Outsourcing &amp; White-Label</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground leading-tight mb-5 text-balance">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground leading-tight mb-5 text-balance tracking-tight">
               Scale Your Agency&apos;s Development Capacity{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-primary">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white">
                 Behind The Scenes.
               </span>
             </h2>
@@ -88,9 +88,9 @@ export function AgencyBridgeSection() {
                 {targetAgencies.map((agency) => (
                   <span
                     key={agency}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-background border border-border/80 text-xs font-medium text-muted-foreground"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
-                    <CheckCircle2 className="w-3 h-3 text-secondary" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                     {agency}
                   </span>
                 ))}
@@ -106,7 +106,7 @@ export function AgencyBridgeSection() {
                 <motion.div
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-6 py-3.5 bg-gradient-to-r from-secondary to-primary text-white rounded-xl font-bold hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer text-sm"
+                  className="px-6 py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-xl font-bold shadow-md hover:shadow-xl hover:shadow-blue-500/25 transition-all flex items-center gap-2 cursor-pointer text-sm"
                 >
                   Explore Agency Partnership
                   <ArrowRight className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function AgencyBridgeSection() {
               <Link
                 href="/contact"
                 onClick={() => trackEvent('start_project_click', { source: 'bridge_section_secondary' })}
-                className="text-sm font-semibold text-foreground hover:text-primary transition-colors px-4 py-3"
+                className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline transition-colors px-4 py-3"
               >
                 Discuss a Project →
               </Link>
@@ -134,10 +134,10 @@ export function AgencyBridgeSection() {
               return (
                 <div
                   key={i}
-                  className="p-5 rounded-2xl bg-background border border-border/80 hover:border-secondary/50 hover:shadow-md transition-all flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-slate-50/70 dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 hover:border-blue-500/50 hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-secondary/10 border border-secondary/20 text-secondary flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-bold text-foreground mb-2">

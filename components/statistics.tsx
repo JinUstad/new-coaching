@@ -55,9 +55,9 @@ function AnimatedCounter({
   }, [inView, value, delay])
 
   return (
-    <div className="text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+    <div className="text-5xl sm:text-6xl font-black bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent tracking-tight">
       {count}
-      <span className="text-3xl">{suffix}</span>
+      <span className="text-3xl sm:text-4xl">{suffix}</span>
     </div>
   )
 }
@@ -72,32 +72,38 @@ export function Statistics() {
     <section
       id="stats"
       ref={ref}
-      className="py-20 px-4 sm:px-6 lg:px-8"
+      className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-balance">
-            By The Numbers
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <span>PROVEN TRACK RECORD</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 tracking-tight">
+            Proven Results{' '}
+            <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent">
+              By The Numbers
+            </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Real results from real projects and satisfied clients.
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Real impact delivered across client projects, engineering benchmarks, and developer mentorship.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-4 sm:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-4 sm:grid-cols-2 gap-6">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="text-center p-8 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
+              whileHover={{ y: -8 }}
+              className="text-center p-8 rounded-2xl bg-white dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 hover:border-blue-500/60 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 group relative overflow-hidden"
             >
               <motion.div
                 animate={inView ? { scale: [1, 1.05, 1] } : {}}

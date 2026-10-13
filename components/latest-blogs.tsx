@@ -50,16 +50,19 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-4">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>LEARN & GROW</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+            <span>LEARN &amp; GROW</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground mb-4">
-            LATEST INSIGHTS & BLOGS
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground mb-4 tracking-tight">
+            Latest Insights &amp;{' '}
+            <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent">
+              Technical Blogs
+            </span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Technical tutorials, visual system strategies, and editing workflows written to accelerate your creative engineering skills.
+          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-500 mx-auto rounded-full mb-6" />
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            In-depth engineering tutorials, Next.js architecture breakdowns, and modern web development best practices.
           </p>
         </motion.div>
 
@@ -74,13 +77,13 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
             <motion.div
               key={post.id}
               variants={cardVariants}
-              whileHover={{ y: -8 }}
-              className={`group relative rounded-2xl bg-background border border-border p-7 flex flex-col justify-between transition-all overflow-hidden hover:shadow-xl hover:border-primary/50`}
+              whileHover={{ y: -6 }}
+              className="group relative rounded-2xl bg-white dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 p-7 flex flex-col justify-between transition-all duration-300 overflow-hidden hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-500/50 shadow-sm"
             >
               <div className="relative z-10 flex-grow">
                 {/* Category & Metadata */}
                 <div className="flex justify-between items-center mb-4">
-                  <span className={`text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-card border border-border text-primary`}>
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400">
                     {post.category}
                   </span>
                   <div className="flex items-center gap-3 text-muted-foreground text-xs">
@@ -92,12 +95,12 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                   {post.title}
                 </h3>
-                <div className="mb-3 text-xs font-semibold text-primary">
+                <div className="mb-3 text-xs font-semibold text-blue-600 dark:text-blue-400">
                   {post.tags?.slice(0, 3).map((tag, i) => (
-                    <span key={i} className="mr-2 px-2 py-0.5 bg-primary/10 rounded-full">{tag}</span>
+                    <span key={i} className="mr-2 px-2 py-0.5 bg-blue-50 dark:bg-blue-950/80 border border-blue-100 dark:border-blue-900/40 rounded-full">{tag}</span>
                   ))}
                 </div>
                 
@@ -108,9 +111,9 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
               </div>
 
               {/* Author & Read Time */}
-              <div className="relative z-10 border-t border-border/60 pt-4 mt-4 flex items-center justify-between">
+              <div className="relative z-10 border-t border-slate-100 dark:border-blue-900/40 pt-4 mt-4 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary text-white font-bold text-xs flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-sky-500 text-white font-bold text-xs flex items-center justify-center">
                     {post.author ? post.author[0] : 'D'}
                   </div>
                   <div>
@@ -120,8 +123,8 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
                   </div>
                 </div>
                 
-                <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-card px-2 py-1 rounded border border-border shrink-0">
-                  <Clock className="w-3 h-3 text-secondary" />
+                <span className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium bg-slate-50 dark:bg-[#080f1e] px-2 py-1 rounded border border-slate-200 dark:border-blue-900/40 shrink-0">
+                  <Clock className="w-3 h-3 text-sky-500" />
                   {post.reading_time} min read
                 </span>
               </div>
@@ -131,7 +134,7 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
                 <Link href={`/blog/${post.slug}`}>
                   <motion.div
                     whileTap={{ scale: 0.95 }}
-                    className="w-full py-2.5 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground hover:text-primary rounded-xl text-center text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 bg-slate-50 dark:bg-[#080f1e] border border-slate-200 dark:border-blue-900/50 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl text-center text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     Read Full Article
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

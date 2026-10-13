@@ -9,7 +9,6 @@ import { WhyChooseMe } from '@/components/why-choose-me'
 import { Courses } from '@/components/courses'
 import { PromptSpecialClass } from '@/components/prompt-special-class'
 import { LatestBlogs } from '@/components/latest-blogs'
-import { Process } from '@/components/process'
 import { Footer } from '@/components/footer'
 import { getRecentBlogs } from '@/lib/blog-service'
 
@@ -29,7 +28,6 @@ export default async function Home() {
       <WhyChooseMe />
       <Courses />
       <LatestBlogs blogs={recentBlogs} />
-      <Process />
       <Footer />
     </main>
   )
