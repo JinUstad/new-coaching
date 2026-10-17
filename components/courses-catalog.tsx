@@ -22,7 +22,10 @@ import {
   Sparkles,
   Layers,
   Code,
-  Layout
+  Layout,
+  Flame,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react'
 import { courses } from '@/lib/courses-data'
 
@@ -67,6 +70,7 @@ export function CoursesCatalog() {
 
   const [activeCategory, setActiveCategory] = useState('All Courses')
   const [searchQuery, setSearchQuery] = useState('')
+  const [showAll, setShowAll] = useState(false)
 
   const filteredCourses = useMemo(() => {
     return courses.filter((course) => {
@@ -99,12 +103,20 @@ export function CoursesCatalog() {
     })
   }, [activeCategory, searchQuery])
 
+  // Limit display to 6 courses initially when in "All Courses" mode without search to prevent massive scrolling
+  const visibleCourses = useMemo(() => {
+    if (activeCategory === 'All Courses' && !searchQuery && !showAll) {
+      return filteredCourses.slice(0, 6)
+    }
+    return filteredCourses
+  }, [filteredCourses, activeCategory, searchQuery, showAll])
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.08,
+        staggerChildren: 0.05,
       },
     },
   }
@@ -113,63 +125,67 @@ export function CoursesCatalog() {
     <section
       id="course-catalog-section"
       ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-card border-y border-border relative overflow-hidden"
+      className="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 bg-card/40 border-y border-border/80 relative overflow-hidden"
     >
       {/* Background ambient decorative shapes */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-400/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-yellow-400/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-wide mb-4">
+        
+        {/* Compact Section Header */}
+        <div className="text-center mb-8 sm:mb-10 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 text-xs font-bold tracking-wide">
             <Sparkles className="w-3.5 h-3.5" />
             <span>INDUSTRY-ACCREDITED CURRICULUM</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-black text-foreground tracking-tight">
             Explore Professional IT Training Courses
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
-          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Choose from our specialized coding bootcamps and design programs. Master MERN Stack, React 19, Next.js 15, Node.js, and Figma through structured 1-on-1 mentorship.
+          <div className="w-16 h-1 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 mx-auto rounded-full" />
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Hands-on coding bootcamps &amp; design programs with 1-on-1 mentorship, live project code reviews, and placement assistance in Ghaziabad.
           </p>
         </div>
 
-        {/* Filter and Search Bar */}
-        <div className="mb-12 space-y-6">
-          {/* Search Box */}
+        {/* Compact Search & Category Filter Controls in One Clean Block */}
+        <div className="mb-8 space-y-4">
+          {/* Centered Search Bar */}
           <div className="max-w-md mx-auto relative">
-            <Search className="w-4 h-4 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by tech stack (e.g. Next.js, MERN, React, Node, Figma)..."
-              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-foreground placeholder:text-muted-foreground text-sm outline-none transition-all shadow-sm"
+              placeholder="Search by tech (e.g. Next.js, MERN, React, Figma)..."
+              className="w-full pl-10 pr-16 py-2.5 rounded-xl bg-background border border-border/80 focus:border-amber-400 text-foreground placeholder:text-muted-foreground text-xs sm:text-sm outline-none transition-all shadow-sm"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground px-2 py-1 bg-card rounded-md border border-border"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-muted-foreground hover:text-foreground px-2 py-0.5 bg-card rounded border border-border cursor-pointer"
               >
                 Clear
               </button>
             )}
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          {/* Compact Category Tabs Bar (Horizontal scrollable on mobile) */}
+          <div className="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat
               return (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                  onClick={() => {
+                    setActiveCategory(cat)
+                    setShowAll(false)
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105'
-                      : 'bg-background border border-border text-muted-foreground hover:text-foreground hover:border-primary/40'
+                      ? 'bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 shadow-md shadow-amber-400/20'
+                      : 'bg-card/70 border border-border/80 text-muted-foreground hover:text-foreground hover:border-amber-400/40'
                   }`}
                 >
                   {cat}
@@ -179,7 +195,7 @@ export function CoursesCatalog() {
           </div>
         </div>
 
-        {/* Course Cards Grid */}
+        {/* Compact Course Cards Grid */}
         <AnimatePresence mode="wait">
           {filteredCourses.length === 0 ? (
             <motion.div
@@ -187,9 +203,9 @@ export function CoursesCatalog() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="py-16 text-center"
+              className="py-12 text-center"
             >
-              <p className="text-muted-foreground text-base mb-4">
+              <p className="text-muted-foreground text-sm mb-4">
                 No courses match your search criteria.
               </p>
               <button
@@ -197,132 +213,133 @@ export function CoursesCatalog() {
                   setActiveCategory('All Courses')
                   setSearchQuery('')
                 }}
-                className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold"
+                className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold"
               >
                 Reset Filters
               </button>
             </motion.div>
           ) : (
-            <motion.div
-              key={activeCategory + searchQuery}
-              variants={containerVariants}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
-              {filteredCourses.map((course) => {
-                const Icon = iconMap[course.iconName] || BookOpen
-                const badge = courseBadgeMap[course.id]
+            <div className="space-y-6">
+              <motion.div
+                key={activeCategory + searchQuery + (showAll ? 'all' : 'compact')}
+                variants={containerVariants}
+                initial="hidden"
+                animate={inView ? 'visible' : 'hidden'}
+                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+              >
+                {visibleCourses.map((course) => {
+                  const Icon = iconMap[course.iconName] || BookOpen
+                  const badge = courseBadgeMap[course.id]
 
-                return (
-                  <motion.div
-                    key={course.id}
-                    whileHover={{ y: -8 }}
-                    className="group relative rounded-3xl bg-background border border-border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:border-primary/50 overflow-hidden"
-                  >
-                    {/* Top ambient hover accent */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors pointer-events-none" />
+                  return (
+                    <motion.div
+                      key={course.id}
+                      whileHover={{ y: -4 }}
+                      className="group relative rounded-2xl bg-card/70 backdrop-blur-md border border-border/80 hover:border-amber-400/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-xl hover:shadow-amber-500/5 overflow-hidden"
+                    >
+                      {/* Top ambient hover accent */}
+                      <div className="absolute top-0 right-0 w-28 h-28 bg-amber-400/5 rounded-full blur-xl group-hover:bg-amber-400/10 transition-colors pointer-events-none" />
 
-                    <div>
-                      {/* Top Header: Badge, Category, and Icon */}
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md bg-card border border-border ${course.color}`}>
-                            {course.category}
-                          </span>
-                          {badge && (
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${badge.color}`}>
-                              {badge.text}
+                      <div className="space-y-3">
+                        {/* Header: Track Badge, Optional Flagship Badge, and Icon */}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/10 border border-amber-400/20 text-amber-400">
+                              {course.category}
                             </span>
-                          )}
-                        </div>
-
-                        <div className={`w-11 h-11 rounded-xl ${course.bgColor} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}>
-                          <Icon className={`w-5 h-5 ${course.color}`} />
-                        </div>
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                        {course.title}
-                      </h3>
-
-                      {/* Excerpt / Description */}
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-5 line-clamp-3">
-                        {course.description}
-                      </p>
-
-                      {/* Meta Pill Grid */}
-                      <div className="grid grid-cols-2 gap-2 mb-5">
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-card border border-border p-2.5 rounded-xl">
-                          <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
-                          <span className="truncate">{course.duration}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-card border border-border p-2.5 rounded-xl">
-                          <Users className="w-3.5 h-3.5 text-secondary shrink-0" />
-                          <span className="truncate">{course.students}</span>
-                        </div>
-                      </div>
-
-                      {/* Tech Stack Tags */}
-                      {course.tools && course.tools.length > 0 && (
-                        <div className="mb-5">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-2">
-                            Technologies:
+                            {badge && (
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${badge.color}`}>
+                                {badge.text}
+                              </span>
+                            )}
                           </div>
-                          <div className="flex flex-wrap gap-1.5">
-                            {course.tools.slice(0, 5).map((tool, tIdx) => (
+
+                          <div className="w-8 h-8 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center shrink-0 text-amber-400 group-hover:scale-105 transition-transform">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-amber-400 transition-colors line-clamp-1">
+                          {course.title.split(':')[0]}
+                        </h3>
+
+                        {/* Description (Concise 2 lines) */}
+                        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                          {course.description}
+                        </p>
+
+                        {/* Compact Metadata Row */}
+                        <div className="flex items-center gap-2 pt-1 text-[11px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1 font-semibold text-foreground/90 bg-background/60 px-2 py-1 rounded border border-border/60">
+                            <Clock className="w-3 h-3 text-amber-400" />
+                            {course.duration}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-semibold text-foreground/90 bg-background/60 px-2 py-1 rounded border border-border/60">
+                            <Users className="w-3 h-3 text-amber-400" />
+                            {course.students}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 ml-auto">
+                            <CheckCircle2 className="w-3 h-3" />
+                            1-on-1 Mentor
+                          </span>
+                        </div>
+
+                        {/* Tech Stack Mini Tags */}
+                        {course.tools && course.tools.length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-1">
+                            {course.tools.slice(0, 4).map((tool, tIdx) => (
                               <span
                                 key={tIdx}
-                                className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-card border border-border/80 text-foreground"
+                                className="px-2 py-0.5 rounded text-[10px] font-semibold bg-background/80 border border-border/80 text-foreground/80"
                               >
                                 {tool}
                               </span>
                             ))}
-                            {course.tools.length > 5 && (
-                              <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-card text-muted-foreground">
-                                +{course.tools.length - 5}
+                            {course.tools.length > 4 && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-background/50 text-muted-foreground">
+                                +{course.tools.length - 4}
                               </span>
                             )}
                           </div>
-                        </div>
-                      )}
-
-                      {/* Syllabus Snapshot */}
-                      <div className="border-t border-border/50 pt-4 mb-6">
-                        <h4 className="text-[11px] font-bold uppercase tracking-wider text-foreground mb-2.5">
-                          Core Modules Covered:
-                        </h4>
-                        <ul className="space-y-1.5">
-                          {course.syllabus.slice(0, 3).map((topic, sIdx) => (
-                            <li key={sIdx} className="flex items-start gap-2 text-xs text-muted-foreground">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                              <span className="line-clamp-1">{topic.title}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        )}
                       </div>
-                    </div>
 
-                    {/* Action Buttons */}
-                    <div className="pt-2 grid grid-cols-2 gap-2">
-                      <Link href={`/courses/${course.id}`} className="w-full">
-                        <div className="w-full py-3 bg-card border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground hover:text-primary rounded-xl text-center text-xs font-bold transition-all flex items-center justify-center gap-1">
-                          <span>Syllabus</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </div>
-                      </Link>
+                      {/* Primary Single CTA Button */}
+                      <div className="pt-4 mt-2 border-t border-border/60">
+                        <Link href={`/courses/${course.id}`} className="w-full block">
+                          <div className="w-full py-2.5 bg-card hover:bg-amber-400 hover:text-slate-950 border border-border/80 hover:border-amber-400 text-foreground rounded-xl text-center text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm group-hover:shadow-md cursor-pointer">
+                            <span>View Full Syllabus &amp; Enroll</span>
+                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                          </div>
+                        </Link>
+                      </div>
+                    </motion.div>
+                  )
+                })}
+              </motion.div>
 
-                      <Link href={`/contact?course=${course.id}`} className="w-full">
-                        <div className="w-full py-3 bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl text-center text-xs font-bold transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1">
-                          <span>Enroll Now</span>
-                        </div>
-                      </Link>
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </motion.div>
+              {/* "View All Courses" Toggle Button when in All Courses Mode to Prevent Endless Scrolling */}
+              {activeCategory === 'All Courses' && !searchQuery && filteredCourses.length > 6 && (
+                <div className="pt-4 text-center">
+                  <button
+                    onClick={() => setShowAll(!showAll)}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-card border border-amber-400/30 hover:border-amber-400 text-foreground hover:text-amber-400 text-xs font-bold transition-all shadow-sm hover:shadow-md cursor-pointer"
+                  >
+                    <span>
+                      {showAll
+                        ? 'Show Less Courses'
+                        : `View All ${filteredCourses.length} Programs`}
+                    </span>
+                    {showAll ? (
+                      <ChevronUp className="w-3.5 h-3.5 text-amber-400" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
           )}
         </AnimatePresence>
       </div>
