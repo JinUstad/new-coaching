@@ -31,8 +31,8 @@ export const courses: Course[] = [
     level: 'Beginner to Advanced',
     duration: '12 Weeks',
     students: '180+ Enrolled',
-    description: 'Master full stack website development using Next.js, React.js, Node.js, and MongoDB. Build scalable web applications with Real Projects.',
-    longDescription: 'Our Next.js Course offers comprehensive software development training designed for students, freshers, and working professionals. You will learn to build high-performance, responsive web applications from scratch. This IT training institute program covers React 19, Next.js App Router, database management, and deployment strategies. We focus on practical coding classes that prepare you for the tech industry, complete with interview preparation and portfolio building.',
+    description: 'Master full stack website development in Ghaziabad using Next.js, React.js, Node.js, and MongoDB. Build scalable web applications with Real Projects.',
+    longDescription: 'Our Next.js Course offers comprehensive software development training in Ghaziabad designed for students, freshers, and working professionals. You will learn to build high-performance, responsive web applications from scratch. This IT training institute program covers React 19, Next.js App Router, database management, and deployment strategies. We focus on practical coding classes that prepare you for the tech industry, complete with interview preparation and portfolio building.',
     syllabus: [
       { week: 'Weeks 1-3', title: 'React.js & Next.js Fundamentals', topics: ['Server and Client Components architecture', 'React.js hooks and state management', 'Next.js App Router and dynamic routing'] },
       { week: 'Weeks 4-6', title: 'Backend Integration & Databases', topics: ['Connecting MongoDB and Node.js', 'Building secure REST APIs', 'Data fetching and server-side rendering'] },
@@ -62,8 +62,8 @@ export const courses: Course[] = [
     level: 'Intermediate',
     duration: '8 Weeks',
     students: '120+ Enrolled',
-    description: 'Learn professional UI UX design principles, Figma layouts, and responsive design techniques in our comprehensive web design training.',
-    longDescription: 'This UI UX Course is structured to teach you the core methodologies of modern user interface and user experience design. Ideal for aspiring designers and frontend developers, our coding classes cover everything from wireframing to high-fidelity prototyping. You will learn how to create user-centric designs, establish scalable design systems, and ensure seamless developer handoff. Through practical assignments and real projects, you will build a professional portfolio that stands out to top employers.',
+    description: 'Learn professional UI UX design principles, Figma layouts, and responsive design techniques in Ghaziabad with DevForDevs IT Academy.',
+    longDescription: 'This UI UX Course in Ghaziabad is structured to teach you the core methodologies of modern user interface and user experience design. Ideal for aspiring designers and frontend developers, our coding classes cover everything from wireframing to high-fidelity prototyping. You will learn how to create user-centric designs, establish scalable design systems, and ensure seamless developer handoff. Through practical assignments and real projects, you will build a professional portfolio that stands out to top employers.',
     syllabus: [
       { week: 'Weeks 1-2', title: 'UI UX Fundamentals & Wireframing', topics: ['Core principles of user experience design', 'Creating effective wireframes and user flows', 'Understanding target audience behaviors'] },
       { week: 'Weeks 3-4', title: 'Figma Mastery & Prototyping', topics: ['Figma interface and essential tools', 'Building interactive prototypes', 'Auto Layout and responsive design elements'] },
@@ -93,8 +93,8 @@ export const courses: Course[] = [
     level: 'Beginner to Professional',
     duration: '10 Weeks',
     students: '150+ Enrolled',
-    description: 'Master professional video editing, cinematic production, and visual storytelling in our comprehensive media training program.',
-    longDescription: 'Our Video Editing Course provides in-depth training on industry-standard post-production workflows. Whether you are a business owner looking to create marketing materials or a student aiming to become a professional editor, this program covers narrative structuring, audio mixing, and color grading. You will work on real projects that teach you how to assemble raw footage into compelling stories, optimized for both digital platforms and professional broadcasting.',
+    description: 'Master professional video editing, cinematic production, and visual storytelling in Ghaziabad at DevForDevs IT Academy.',
+    longDescription: 'Our Video Editing Course in Ghaziabad provides in-depth training on industry-standard post-production workflows. Whether you are a student aiming to become a professional editor, a creator, or a digital marketer, this program covers narrative structuring, audio mixing, and color grading. You will work on real projects that teach you how to assemble raw footage into compelling stories, optimized for both digital platforms and professional broadcasting.',
     syllabus: [
       { week: 'Weeks 1-3', title: 'Editing Fundamentals & Workflow', topics: ['Timeline management and workspace setup', 'Essential cutting and pacing techniques', 'Organizing media assets professionally'] },
       { week: 'Weeks 4-6', title: 'Advanced Visual Storytelling', topics: ['B-roll integration and narrative flow', 'Transition effects and visual framing', 'Formatting videos for various screen sizes'] },
@@ -126,8 +126,8 @@ export const courses: Course[] = [
     level: 'Beginner',
     duration: '6 Weeks',
     students: '100+ Enrolled',
-    description: 'Start your software development journey. Learn HTML5, CSS3, and JavaScript to build fully responsive websites from scratch.',
-    longDescription: 'This Online Coding Course is the perfect starting point for freshers, school students, and college students entering the IT sector. As a leading programming institute, we teach the foundational building blocks of the web: HTML5, CSS3, and JavaScript. You will learn to construct semantic layouts, apply responsive design techniques using CSS Flexbox and Grid, and add interactive logic. We prioritize hands-on practice through real projects, ensuring you are fully prepared for advanced programming classes.',
+    description: 'Start your software development journey in Ghaziabad. Learn HTML5, CSS3, and JavaScript to build fully responsive websites from scratch.',
+    longDescription: 'This Website Development Course in Ghaziabad is the perfect starting point for freshers, school students, and college students entering the IT sector. As Ghaziabad leading programming institute, we teach the foundational building blocks of the web: HTML5, CSS3, and JavaScript. You will learn to construct semantic layouts, apply responsive design techniques using CSS Flexbox and Grid, and add interactive logic with hands-on practice through real projects.',
     syllabus: [
       { week: 'Weeks 1-2', title: 'HTML5 Foundations', topics: ['Semantic HTML tags and web accessibility', 'Structuring web pages effectively', 'Working with forms, media, and tables'] },
       { week: 'Weeks 3-4', title: 'CSS3 & Responsive Design', topics: ['CSS styling properties and selectors', 'Flexbox and CSS Grid layout systems', 'Media queries for mobile-responsive interfaces'] },
@@ -269,8 +269,8 @@ export const courses: Course[] = [
     level: 'Advanced',
     duration: '12 Weeks',
     students: '140+ Enrolled',
-    description: 'Become a highly sought-after MERN Stack developer. Build complete software solutions combining MongoDB, Express.js, React.js, and Node.js.',
-    longDescription: 'Master the complete lifecycle of software engineering with our premium MERN Stack Course. This programming institute program bridges the gap between frontend interfaces and backend databases. You will develop comprehensive Real Projects that feature complex state management in React.js, robust routing in Express.js, scalable data storage in MongoDB, and seamless server execution in Node.js. Furthermore, we include extensive interview preparation to help you secure top roles in the technology sector.',
+    description: 'Become a highly sought-after MERN Stack developer in Ghaziabad. Build complete software solutions combining MongoDB, Express.js, React.js, and Node.js.',
+    longDescription: 'Master the complete lifecycle of software engineering with our premium MERN Stack Course in Ghaziabad at DevForDevs IT Academy. This program bridges the gap between frontend interfaces and backend databases. You will develop comprehensive Real Projects that feature complex state management in React.js, robust routing in Express.js, scalable data storage in MongoDB, and seamless server execution in Node.js. Furthermore, we include extensive interview preparation to help you secure top software engineering roles.',
     syllabus: [
       { week: 'Weeks 1-4', title: 'System Architecture & Database Planning', topics: ['Structuring a complete MERN stack application', 'Designing MongoDB collections and relations', 'Setting up the Node.js and Express.js backend'] },
       { week: 'Weeks 5-8', title: 'API Integration & React.js Frontend', topics: ['Connecting the React frontend to REST APIs', 'Managing global application state', 'Implementing user authentication workflows'] },
@@ -290,6 +290,35 @@ export const courses: Course[] = [
     accentColor: 'text-teal-500'
   },
   {
+    id: 'mean-stack',
+    title: 'MEAN Stack Course: Enterprise Full Stack Web Development',
+    category: 'Development',
+    iconName: 'Server',
+    level: 'Advanced',
+    duration: '12 Weeks',
+    students: '90+ Enrolled',
+    description: 'Master enterprise full stack software engineering with our MEAN Stack Course in Ghaziabad. Learn MongoDB, Express.js, Angular 19, and Node.js with live projects.',
+    longDescription: 'Our MEAN Stack Course in Ghaziabad provides specialized software development training designed for students and working professionals aiming for enterprise IT and banking software roles. Master the complete JavaScript and TypeScript ecosystem across MongoDB, Express.js, Angular, and Node.js. Build enterprise-scale applications with clean architecture, reactive forms, RxJS, and full cloud deployment.',
+    syllabus: [
+      { week: 'Weeks 1-3', title: 'TypeScript & Angular 19 Architecture', topics: ['Modern TypeScript features', 'Angular Standalone Components and Signals', 'Component data binding and directives'] },
+      { week: 'Weeks 4-6', title: 'Reactive Forms & State Management', topics: ['RxJS Observables and operators', 'NgRx state management workflows', 'Angular routing and route guards'] },
+      { week: 'Weeks 7-9', title: 'Node.js & Express API Development', topics: ['RESTful API architecture', 'Authentication with JWT and bcrypt', 'Middleware pipelines and error handling'] },
+      { week: 'Weeks 10-12', title: 'MongoDB & Cloud Deployment', topics: ['Mongoose data modeling and aggregation', 'Docker containerization', 'Cloud deployment and mock interview preparation'] }
+    ],
+    whatYouWillLearn: [
+      'Build scalable enterprise web applications with Angular 19 and Node.js',
+      'Design robust MongoDB schemas and complex aggregation pipelines',
+      'Implement secure JWT authentication and role-based access control',
+      'Deploy full-stack applications to cloud servers with CI/CD automation'
+    ],
+    prerequisites: ['JavaScript programming fundamentals', 'Basic understanding of HTML and CSS'],
+    tools: ['MongoDB', 'Express.js', 'Angular', 'Node.js', 'TypeScript', 'Tailwind CSS', 'Git'],
+    color: 'text-rose-500',
+    bgColor: 'bg-rose-500/10',
+    borderColor: 'hover:border-rose-500/40',
+    accentColor: 'text-rose-500'
+  },
+  {
     id: 'app-dev',
     title: 'React Native App Development Course',
     category: 'Development',
@@ -297,8 +326,8 @@ export const courses: Course[] = [
     level: 'Advanced',
     duration: '10 Weeks',
     students: '85+ Enrolled',
-    description: 'Build native mobile applications for iOS and Android using React Native, JavaScript, and modern mobile deployment workflows.',
-    longDescription: 'Expand your development skills into the mobile ecosystem with our React Native App Development Course. Learn to build cross-platform mobile applications using your existing JavaScript and React knowledge. This specialized software development training focuses on mobile-specific UI components, navigation structures, and native device feature integration. You will construct functional mobile applications, engage in intensive real projects, and learn the deployment processes for both the Apple App Store and Google Play Store.',
+    description: 'Build native mobile applications for iOS and Android in Ghaziabad using React Native, JavaScript, and modern mobile deployment workflows.',
+    longDescription: 'Expand your development skills into the mobile ecosystem with our React Native App Development Course in Ghaziabad at DevForDevs. Learn to build cross-platform mobile applications using your existing JavaScript and React knowledge. This specialized software development training focuses on mobile-specific UI components, navigation structures, and native device feature integration. You will construct functional mobile applications, engage in intensive real projects, and learn the deployment processes for both the Apple App Store and Google Play Store.',
     syllabus: [
       { week: 'Weeks 1-3', title: 'React Native Basics & Mobile UI', topics: ['Setting up the mobile development environment', 'Using mobile-specific Flexbox layouts', 'Implementing touch interactions and gestures'] },
       { week: 'Weeks 4-6', title: 'Navigation & Device Features', topics: ['Configuring stack and tab navigation', 'Accessing device cameras, locations, and storage', 'Managing local state and async storage'] },
@@ -325,8 +354,8 @@ export const courses: Course[] = [
     level: 'Beginner to Professional',
     duration: '8 Weeks',
     students: '95+ Enrolled',
-    description: 'Learn modern video editing workflows. Master timeline pacing, audio enhancements, and digital content creation for social platforms.',
-    longDescription: 'Designed for digital marketers, content creators, and media students, this advanced Video Editing Course provides practical training on producing high-impact visual content. You will learn the mechanics of storytelling through editing, focusing on assembly workflows, background audio design, and visual transitions. Whether participating in offline coding classes or online sessions, our professional instructors will guide you through real projects that simulate commercial video production standards.',
+    description: 'Master professional video editing workflows in Ghaziabad with DevForDevs. Learn timeline pacing, audio engineering, and viral content creation.',
+    longDescription: 'Designed for digital marketers, content creators, and media students, this advanced Video Editing Course in Ghaziabad provides practical training on producing high-impact visual content. You will learn the mechanics of storytelling through editing, focusing on assembly workflows, background audio design, and visual transitions at DevForDevs IT Academy.',
     syllabus: [
       { week: 'Weeks 1-3', title: 'Scripting & Visual Assembly', topics: ['Drafting engaging video scripts and storyboards', 'Organizing raw footage into cohesive timelines', 'Mastering the primary editing tools and shortcuts'] },
       { week: 'Weeks 4-5', title: 'Text, Subtitles & Visual Effects', topics: ['Designing dynamic on-screen text and graphics', 'Generating accurate subtitles for social media accessibility', 'Applying custom transition effects seamlessly'] },

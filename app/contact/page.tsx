@@ -6,25 +6,20 @@ import { ContactProcess } from '@/components/contact-process'
 import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
-  title:
-    "Contact DevForDevs | Website Development Company & IT Training Institute",
+  title: "Contact DevForDevs – IT Institute & Software Studio in Ghaziabad",
 
   description:
-    "Contact DevForDevs for Website Development, Mobile App Development, School ERP Software, UI/UX Design, SEO Services, AI Solutions and Professional IT Training. Get a free consultation today.",
+    "Visit DevForDevs IT Academy in Dasna, Ghaziabad or get in touch for Web Development, Mobile App Development, and IT Training Course inquiries. Call +91-8512889586.",
 
   keywords: [
-    "Contact DevForDevs",
-    "Website Development Company",
-    "Web Development Services",
-    "Mobile App Development Company",
-    "School ERP Software",
-    "SEO Services",
-    "UI UX Design",
-    "IT Training Institute",
-    "Software Development Company",
-    "Contact Software Company",
-    "Free Consultation",
-    "DevForDevs"
+    "contact devfordevs ghaziabad",
+    "it training institute in ghaziabad contact",
+    "coding classes in dasna ghaziabad",
+    "web development training ghaziabad address",
+    "computer coaching center ghaziabad",
+    "devfordevs phone number",
+    "devfordevs dasna ghaziabad",
+    "best computer institute near me ghaziabad"
   ],
 
   alternates: {

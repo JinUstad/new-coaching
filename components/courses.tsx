@@ -62,17 +62,17 @@ export function Courses() {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
             <BookOpen className="w-3.5 h-3.5 text-blue-500" />
-            <span>DEVFORDEVS ACADEMY</span>
+            <span>DEVFORDEVS ACADEMY – GHAZIABAD</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-foreground mb-4 tracking-tight">
-            Flagship Tuition &amp;{' '}
+            Top IT Training &amp;{' '}
             <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-300 dark:to-white bg-clip-text text-transparent">
-              Job-Ready IT Courses
+              Job-Ready Courses in Ghaziabad
             </span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-500 mx-auto rounded-full mb-6" />
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Practical, project-driven training designed to take you from fundamentals to building production-grade full-stack applications.
+          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Join Ghaziabad&apos;s premier software training institute. Master Web Development, Mobile App Development, MERN &amp; MEAN Stack, UI/UX Design, and Video Editing with live commercial projects and 100% placement support.
           </p>
         </motion.div>
 

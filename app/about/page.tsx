@@ -8,26 +8,20 @@ import { AboutFaq } from '@/components/about-faq'
 import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
-  title: "About DevForDevs | Website Development Company & IT Training Institute",
+  title: "About DevForDevs – Top IT Training Institute & Software Company in Ghaziabad",
 
   description:
-    "Learn about DevForDevs, a leading Website Development Company offering Web Development, Mobile App Development, School ERP Software, UI/UX Design, SEO Services, AI Solutions and Professional IT Training in India.",
+    "Learn about DevForDevs, Ghaziabad's premier IT training institute and software development studio. We mentor students in Web Development, App Development, and Full-Stack Engineering while delivering cutting-edge software solutions.",
 
   keywords: [
-    "About DevForDevs",
-    "Website Development Company",
-    "Web Development Company India",
-    "App Development Company",
-    "School ERP",
-    "Software Development Company",
-    "UI UX Design",
-    "SEO Services",
-    "IT Training Institute",
-    "Full Stack Development",
-    "React JS",
-    "Next.js",
-    "Node.js",
-    "MERN Stack",
+    "about devfordevs",
+    "best it training institute in ghaziabad",
+    "software development company in ghaziabad",
+    "web development institute in ghaziabad",
+    "coding classes in dasna ghaziabad",
+    "full stack developer training ghaziabad",
+    "app development company ghaziabad",
+    "devfordevs it academy"
   ],
 
   alternates: {

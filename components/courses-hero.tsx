@@ -71,7 +71,7 @@ export function CoursesHero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            <span>🚀 2026 Updated Tech Stack: React 19 • Next.js 15 • MERN • AI Tools</span>
+            <span>🚀 Best IT Training Institute in Ghaziabad: Web &amp; App Development • MERN &amp; MEAN Stack</span>
           </motion.div>
 
           {/* Main H1 Heading */}
@@ -81,10 +81,10 @@ export function CoursesHero() {
           >
             Master Modern{' '}
             <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              MERN Stack & Full-Stack
+              Web &amp; App Development
             </span>
             <br />
-            Software Engineering
+            Courses in Ghaziabad
           </motion.h1>
 
           {/* Subtitle with Keyword-Rich SEO */}
@@ -92,7 +92,7 @@ export function CoursesHero() {
             variants={itemVariants}
             className="text-base sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
           >
-            Join India&apos;s premier software training institute. Build scalable web applications, real SaaS products, and mobile apps with <strong className="text-foreground font-semibold">React.js, Next.js 15, Node.js, MongoDB, and UI/UX Design</strong> under live 1-on-1 mentorship.
+            Join Ghaziabad&apos;s premier software training institute. Build production-grade web applications, iOS/Android mobile apps, and cinematic media with <strong className="text-foreground font-semibold">Web Development, React Native, MERN &amp; MEAN Stack, UI/UX Design, and Video Editing</strong> with 100% placement support.
           </motion.p>
 
           {/* Action CTAs */}

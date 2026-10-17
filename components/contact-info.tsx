@@ -117,10 +117,10 @@ export function ContactInfo() {
             <div className="p-7 rounded-2xl bg-background border border-border hover:border-primary/40 transition-all shadow-sm">
               <h3 className="text-xl font-bold text-foreground mb-3 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-primary" />
-                <span>Our Studio Location</span>
+                <span>Our Institute &amp; Studio Location</span>
               </h3>
               <p className="text-muted-foreground text-xs leading-relaxed mb-5">
-                DevforDevs operates as a hybrid tech studio. We host architecture workshops and consultations at our collaborative hub.
+                DevForDevs operates as Ghaziabad&apos;s premier IT Academy and tech studio. We conduct in-person coding classes, project workshops, and student admissions at our campus.
               </p>
 
               {/* Stylized Visual Mock Map */}
@@ -148,7 +148,7 @@ export function ContactInfo() {
                 </div>
 
                 <div className="absolute bottom-2.5 left-2.5 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/15 text-[10px] font-mono text-white/90">
-                  LAT: 28.6276° N | LON: 77.2166° E
+                  LAT: 28.6812° N | LON: 77.5311° E (Ghaziabad)
                 </div>
 
                 <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
@@ -168,7 +168,7 @@ export function ContactInfo() {
                     rel="noopener noreferrer"
                     className="text-foreground font-medium hover:text-primary transition-colors cursor-pointer"
                   >
-                    DevforDevs Space, Delhi, India (Click to open map)
+                    DevForDevs IT Academy, Rafikabad Colony, Dasna, Ghaziabad, Uttar Pradesh 201001 (Click to open map)
                   </a>
                 </div>
                 <div className="flex gap-2.5">
@@ -180,7 +180,7 @@ export function ContactInfo() {
                 <div className="flex gap-2.5">
                   <Globe className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                   <span className="text-muted-foreground">
-                    Real-time interactive engineering &amp; coaching classes
+                    In-Person Ghaziabad Batches &amp; Online Interactive Classes
                   </span>
                 </div>
               </div>

@@ -9,27 +9,24 @@ import { ServicesCta } from '@/components/services-cta'
 import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
-  title: "Website Development Services | App Development, ERP & SEO | DevForDevs",
+  title: "Best Web Development & App Development Company in Ghaziabad | DevForDevs",
 
   description:
-    "Explore DevForDevs professional services including Website Development, Mobile App Development, School ERP Software, Custom Software Development, UI/UX Design, SEO Services, AI Solutions and IT Training.",
+    "DevForDevs is Ghaziabad's premier software development company offering Custom Website Development, Mobile App Development, School ERP Software, UI/UX Design, and SEO Services in Ghaziabad & Delhi NCR.",
 
   keywords: [
-    "Website Development Services",
-    "Web Development Company",
-    "Mobile App Development",
-    "School ERP Software",
-    "ERP Development",
-    "Custom Software Development",
-    "React JS Development",
-    "Next.js Development",
-    "Node.js Development",
-    "MERN Stack Development",
-    "UI UX Design Services",
-    "SEO Services",
-    "AI Solutions",
-    "IT Training",
-    "DevForDevs"
+    "best web development company in ghaziabad",
+    "mobile app development in ghaziabad",
+    "school erp software development in ghaziabad",
+    "website development services ghaziabad",
+    "custom software development company ghaziabad",
+    "ui ux design services in ghaziabad",
+    "seo services in ghaziabad",
+    "react js development company ghaziabad",
+    "next.js development company india",
+    "mern stack development ghaziabad",
+    "it services company in dasna ghaziabad",
+    "devfordevs"
   ],
 
   alternates: {

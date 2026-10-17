@@ -7,16 +7,17 @@ import { getAllBlogs } from '@/lib/blog-service'
 import { formatDate } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  title: 'Blog & Technical Articles | DevForDevs',
-  description: 'Explore the latest articles, tutorials, and insights on Website Development, Mobile App Development, Next.js, AI, and Software Engineering by DevForDevs.',
+  title: 'Blog, Web Development & IT Tutorials | DevForDevs Ghaziabad',
+  description: 'Explore the latest tutorials, roadmaps, and insights on Web Development, Mobile App Development, MERN Stack, AI, and Software Engineering by DevForDevs IT Academy Ghaziabad.',
   keywords: [
     'Web Development Blog',
-    'Next.js Tutorials',
+    'MERN Stack Tutorial Ghaziabad',
+    'Next.js 15 Tutorials',
     'React 19 Guides',
     'Mobile App Development Articles',
     'Software Architecture',
-    'Full Stack Guides',
-    'DevForDevs'
+    'IT Training Institute in Ghaziabad',
+    'DevForDevs Blog'
   ],
   alternates: {
     canonical: 'https://www.devfordevs.in/blog',
