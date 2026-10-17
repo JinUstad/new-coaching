@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Code2, Sparkles, Cpu, ShieldCheck } from 'lucide-react'
+import { SpotlightCard } from '@/components/spotlight-card'
 
 export function About() {
   const { ref, inView } = useInView({
@@ -34,22 +35,16 @@ export function About() {
       icon: Code2,
       title: 'Full-Stack Engineering',
       desc: 'Robust architectures powered by React 19, Next.js, Node.js, and Supabase PostgreSQL with strict type safety.',
-      borderGlow: 'hover:border-blue-500/50',
-      iconBg: 'bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800',
     },
     {
       icon: Cpu,
       title: 'Modern AI & Scalability',
       desc: 'Integrating advanced LLM workflows, custom AI automations, and ultra-fast Core Web Vitals optimizations.',
-      borderGlow: 'hover:border-sky-500/50',
-      iconBg: 'bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800',
     },
     {
       icon: ShieldCheck,
       title: 'White-Label & Reliability',
       desc: 'Trusted tech partner for global digital agencies with 100% confidential NDA protection and on-time shipping.',
-      borderGlow: 'hover:border-blue-600/50',
-      iconBg: 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800',
     },
   ]
 
@@ -57,10 +52,10 @@ export function About() {
     <section
       id="about"
       ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/60 dark:bg-[#070e1e] relative overflow-hidden border-t border-slate-200/80 dark:border-blue-900/40"
+      className="py-24 px-4 sm:px-6 lg:px-8 bg-card/40 relative overflow-hidden border-t border-border/80"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
@@ -72,8 +67,8 @@ export function About() {
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto">
             <motion.div variants={itemVariants} className="mb-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-wider shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
                 <span>WHO WE ARE &amp; WHAT WE DO</span>
               </div>
             </motion.div>
@@ -82,10 +77,11 @@ export function About() {
               className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight"
             >
               Engineering Digital Experiences at{' '}
-              <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 dark:from-amber-200 dark:via-amber-400 dark:to-white bg-clip-text text-transparent">
                 DevForDevs
               </span>
             </motion.h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-primary via-amber-400 to-primary/40 mx-auto rounded-full my-6" />
             <motion.p
               variants={itemVariants}
               className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed"
@@ -104,22 +100,26 @@ export function About() {
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon
               return (
-                <motion.div
+                <SpotlightCard
                   key={idx}
                   variants={itemVariants}
                   whileHover={{ y: -6 }}
-                  className={`p-6 rounded-2xl bg-white dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 ${pillar.borderGlow} transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 group relative overflow-hidden`}
+                  spotlightColor="rgba(245, 158, 11, 0.12)"
+                  borderColor="rgba(245, 158, 11, 0.35)"
+                  className="p-8 group shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-primary/10 flex flex-col justify-between"
                 >
-                  <div className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-5 ${pillar.iconBg} transition-transform group-hover:scale-110`}>
-                    <Icon className="w-6 h-6" />
+                  <div>
+                    <div className="w-14 h-14 rounded-2xl bg-background/90 border border-border flex items-center justify-center mb-6 group-hover:border-primary/50 transition-all shadow-sm">
+                      <Icon className="w-7 h-7 text-primary group-hover:text-amber-400 transition-colors" />
+                    </div>
+                    <h3 className="text-lg font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {pillar.desc}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </motion.div>
+                </SpotlightCard>
               )
             })}
           </motion.div>

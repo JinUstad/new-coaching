@@ -40,20 +40,20 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden flex items-center bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(37,99,235,0.08),transparent_70%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(59,130,246,0.15),transparent_75%)]"
+      className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden flex items-center bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(217,119,6,0.06),transparent_70%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(245,158,11,0.12),transparent_75%)]"
     >
       {/* Floating background ambient glow orbs */}
       <motion.div
-        animate={{ y: [0, -25, 0], x: [0, 15, 0], opacity: [0.35, 0.6, 0.35] }}
+        animate={{ y: [0, -25, 0], x: [0, 15, 0], opacity: [0.3, 0.55, 0.3] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-16 right-5 sm:right-20 w-72 sm:w-96 h-72 sm:h-96 bg-blue-500/15 rounded-full blur-[110px] pointer-events-none"
+        className="absolute top-16 right-5 sm:right-20 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/15 rounded-full blur-[110px] pointer-events-none"
       />
       <motion.div
-        animate={{ y: [0, 25, 0], x: [0, -15, 0], opacity: [0.3, 0.55, 0.3] }}
+        animate={{ y: [0, 25, 0], x: [0, -15, 0], opacity: [0.25, 0.45, 0.25] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-16 left-5 sm:left-20 w-72 sm:w-96 h-72 sm:h-96 bg-sky-400/15 rounded-full blur-[110px] pointer-events-none"
+        className="absolute bottom-16 left-5 sm:left-20 w-72 sm:w-96 h-72 sm:h-96 bg-yellow-400/10 dark:bg-amber-400/10 rounded-full blur-[110px] pointer-events-none"
       />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-blue-400/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-amber-400/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="w-full max-w-5xl mx-auto relative z-10">
         <motion.div
@@ -64,12 +64,12 @@ export function Hero() {
         >
           {/* Top Pill / Badge */}
           <motion.div variants={itemVariants} className="mb-6">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold shadow-sm backdrop-blur-md">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300 text-xs font-semibold shadow-sm backdrop-blur-md">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>Full-Stack IT Services &amp; White-Label Development</span>
             </div>
           </motion.div>
@@ -81,7 +81,7 @@ export function Hero() {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 text-center tracking-tight text-foreground"
             >
               Your Development Team,{' '}
-              <span className="block mt-2 bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent">
+              <span className="block mt-2 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-100 bg-clip-text text-transparent">
                 Without the Hiring Overhead.
               </span>
             </motion.h1>
@@ -107,7 +107,7 @@ export function Hero() {
                 <motion.div
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-8 py-4 bg-gradient-to-r from-blue-600 via-blue-600 to-sky-600 text-white rounded-xl font-bold shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 hover:brightness-110 transition-all w-full sm:w-auto text-center cursor-pointer block text-base"
+                  className="px-8 py-4 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 dark:from-amber-400 dark:via-amber-500 dark:to-yellow-500 text-slate-950 font-bold rounded-xl shadow-xl shadow-amber-500/20 hover:shadow-amber-500/35 hover:brightness-105 transition-all w-full sm:w-auto text-center cursor-pointer block text-base"
                 >
                   Start a Project
                 </motion.div>
@@ -120,9 +120,9 @@ export function Hero() {
                 <motion.div
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-8 py-4 border-2 border-blue-600/40 text-blue-600 dark:text-blue-400 bg-white/80 dark:bg-blue-950/20 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:border-blue-600 rounded-xl font-bold shadow-md shadow-blue-500/10 transition-all flex items-center justify-center gap-2 w-full sm:w-auto text-center cursor-pointer block text-base backdrop-blur-sm"
+                  className="px-8 py-4 border-2 border-amber-500/40 text-amber-700 dark:text-amber-300 bg-white/80 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-900/30 hover:border-amber-500 rounded-xl font-bold shadow-md shadow-amber-500/10 transition-all flex items-center justify-center gap-2 w-full sm:w-auto text-center cursor-pointer block text-base backdrop-blur-sm"
                 >
-                  <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                  <Users className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   Partner With Us
                 </motion.div>
               </Link>

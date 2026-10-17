@@ -9,7 +9,9 @@ import {
   Zap,
   HeartHandshake,
   Lightbulb,
+  Sparkles,
 } from 'lucide-react'
+import { SpotlightCard } from '@/components/spotlight-card'
 
 const benefits = [
   {
@@ -79,25 +81,29 @@ export function WhyChooseMe() {
     <section
       id="why-choose-me"
       ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/60 dark:bg-[#070e1e] border-y border-slate-200/80 dark:border-blue-900/40 relative overflow-hidden"
+      className="py-24 px-4 sm:px-6 lg:px-8 bg-card/40 border-y border-border/80 relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-primary/5 rounded-full blur-[150px] pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
-            <Lightbulb className="w-3.5 h-3.5 text-blue-500" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
             <span>THE DEVFORDEVS ADVANTAGE</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 tracking-tight text-foreground">
             Why High-Growth Teams{' '}
-            <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 dark:from-amber-200 dark:via-amber-400 dark:to-white bg-clip-text text-transparent">
               Choose DevForDevs
             </span>
           </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary via-amber-400 to-primary/40 mx-auto rounded-full mb-6" />
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Discover what sets our engineering and mentorship apart, and why agencies and companies trust us to build their products.
           </p>
@@ -110,32 +116,33 @@ export function WhyChooseMe() {
           animate={inView ? 'visible' : 'hidden'}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {benefits.map((benefit, index) => {
+          {benefits.map((benefit) => {
             const Icon = benefit.icon
             return (
-              <motion.div
+              <SpotlightCard
                 key={benefit.title}
                 variants={cardVariants}
-                whileHover={{
-                  y: -6,
-                  boxShadow: '0 20px 25px -5px rgba(37, 99, 235, 0.12)',
-                }}
-                className="p-8 rounded-2xl bg-white dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 hover:border-blue-500/60 transition-all duration-300 group relative overflow-hidden shadow-sm"
+                whileHover={{ y: -6 }}
+                spotlightColor="rgba(245, 158, 11, 0.12)"
+                borderColor="rgba(245, 158, 11, 0.35)"
+                className="p-8 flex flex-col justify-between group shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-primary/10"
               >
-                <motion.div
-                  whileHover={{ scale: 1.15, rotate: 6 }}
-                  className="w-14 h-14 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 flex items-center justify-center mb-6 group-hover:border-blue-400 transition-all"
-                >
-                  <Icon className="w-7 h-7 text-blue-600 dark:text-blue-400 group-hover:text-blue-500 transition-colors" />
-                </motion.div>
+                <div>
+                  <motion.div
+                    whileHover={{ scale: 1.15, rotate: 6 }}
+                    className="w-14 h-14 rounded-2xl bg-background/90 border border-border flex items-center justify-center mb-6 group-hover:border-primary/50 transition-all shadow-sm"
+                  >
+                    <Icon className="w-7 h-7 text-primary group-hover:text-amber-400 transition-colors" />
+                  </motion.div>
 
-                <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {benefit.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {benefit.description}
-                </p>
-              </motion.div>
+                  <h3 className="text-lg sm:text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {benefit.description}
+                  </p>
+                </div>
+              </SpotlightCard>
             )
           })}
         </motion.div>
