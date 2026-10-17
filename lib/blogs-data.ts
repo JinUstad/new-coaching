@@ -29,9 +29,9 @@ export const blogs: BlogPost[] = [
       avatar: 'DFD',
       role: 'Full-Stack Developer & Head Coach'
     },
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
-    borderColor: 'hover:border-blue-500/40',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
+    borderColor: 'hover:border-amber-500/40',
     content: [
       'The modern website development ecosystem moves incredibly fast. For software development professionals, the latest releases of React.js and Next.js mark one of the most significant architectural milestones in recent history. We are transitioning from client-heavy architectures to server-centric systems, which fundamentally changes how we approach frontend development and backend development integration.',
       'In the early days of web development, client-side rendering was the standard for single-page applications. However, this approach often led to large JavaScript bundles and slower initial load times, negatively impacting Google SEO and user experience. Today, React.js and Next.js provide a hybrid solution that allows developers to render components on the server while maintaining interactive client-side features.',
@@ -153,9 +153,9 @@ export const blogs: BlogPost[] = [
       avatar: 'DFD',
       role: 'Full-Stack Developer & Head Coach'
     },
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
-    borderColor: 'hover:border-blue-500/40',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
+    borderColor: 'hover:border-amber-500/40',
     content: [
       'Type safety is no longer just a luxury; it is a prerequisite for shipping robust website development projects. With the release of Next.js and React.js, TypeScript integration has evolved, especially concerning server-client boundaries and dynamic routing parameters.',
       'For software engineering teams, TypeScript acts as a strict contract between the frontend development UI and the backend development APIs. When data structures change in the database, TypeScript immediately flags the corresponding frontend components that need updating, preventing disastrous runtime errors in production.',

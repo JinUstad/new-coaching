@@ -59,35 +59,35 @@ export function PromptSpecialClass() {
       className="py-24 px-4 sm:px-6 lg:px-8 bg-background relative overflow-hidden border-t border-border"
     >
       {/* Background ambient accents */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-blue-500/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/4 right-[10%] w-[350px] h-[350px] bg-sky-400/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-primary/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/4 right-[10%] w-[350px] h-[350px] bg-amber-400/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="p-8 sm:p-12 md:p-16 rounded-3xl bg-white dark:bg-[#0e1a32] border border-blue-200/80 dark:border-blue-900/50 relative overflow-hidden shadow-2xl hover:border-blue-500/40 transition-colors duration-500"
+          className="p-8 sm:p-12 md:p-16 rounded-3xl bg-card border border-border/80 relative overflow-hidden shadow-2xl hover:border-primary/40 transition-colors duration-500"
         >
           {/* Subtle glow border at top */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-90" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-90" />
 
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Context */}
             <div className="lg:col-span-7 space-y-6">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-bold tracking-wide uppercase">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold tracking-wide uppercase shadow-sm">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
                 </span>
-                <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
                 <span>Special Live cohort</span>
               </div>
 
               {/* Title */}
               <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground leading-tight tracking-tight">
                 Prompt Engineering{' '}
-                <span className="bg-gradient-to-r from-blue-600 to-sky-500 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent block sm:inline">
+                <span className="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 bg-clip-text text-transparent block sm:inline">
                   Special Class
                 </span>{' '}
                 is Here
@@ -107,7 +107,7 @@ export function PromptSpecialClass() {
                       variants={childVariants}
                       className="flex gap-3 items-start"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400">
+                      <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 text-primary">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
@@ -125,7 +125,7 @@ export function PromptSpecialClass() {
                   <motion.div
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all cursor-pointer text-sm sm:text-base"
+                    className="px-8 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-400/25 hover:shadow-amber-400/40 transition-all cursor-pointer text-sm sm:text-base"
                   >
                     Explore Class Details
                     <ArrowRight className="w-4 h-4" />
@@ -135,7 +135,7 @@ export function PromptSpecialClass() {
                   <motion.div
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    className="px-8 py-3.5 border border-slate-200 dark:border-blue-900/50 bg-white dark:bg-[#080f1e] hover:bg-slate-50 dark:hover:bg-slate-900 text-foreground font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer text-sm sm:text-base"
+                    className="px-8 py-3.5 border border-border bg-card hover:border-primary/50 text-foreground font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer text-sm sm:text-base"
                   >
                     Inquire Timings
                   </motion.div>
@@ -172,13 +172,13 @@ export function PromptSpecialClass() {
                     <br />
                     <span className="text-slate-500"># Role: Senior Reasoning Agent</span>
                     <br />
-                    <span className="text-blue-400">&lt;thinking&gt;</span>
+                    <span className="text-amber-400">&lt;thinking&gt;</span>
                     <br />
                     &nbsp;&nbsp;Always analyze constraints step-by-step
                     <br />
                     &nbsp;&nbsp;before formulating the final JSON output.
                     <br />
-                    <span className="text-blue-400">&lt;/thinking&gt;</span>
+                    <span className="text-amber-400">&lt;/thinking&gt;</span>
                     <br />
                     <span className="text-slate-500"># Output format: strict JSON as specified</span>
                     <br />
@@ -186,7 +186,7 @@ export function PromptSpecialClass() {
                   </div>
 
                   <div>
-                    <span className="text-purple-400">def</span> <span className="text-blue-400">execute_agent_loop</span>(prompt, tools):
+                    <span className="text-purple-400">def</span> <span className="text-amber-400">execute_agent_loop</span>(prompt, tools):
                     <br />
                     &nbsp;&nbsp;<span className="text-slate-500"># Leverage dynamic cache &amp; function calls</span>
                     <br />

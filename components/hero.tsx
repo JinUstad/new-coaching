@@ -136,16 +136,16 @@ export function Hero() {
               <Link
                 href="/agency-partner"
                 onClick={() => trackEvent('agency_partner_click', { source: 'hero_banner' })}
-                className="group block p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0e1a32] border border-blue-200/80 dark:border-blue-900/40 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-500/10 transition-all text-left relative overflow-hidden backdrop-blur-md"
+                className="group block p-4 sm:p-5 rounded-2xl bg-card border border-border/80 hover:border-amber-400/60 hover:shadow-xl hover:shadow-amber-500/10 transition-all text-left relative overflow-hidden backdrop-blur-md"
               >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-600 via-sky-500 to-blue-400 opacity-80" />
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 opacity-80" />
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5 sm:mt-0 border border-blue-200 dark:border-blue-800">
+                    <div className="p-2.5 rounded-xl bg-amber-400/10 text-amber-500 shrink-0 mt-0.5 sm:mt-0 border border-amber-400/25">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-xs font-black uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-0.5">
+                      <div className="text-xs font-black uppercase tracking-wider text-amber-500 mb-0.5">
                         For Digital &amp; Marketing Agencies
                       </div>
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -153,7 +153,7 @@ export function Hero() {
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-all flex items-center gap-1 shrink-0 self-end sm:self-center">
+                  <span className="text-xs font-bold text-amber-500 group-hover:translate-x-1 transition-all flex items-center gap-1 shrink-0 self-end sm:self-center">
                     Explore Partnership
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -172,7 +172,7 @@ export function Hero() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.4 + index * 0.08 }}
-                  className="px-3.5 py-1.5 bg-white dark:bg-[#0e1a32] border border-slate-200 dark:border-blue-900/50 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-sm hover:shadow-blue-500/20 transition-all cursor-default"
+                  className="px-3.5 py-1.5 bg-card/80 border border-border/80 rounded-full text-xs font-semibold text-foreground/80 hover:border-amber-400/60 hover:text-amber-400 hover:shadow-sm hover:shadow-amber-400/20 transition-all cursor-default"
                 >
                   {badge}
                 </motion.div>

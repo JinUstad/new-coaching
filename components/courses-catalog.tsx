@@ -51,7 +51,7 @@ const CATEGORIES = [
 ]
 
 const courseBadgeMap: Record<string, { text: string; color: string }> = {
-  'nextjs-mastery': { text: '🔥 Flagship 2026', color: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
+  'nextjs-mastery': { text: '🔥 Flagship 2026', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
   'fullstack-dev': { text: '⚡ High Placement', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
   'frontend-dev': { text: '⭐ Most Popular', color: 'bg-purple-500/10 text-purple-400 border-purple-500/20' },
   'prompt-engineering': { text: '🤖 AI Special', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },

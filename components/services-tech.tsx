@@ -8,8 +8,8 @@ const techCategories = [
   {
     title: 'Frontend Tech',
     icon: Code2,
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
     skills: ['Next.js (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion'],
   },
   {

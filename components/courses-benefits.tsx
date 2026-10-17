@@ -10,9 +10,9 @@ const benefits = [
     title: 'Live Sandbox & Code Reviews',
     description: 'Submit your weekly assignments via GitHub pull requests. Receive personalized video code reviews emphasizing architecture, TypeScript types, and Core Web Vitals optimizations.',
     tag: '100% Practical',
-    color: 'text-blue-500',
-    bg: 'bg-blue-500/10',
-    border: 'group-hover:border-blue-500/50'
+    color: 'text-amber-500',
+    bg: 'bg-amber-500/10',
+    border: 'group-hover:border-amber-500/50'
   },
   {
     icon: MessageSquare,

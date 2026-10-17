@@ -44,9 +44,9 @@ export function CoursesSchedule() {
         'Intensive hands-on lab projects & sprint challenges'
       ],
       icon: Sun,
-      color: 'text-blue-500',
-      bgColor: 'bg-blue-500/10',
-      borderGlow: 'hover:border-blue-500/50'
+      color: 'text-amber-500',
+      bgColor: 'bg-amber-500/10',
+      borderGlow: 'hover:border-amber-500/50'
     },
     {
       title: 'Weekend Executive Track',

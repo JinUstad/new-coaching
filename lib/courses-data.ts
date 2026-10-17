@@ -47,12 +47,12 @@ export const courses: Course[] = [
     ],
     prerequisites: ['Basic HTML5, CSS3, and JavaScript knowledge', 'A computer with an internet connection'],
     tools: ['Next.js', 'React.js', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Git', 'GitHub'],
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
-    borderColor: 'hover:border-blue-500/40 group-hover:border-blue-500/50',
-    accentColor: 'text-blue-500',
-    colorFrom: 'from-blue-500/10',
-    colorTo: 'to-indigo-500/10'
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
+    borderColor: 'hover:border-amber-500/40 group-hover:border-amber-500/50',
+    accentColor: 'text-amber-500',
+    colorFrom: 'from-amber-500/10',
+    colorTo: 'to-yellow-500/10'
   },
   {
     id: 'design-systems',
@@ -141,11 +141,11 @@ export const courses: Course[] = [
     ],
     prerequisites: ['No prior programming background required', 'A laptop or desktop computer'],
     tools: ['HTML5', 'CSS3', 'JavaScript', 'Git', 'GitHub', 'VS Code'],
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
-    borderColor: 'hover:border-blue-500/40',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
+    borderColor: 'hover:border-amber-500/40',
     roadmapImage: '/web development.png',
-    accentColor: 'text-blue-500'
+    accentColor: 'text-amber-500'
   },
   {
     id: 'figma-dev',

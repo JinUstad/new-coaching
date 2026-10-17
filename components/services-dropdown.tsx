@@ -32,7 +32,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 const ICON_STYLES: Record<string, string> = {
   'artificial-intelligence': 'bg-purple-100 text-purple-600 dark:bg-purple-950/70 dark:text-purple-300',
-  'api-development': 'bg-blue-100 text-blue-600 dark:bg-blue-950/70 dark:text-blue-300',
+  'api-development': 'bg-amber-100 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300',
   'website-development': 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300',
   'application-development': 'bg-orange-100 text-orange-600 dark:bg-orange-950/70 dark:text-orange-300',
   'application-maintenance': 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
@@ -87,7 +87,7 @@ export function ServicesDropdown({ onClose }: ServicesDropdownProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {OUR_SERVICES.map((item) => {
               const IconComp = (item.iconName && ICON_MAP[item.iconName]) ? ICON_MAP[item.iconName] : Sparkles
-              const iconStyleClass = ICON_STYLES[item.slug] || 'bg-blue-100 text-blue-600'
+              const iconStyleClass = ICON_STYLES[item.slug] || 'bg-amber-100 text-amber-600'
 
               return (
                 <Link

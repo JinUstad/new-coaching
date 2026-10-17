@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Mail, ArrowUp, Phone, ShieldCheck } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
 
 export function Footer() {
   const scrollToTop = () => {
@@ -45,27 +46,14 @@ export function Footer() {
               className="md:col-span-2"
             >
               <Link href="/" className="inline-flex items-center gap-3 mb-4 group">
-                <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-blue-400 p-[1.5px] shadow-md shadow-blue-500/20 flex items-center justify-center overflow-hidden">
-                  <div className="w-full h-full rounded-[10px] bg-white dark:bg-[#080f1e] flex items-center justify-center p-1">
-                    <Image
-                      src="/favicon-icon.png"
-                      alt="DevforDevs Logo"
-                      width={28}
-                      height={28}
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
-                <span className="text-2xl font-black bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 dark:from-blue-400 dark:via-sky-400 dark:to-white bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
-                  DevforDevs
-                </span>
+                <BrandLogo size={40} showText={true} />
               </Link>
               <p className="text-muted-foreground text-sm leading-relaxed mb-4">
                 High-performance full-stack web and app engineering for direct businesses and
                 trusted white-label offshore development partner for digital &amp; marketing agencies worldwide.
               </p>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-semibold shadow-sm">
+                <ShieldCheck className="w-3.5 h-3.5 text-primary" />
                 <span>100% White-Label &bull; NDA Friendly</span>
               </div>
             </motion.div>

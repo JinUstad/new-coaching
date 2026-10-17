@@ -9,6 +9,7 @@ import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react'
 import { ServicesDropdown } from '@/components/services-dropdown'
 import { OUR_SERVICES, FIXES_BY_AREA } from '@/lib/services-data'
 import { trackEvent } from '@/lib/analytics'
+import { BrandLogo } from '@/components/brand-logo'
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -103,36 +104,13 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center h-20">
-          {/* Logo with official emblem */}
+          {/* Brand New Modern Emblem & Logo */}
           <Link
             href="/"
             title="DevforDevs Homepage"
-            className="flex items-center gap-2.5 cursor-pointer shrink-0 group select-none"
+            className="flex items-center cursor-pointer shrink-0 group select-none"
           >
-            <motion.div
-              whileHover={{ scale: 1.08, rotate: -2 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-secondary to-accent p-[1.5px] shadow-lg shadow-primary/25 flex items-center justify-center overflow-hidden"
-            >
-              <div className="w-full h-full rounded-[10px] bg-background/95 flex items-center justify-center p-1 overflow-hidden">
-                <Image
-                  src="/favicon-icon.png"
-                  alt="DevforDevs Logo"
-                  width={30}
-                  height={30}
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            </motion.div>
-            <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
-                DevforDevs
-              </span>
-              <span className="text-[9px] tracking-widest uppercase font-semibold text-muted-foreground -mt-1 hidden sm:block">
-                Tech &amp; IT Institute
-              </span>
-            </div>
+            <BrandLogo size={42} showText={true} />
           </Link>
 
           {/* Desktop Menu */}
@@ -235,7 +213,7 @@ export function Navbar() {
               <motion.div
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="px-5 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-shadow cursor-pointer block text-xs tracking-wide"
+                className="px-5 py-2.5 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 rounded-xl font-bold hover:shadow-lg hover:shadow-amber-400/25 transition-all cursor-pointer block text-xs tracking-wide"
               >
                 Let&apos;s Work Together
               </motion.div>
@@ -421,7 +399,7 @@ export function Navbar() {
               >
                 <motion.div
                   whileTap={{ scale: 0.95 }}
-                  className="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold text-center cursor-pointer block text-sm mt-3"
+                  className="px-6 py-2.5 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 rounded-xl font-bold text-center cursor-pointer block text-sm mt-3 shadow-md shadow-amber-400/20"
                 >
                   Let&apos;s Work Together
                 </motion.div>

@@ -55,32 +55,32 @@
   --card-foreground: #18191f;
   --popover: #ffffff;
   --popover-foreground: #18191f;
-  --primary: #d97706;
+  --primary: #ca8a04;
   --primary-foreground: #ffffff;
   --secondary: #475569;
   --secondary-foreground: #ffffff;
   --muted: #f4f4f2;
   --muted-foreground: #57534e;
-  --accent: #f59e0b;
+  --accent: #eab308;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --border: #e7e5e0;
   --input: #e7e5e0;
-  --ring: #d97706;
-  --chart-1: #d97706;
-  --chart-2: #f59e0b;
-  --chart-3: #fbbf24;
+  --ring: #ca8a04;
+  --chart-1: #ca8a04;
+  --chart-2: #eab308;
+  --chart-3: #facc15;
   --chart-4: #64748b;
   --chart-5: #94a3b8;
   --radius: 0.85rem;
   --sidebar: #f7f7f5;
   --sidebar-foreground: #18191f;
-  --sidebar-primary: #d97706;
+  --sidebar-primary: #ca8a04;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f59e0b;
+  --sidebar-accent: #eab308;
   --sidebar-accent-foreground: #18191f;
   --sidebar-border: #e7e5e0;
-  --sidebar-ring: #d97706;
+  --sidebar-ring: #ca8a04;
 }
 
 .dark {
@@ -90,31 +90,31 @@
   --card-foreground: #f8fafc;
   --popover: #10121a;
   --popover-foreground: #f8fafc;
-  --primary: #f59e0b;
+  --primary: #facc15;
   --primary-foreground: #08090d;
   --secondary: #94a3b8;
   --secondary-foreground: #08090d;
   --muted: #171a25;
   --muted-foreground: #94a3b8;
-  --accent: #fbbf24;
+  --accent: #fde047;
   --accent-foreground: #08090d;
   --destructive: #f87171;
-  --border: #202434;
-  --input: #202434;
-  --ring: #f59e0b;
-  --chart-1: #f59e0b;
-  --chart-2: #fbbf24;
+  --border: #222638;
+  --input: #222638;
+  --ring: #facc15;
+  --chart-1: #facc15;
+  --chart-2: #fde047;
   --chart-3: #fef08a;
   --chart-4: #94a3b8;
   --chart-5: #cbd5e1;
   --sidebar: #10121a;
   --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #f59e0b;
+  --sidebar-primary: #facc15;
   --sidebar-primary-foreground: #08090d;
-  --sidebar-accent: #fbbf24;
+  --sidebar-accent: #fde047;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #202434;
-  --sidebar-ring: #f59e0b;
+  --sidebar-border: #222638;
+  --sidebar-ring: #facc15;
 }
 
 @layer base {

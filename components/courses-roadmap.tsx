@@ -13,11 +13,11 @@ const roadmapSteps = [
     description: 'Build semantic web layouts, master responsive Flexbox & CSS Grid, DOM mechanics, and asynchronous JavaScript logic from the ground up.',
     skills: ['Semantic HTML5 & Accessibility', 'Responsive CSS Grid & Flexbox', 'ES6+ Asynchronous JavaScript', 'Git & GitHub Version Control'],
     icon: Code2,
-    gradient: 'from-blue-500/20 via-cyan-500/10 to-transparent',
-    borderGlow: 'group-hover:border-blue-500/50',
-    iconColor: 'text-blue-500',
-    iconBg: 'bg-blue-500/10',
-    badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+    gradient: 'from-amber-500/20 via-yellow-500/10 to-transparent',
+    borderGlow: 'group-hover:border-amber-500/50',
+    iconColor: 'text-amber-500',
+    iconBg: 'bg-amber-500/10',
+    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20'
   },
   {
     step: 'Phase 02',
