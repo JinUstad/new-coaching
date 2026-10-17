@@ -9,28 +9,36 @@ import { ServicesCta } from '@/components/services-cta'
 import { Footer } from '@/components/footer'
 
 export const metadata: Metadata = {
-  title: "Best Web Development & App Development Company in Ghaziabad | DevForDevs",
+  title: "Custom Web & App Development Services | Global Software Agency | DevForDevs",
 
   description:
-    "DevForDevs is Ghaziabad's premier software development company offering Custom Website Development, Mobile App Development, School ERP Software, UI/UX Design, and SEO Services in Ghaziabad & Delhi NCR.",
+    "DevForDevs provides enterprise Website Development, Mobile App Development, Next.js SaaS, School ERP Software, UI/UX Design, and Offshore Engineering services to businesses worldwide and in India.",
 
   keywords: [
+    "custom software development services",
+    "web development services",
+    "mobile app development services",
+    "hire react developers",
+    "offshore web development",
+    "white label development agency",
+    "next.js development agency",
     "best web development company in ghaziabad",
     "mobile app development in ghaziabad",
-    "school erp software development in ghaziabad",
-    "website development services ghaziabad",
-    "custom software development company ghaziabad",
-    "ui ux design services in ghaziabad",
-    "seo services in ghaziabad",
-    "react js development company ghaziabad",
-    "next.js development company india",
-    "mern stack development ghaziabad",
-    "it services company in dasna ghaziabad",
-    "devfordevs"
+    "school erp software development",
+    "ui ux design services worldwide",
+    "devfordevs services"
   ],
 
   alternates: {
     canonical: "https://www.devfordevs.in/services",
+    languages: {
+      "en-US": "https://www.devfordevs.in/services",
+      "en-GB": "https://www.devfordevs.in/services",
+      "en-CA": "https://www.devfordevs.in/services",
+      "en-AU": "https://www.devfordevs.in/services",
+      "en-IN": "https://www.devfordevs.in/services",
+      "x-default": "https://www.devfordevs.in/services",
+    },
   },
 
   robots: {
@@ -40,16 +48,16 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:
-      "Professional Website Development Services | DevForDevs",
+      "Custom Web & App Development Services | DevForDevs",
 
     description:
-      "We provide Website Development, Mobile App Development, School ERP Software, UI/UX Design, SEO Services, AI Solutions and Professional IT Training.",
+      "Enterprise Website Development, Mobile Apps, Next.js SaaS, and Offshore Tech Solutions for businesses worldwide.",
 
     url: "https://www.devfordevs.in/services",
 
     siteName: "DevForDevs",
 
-    locale: "en_IN",
+    locale: "en_US",
 
     type: "website",
 

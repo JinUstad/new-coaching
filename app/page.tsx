@@ -14,49 +14,59 @@ import { Footer } from '@/components/footer'
 import { getRecentBlogs } from '@/lib/blog-service'
 
 export const metadata: Metadata = {
-  title: "Best IT Training Institute in Ghaziabad | Web Development & App Development Courses",
+  title: "DevForDevs – Custom Web & App Development Company | IT Training Institute Ghaziabad",
   description:
-    "DevForDevs is the top-rated IT Training Institute & Software Development Company in Ghaziabad. Join industry-leading courses in Web Development, MERN Stack, React Native App Development, UI/UX Design, and Video Editing with 100% placement support.",
+    "DevForDevs is a global software development company and top IT training institute in Ghaziabad. Delivering high-performance Web Development, Mobile Apps, and Next.js SaaS worldwide, with industry-leading coding courses in MERN/MEAN stack and 100% placement support.",
   keywords: [
+    "custom software development company",
+    "web development company",
+    "mobile app development company",
+    "offshore software development agency",
+    "hire full stack developers",
+    "react js nextjs agency",
     "best it training institute in ghaziabad",
     "web development course in ghaziabad",
     "app development course in ghaziabad",
     "mern stack course in ghaziabad",
     "mean stack course in ghaziabad",
-    "coding institute in ghaziabad",
-    "full stack web development classes ghaziabad",
-    "react js course in ghaziabad",
-    "ui ux design course in ghaziabad",
-    "video editing course in ghaziabad",
-    "computer coaching institute in dasna ghaziabad",
+    "online coding bootcamp with placement",
+    "ui ux design services worldwide",
     "software development company in ghaziabad",
-    "website development services ghaziabad",
-    "devfordevs it academy ghaziabad"
+    "devfordevs it academy"
   ],
   alternates: {
     canonical: "https://www.devfordevs.in",
+    languages: {
+      "en-US": "https://www.devfordevs.in",
+      "en-GB": "https://www.devfordevs.in",
+      "en-CA": "https://www.devfordevs.in",
+      "en-AU": "https://www.devfordevs.in",
+      "en-IN": "https://www.devfordevs.in",
+      "x-default": "https://www.devfordevs.in",
+    },
   },
   openGraph: {
-    title: "Best IT Training Institute in Ghaziabad | Web & App Development Courses | DevForDevs",
+    title: "DevForDevs – Custom Web & App Development Company | IT Academy",
     description:
-      "Master Web Development, App Development, MERN Stack, UI/UX Design & Video Editing with live projects & 100% placement support in Ghaziabad.",
+      "Enterprise Web Development, Mobile App Engineering, and Industry-Grade IT Training Courses with live project mentorship.",
     url: "https://www.devfordevs.in",
-    siteName: "DevForDevs IT Academy",
-    locale: "en_IN",
+    siteName: "DevForDevs",
+    locale: "en_US",
+    alternateLocale: ["en_IN", "en_GB", "en_CA", "en_AU", "en_AE"],
     type: "website",
     images: [
       {
         url: "/logo-image.jpg",
         width: 1200,
         height: 630,
-        alt: "DevForDevs IT Training Institute Ghaziabad",
+        alt: "DevForDevs Global Software Studio & IT Academy",
       },
     ],
   },
 }
 
 export default async function Home() {
-  const recentBlogs = await getRecentBlogs(6);
+  const recentBlogs = await getRecentBlogs(3);
 
   return (
     <main className="min-h-screen bg-background">

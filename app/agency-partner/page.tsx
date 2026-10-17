@@ -41,6 +41,14 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.devfordevs.in/agency-partner',
+    languages: {
+      'en-US': 'https://www.devfordevs.in/agency-partner',
+      'en-GB': 'https://www.devfordevs.in/agency-partner',
+      'en-CA': 'https://www.devfordevs.in/agency-partner',
+      'en-AU': 'https://www.devfordevs.in/agency-partner',
+      'en-IN': 'https://www.devfordevs.in/agency-partner',
+      'x-default': 'https://www.devfordevs.in/agency-partner',
+    },
   },
   openGraph: {
     title: 'White-Label Development Partner for Digital Agencies | DevForDevs',

@@ -32,10 +32,21 @@ export const metadata: Metadata = {
     "best coding classes delhi ncr",
     "it courses in ghaziabad with placement",
     "programming classes in ghaziabad",
-    "devfordevs academy courses"
+    "devfordevs academy courses",
+    "online full stack coding bootcamp",
+    "learn mern stack online with live mentor",
+    "best online web development course"
   ],
   alternates: {
     canonical: "https://www.devfordevs.in/courses",
+    languages: {
+      "en-US": "https://www.devfordevs.in/courses",
+      "en-GB": "https://www.devfordevs.in/courses",
+      "en-CA": "https://www.devfordevs.in/courses",
+      "en-AU": "https://www.devfordevs.in/courses",
+      "en-IN": "https://www.devfordevs.in/courses",
+      "x-default": "https://www.devfordevs.in/courses",
+    },
   },
   robots: {
     index: true,

@@ -73,7 +73,7 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
           animate={inView ? 'visible' : 'hidden'}
           className="grid lg:grid-cols-3 md:grid-cols-2 gap-8 mb-16"
         >
-          {blogs.slice(0, 6).map((post) => (
+          {blogs.slice(0, 3).map((post) => (
             <motion.div
               key={post.id}
               variants={cardVariants}
@@ -98,6 +98,7 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
                 <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
                   {post.title}
                 </h3>
+
                 <div className="mb-3 text-xs font-semibold text-blue-600 dark:text-blue-400">
                   {post.tags?.slice(0, 3).map((tag, i) => (
                     <span key={i} className="mr-2 px-2 py-0.5 bg-blue-50 dark:bg-blue-950/80 border border-blue-100 dark:border-blue-900/40 rounded-full">{tag}</span>
@@ -145,7 +146,7 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
           ))}
         </motion.div>
 
-        {/* View All Button */}
+        {/* See More Blogs Button */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -156,10 +157,10 @@ export function LatestBlogs({ blogs }: LatestBlogsProps) {
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-shadow cursor-pointer text-sm"
+              className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-blue-600 via-sky-600 to-blue-500 text-white rounded-xl font-bold shadow-lg hover:shadow-blue-500/25 transition-all cursor-pointer text-sm sm:text-base"
             >
-              Explore the Main Blog
-              <ArrowRight size={16} />
+              <span>See More Blogs</span>
+              <ArrowRight className="w-4 h-4" />
             </motion.div>
           </Link>
         </motion.div>

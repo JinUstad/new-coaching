@@ -21,37 +21,36 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "Best IT Training Institute in Ghaziabad | Web Development & App Development Courses | DevForDevs",
-    template: "%s | DevForDevs Ghaziabad",
+      "DevForDevs – Software Development Company & IT Training Institute | Global & Ghaziabad",
+    template: "%s | DevForDevs",
   },
 
   description:
-    "DevForDevs is the #1 IT Training Institute and Software Development Company in Ghaziabad. Learn Web Development, MERN Stack, MEAN Stack, React Native App Development, UI/UX Design, and Video Editing with live projects & 100% placement support.",
+    "DevForDevs is a global software engineering company & premier IT training institute in Ghaziabad. We deliver custom web development, mobile apps, and Next.js SaaS solutions worldwide, while offering top-rated coding bootcamps with 100% placement support.",
 
   applicationName: "DevForDevs",
 
   keywords: [
+    "custom software development company",
+    "web development company",
+    "mobile app development company",
+    "offshore software development agency",
+    "hire full stack developers",
+    "white label development agency",
+    "nextjs development agency",
+    "react native app development",
+    "online coding bootcamp with placement",
+    "full stack developer course online",
     "best it training institute in ghaziabad",
     "web development course in ghaziabad",
     "app development course in ghaziabad",
     "mern stack course in ghaziabad",
     "mean stack course in ghaziabad",
-    "full stack developer course ghaziabad",
     "coding institute in ghaziabad",
-    "react js course in ghaziabad",
-    "node js training institute ghaziabad",
-    "ui ux design course in ghaziabad",
-    "video editing course in ghaziabad",
-    "computer coaching in dasna ghaziabad",
-    "best coding classes in ghaziabad",
-    "it courses in ghaziabad with placement",
     "software development company in ghaziabad",
-    "website development company in ghaziabad",
-    "mobile app development in ghaziabad",
-    "school erp software development ghaziabad",
+    "ui ux design services worldwide",
     "devfordevs it academy",
-    "devfordevs ghaziabad",
-    "coding bootcamp delhi ncr"
+    "devfordevs"
   ],
 
   authors: [
@@ -81,20 +80,30 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "https://www.devfordevs.in",
+    languages: {
+      "en-US": "https://www.devfordevs.in",
+      "en-GB": "https://www.devfordevs.in",
+      "en-CA": "https://www.devfordevs.in",
+      "en-AU": "https://www.devfordevs.in",
+      "en-IN": "https://www.devfordevs.in",
+      "x-default": "https://www.devfordevs.in",
+    },
   },
 
   openGraph: {
     title:
-      "Best IT Training Institute & Software Development Company in Ghaziabad | DevForDevs",
+      "DevForDevs – Global Software Development Company & IT Training Institute",
 
     description:
-      "Learn Web Development, MERN Stack, React Native App Development, UI/UX Design, and Video Editing at DevForDevs IT Academy in Ghaziabad with 100% placement support.",
+      "Custom Software Development, Mobile Apps, Next.js Engineering, and Industry-Leading Coding Courses with 100% placement support.",
 
     url: "https://www.devfordevs.in",
 
-    siteName: "DevForDevs IT Academy",
+    siteName: "DevForDevs",
 
-    locale: "en_IN",
+    locale: "en_US",
+
+    alternateLocale: ["en_IN", "en_GB", "en_CA", "en_AU", "en_AE"],
 
     type: "website",
 
@@ -103,7 +112,7 @@ export const metadata: Metadata = {
         url: "/logo-image.jpg",
         width: 1200,
         height: 630,
-        alt: "DevForDevs IT Training Institute Ghaziabad",
+        alt: "DevForDevs Global Software Studio & IT Academy",
       },
     ],
   },
@@ -112,10 +121,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
 
     title:
-      "Best IT Training Institute & Software Company in Ghaziabad | DevForDevs",
+      "DevForDevs – Software Development Company & IT Training Institute",
 
     description:
-      "Master Web Development, App Development, MERN Stack & Video Editing with live projects & 100% placement support in Ghaziabad.",
+      "Custom Web Development, Mobile Apps, Next.js Engineering & Live Mentored Coding Bootcamps.",
 
     images: ["/logo-image.jpg"],
 
@@ -165,20 +174,20 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@graph": [
                 {
-                  "@type": ["EducationalOrganization", "LocalBusiness"],
+                  "@type": ["EducationalOrganization", "LocalBusiness", "ProfessionalService"],
                   "@id": "https://www.devfordevs.in/#organization",
-                  name: "DevForDevs – Best IT Training Institute & Software Development Company",
-                  alternateName: ["DevForDevs", "DevForDevs Academy", "DevForDevs Ghaziabad", "DevForDevs IT Institute"],
+                  name: "DevForDevs – Software Development Company & IT Training Institute",
+                  alternateName: ["DevForDevs", "DevForDevs Academy", "DevForDevs Ghaziabad", "DevForDevs IT Studio"],
                   url: "https://www.devfordevs.in",
                   logo: "https://www.devfordevs.in/logo-image.jpg",
                   image: "https://www.devfordevs.in/logo-image.jpg",
                   description:
-                    "DevForDevs is Ghaziabad's premier IT Training Institute and Software Development Company. Offering industry-grade courses in Web Development, MERN Stack, React Native App Development, UI/UX Design, and Video Editing with 1-on-1 mentorship & job placement assistance.",
+                    "DevForDevs is a global software engineering studio and top-ranked IT training institute in Ghaziabad. Providing Custom Website Development, Mobile App Development, Next.js SaaS, and online/offline coding courses with 100% placement support.",
                   email: "devfordevs001@gmail.com",
                   telephone: "+91-8512889586",
-                  priceRange: "₹₹",
-                  currenciesAccepted: "INR",
-                  paymentAccepted: "Cash, Credit Card, UPI, Net Banking",
+                  priceRange: "$$",
+                  currenciesAccepted: "USD, EUR, GBP, AED, INR",
+                  paymentAccepted: "Credit Card, Wire Transfer, PayPal, UPI, Net Banking",
                   openingHours: "Mo-Sa 09:00-19:00",
                   address: {
                     "@type": "PostalAddress",
@@ -194,15 +203,25 @@ export default function RootLayout({
                     longitude: 77.5311,
                   },
                   areaServed: [
+                    { "@type": "Place", name: "Worldwide" },
+                    { "@type": "Country", name: "United States" },
+                    { "@type": "Country", name: "United Kingdom" },
+                    { "@type": "Country", name: "Canada" },
+                    { "@type": "Country", name: "Australia" },
+                    { "@type": "Country", name: "United Arab Emirates" },
+                    { "@type": "Country", name: "India" },
                     { "@type": "City", name: "Ghaziabad" },
-                    { "@type": "AdministrativeArea", name: "Dasna" },
-                    { "@type": "AdministrativeArea", name: "Govindpuram" },
-                    { "@type": "AdministrativeArea", name: "Raj Nagar" },
-                    { "@type": "AdministrativeArea", name: "Kavi Nagar" },
-                    { "@type": "AdministrativeArea", name: "Indirapuram" },
-                    { "@type": "City", name: "Noida" },
-                    { "@type": "City", name: "Delhi" },
-                    { "@type": "Country", name: "India" }
+                    { "@type": "City", name: "Delhi" }
+                  ],
+                  serviceType: [
+                    "Custom Website Development",
+                    "Mobile App Development (iOS & Android)",
+                    "Full-Stack Web Engineering (Next.js & React 19)",
+                    "School ERP Software Development",
+                    "White-Label Offshore Development",
+                    "MERN & MEAN Stack Training Courses",
+                    "UI/UX Design Systems",
+                    "Search Engine Optimization (SEO)"
                   ],
                   aggregateRating: {
                     "@type": "AggregateRating",
