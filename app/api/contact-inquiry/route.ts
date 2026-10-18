@@ -12,11 +12,22 @@ export const revalidate = 0
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { name, email, phone, service, message } = body
+    const name = body.name?.trim() || ''
+    const email = body.email?.trim() || ''
+    const phone = body.phone?.trim() || null
+    // Support service, course, or source
+    const service =
+      body.service?.trim() ||
+      body.course?.trim() ||
+      body.source?.trim() ||
+      'General Inquiry'
+    const message =
+      body.message?.trim() ||
+      `Course admission & syllabus inquiry for ${service}`
 
-    if (!name || !email || !service || !message) {
+    if (!name || !email) {
       return NextResponse.json(
-        { error: 'Please provide name, email, service, and message.' },
+        { error: 'Please provide at least a name and email address.' },
         { status: 400 }
       )
     }

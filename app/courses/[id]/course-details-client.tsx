@@ -100,16 +100,28 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
     e.preventDefault()
     setIsSubmitting(true)
     try {
-      await fetch('/api/contact-inquiry', {
+      const payload = {
+        name: formData.name.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        service: `Course: ${course.title}`,
+        message:
+          formData.message.trim() ||
+          `Admission & Syllabus Inquiry for ${course.title} (Batch: Upcoming Monday)`,
+      }
+
+      const res = await fetch('/api/contact-inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          source: `Course Page: ${course.title}`,
-        }),
+        body: JSON.stringify(payload),
       })
+
+      const data = await res.json()
+      if (!res.ok) {
+        console.error('Error submitting inquiry:', data.error)
+      }
     } catch (err) {
-      // Graceful fallback
+      console.error('Network error submitting inquiry:', err)
     } finally {
       setIsSubmitting(false)
       setFormSubmitted(true)
