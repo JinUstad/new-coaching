@@ -18,24 +18,21 @@ export function SpotlightCard({
   ...props
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useState({ x: 0, y: 0 })
-  const [opacity, setOpacity] = useState(0)
+  const [isHovered, setIsHovered] = useState(false)
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!divRef.current) return
     const rect = divRef.current.getBoundingClientRect()
-    setPosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    })
+    divRef.current.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
+    divRef.current.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
   }, [])
 
   const handleMouseEnter = useCallback(() => {
-    setOpacity(1)
+    setIsHovered(true)
   }, [])
 
   const handleMouseLeave = useCallback(() => {
-    setOpacity(0)
+    setIsHovered(false)
   }, [])
 
   return (
@@ -45,23 +42,28 @@ export function SpotlightCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={`relative overflow-hidden rounded-2xl bg-card border border-border/80 transition-colors duration-300 ${className}`}
+      style={{
+        '--mouse-x': '-999px',
+        '--mouse-y': '-999px',
+        ...props.style,
+      } as React.CSSProperties}
       {...props}
     >
       {/* Interactive Cursor Spotlight Glow inside card */}
       <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-500 ease-out z-0"
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300 ease-out z-0"
         style={{
-          opacity,
-          background: `radial-gradient(550px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`,
+          opacity: isHovered ? 1 : 0,
+          background: `radial-gradient(550px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), ${spotlightColor}, transparent 80%)`,
         }}
       />
 
       {/* Subtle Hairline Border Glow tracking cursor */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-500 ease-out z-0"
+        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300 ease-out z-0"
         style={{
-          opacity,
-          background: `radial-gradient(280px circle at ${position.x}px ${position.y}px, ${borderColor}, transparent 70%)`,
+          opacity: isHovered ? 1 : 0,
+          background: `radial-gradient(280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), ${borderColor}, transparent 70%)`,
           mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           maskComposite: 'exclude',

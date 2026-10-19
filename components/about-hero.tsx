@@ -5,59 +5,34 @@ import { Sparkles, ArrowDown } from 'lucide-react'
 
 export function AboutHero() {
   const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
+        staggerChildren: 0.08,
       },
     },
   }
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 1, y: 0 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
+      transition: { duration: 0.4, ease: 'easeOut' },
     },
   }
 
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-background">
       {/* Decorative Blob Backgrounds */}
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 0.95, 1],
-          x: [0, 40, -20, 0],
-          y: [0, -30, 20, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute top-1/4 right-[10%] w-80 h-80 bg-primary/10 rounded-full blur-[80px] pointer-events-none"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 0.9, 1.1, 1],
-          x: [0, -30, 30, 0],
-          y: [0, 40, -30, 0],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute bottom-1/4 left-[10%] w-96 h-96 bg-secondary/10 rounded-full blur-[100px] pointer-events-none"
-      />
+      <div className="absolute top-1/4 right-[10%] w-80 h-80 bg-primary/10 rounded-full blur-[80px] pointer-events-none animate-pulse" />
+      <div className="absolute bottom-1/4 left-[10%] w-96 h-96 bg-secondary/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="space-y-8"
         >

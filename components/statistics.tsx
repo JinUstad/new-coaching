@@ -37,22 +37,28 @@ function AnimatedCounter({
       return
     }
 
-    let start = 0
-    const end = value
-    const duration = 2000 + delay * 100
-    const incrementPerMs = end / (duration / 16.67)
+    let frameId: number
+    const startTime = performance.now() + delay * 100
+    const duration = 1200
 
-    const timer = setInterval(() => {
-      start += incrementPerMs
-      if (start >= end) {
-        setCount(end)
-        clearInterval(timer)
-      } else {
-        setCount(Math.floor(start))
+    const step = (currentTime: number) => {
+      if (currentTime < startTime) {
+        frameId = requestAnimationFrame(step)
+        return
       }
-    }, 16.67)
+      const elapsed = currentTime - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * value))
 
-    return () => clearInterval(timer)
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step)
+      }
+    }
+
+    frameId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frameId)
   }, [inView, value, delay])
 
   return (
@@ -109,21 +115,14 @@ export function Statistics() {
               borderColor="rgba(245, 158, 11, 0.35)"
               className="text-center p-8 shadow-md hover:shadow-xl hover:shadow-primary/10 group"
             >
-              <motion.div
-                animate={inView ? { scale: [1, 1.05, 1] } : {}}
-                transition={{
-                  duration: 2,
-                  delay: index * 0.2,
-                  repeat: Infinity,
-                }}
-              >
+              <div>
                 <AnimatedCounter
                   value={stat.value}
                   suffix={stat.suffix}
                   inView={inView}
                   delay={index}
                 />
-              </motion.div>
+              </div>
 
               <p className="text-foreground font-semibold mt-4 group-hover:text-primary transition-colors">
                 {stat.label}

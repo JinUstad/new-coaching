@@ -2,14 +2,20 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import { FloatingContact } from '@/components/floating-contact'
-import { PromoModal } from '@/components/promo-modal'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { ClientWidgets } from '@/components/client-widgets'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+  display: 'swap',
+  preload: true,
+})
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  display: 'swap',
+  preload: true,
 })
 
 export const viewport: Viewport = {
@@ -132,9 +138,12 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/favicon-icon.png",
-    shortcut: "/favicon-icon.png",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    shortcut: '/icon.svg',
+    apple: '/apple-icon.png',
   },
 
   manifest: "/site.webmanifest",
@@ -295,8 +304,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
-        <PromoModal />
-        <FloatingContact />
+        <ClientWidgets />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
       {process.env.NEXT_PUBLIC_GA_ID && (

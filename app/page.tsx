@@ -1,17 +1,19 @@
 import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
 import { Navbar } from '@/components/navbar'
 import { Hero } from '@/components/hero'
-import { About } from '@/components/about'
-import { Services } from '@/components/services'
-import { FeaturedPortfolio } from '@/components/featured-portfolio'
-import { Statistics } from '@/components/statistics'
-import { AgencyBridgeSection } from '@/components/agency-bridge-section'
-import { WhyChooseMe } from '@/components/why-choose-me'
-import { Courses } from '@/components/courses'
-import { PromptSpecialClass } from '@/components/prompt-special-class'
-import { LatestBlogs } from '@/components/latest-blogs'
-import { Footer } from '@/components/footer'
 import { getRecentBlogs } from '@/lib/blog-service'
+
+const About = dynamic(() => import('@/components/about').then((m) => m.About))
+const PromptSpecialClass = dynamic(() => import('@/components/prompt-special-class').then((m) => m.PromptSpecialClass))
+const Services = dynamic(() => import('@/components/services').then((m) => m.Services))
+const FeaturedPortfolio = dynamic(() => import('@/components/featured-portfolio').then((m) => m.FeaturedPortfolio))
+const Statistics = dynamic(() => import('@/components/statistics').then((m) => m.Statistics))
+const AgencyBridgeSection = dynamic(() => import('@/components/agency-bridge-section').then((m) => m.AgencyBridgeSection))
+const WhyChooseMe = dynamic(() => import('@/components/why-choose-me').then((m) => m.WhyChooseMe))
+const Courses = dynamic(() => import('@/components/courses').then((m) => m.Courses))
+const LatestBlogs = dynamic(() => import('@/components/latest-blogs').then((m) => m.LatestBlogs))
+const Footer = dynamic(() => import('@/components/footer').then((m) => m.Footer))
 
 export const metadata: Metadata = {
   title: "DevForDevs – Custom Web & App Development Company | IT Training Institute Ghaziabad",

@@ -5,22 +5,21 @@ import { Mail, Sparkles } from 'lucide-react'
 
 export function ContactHero() {
   const containerVariants: any = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
+        staggerChildren: 0.08,
       },
     },
   }
 
   const itemVariants: any = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 1, y: 0 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
+      transition: { duration: 0.4, ease: 'easeOut' },
     },
   }
 
@@ -33,7 +32,7 @@ export function ContactHero() {
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="space-y-6"
         >

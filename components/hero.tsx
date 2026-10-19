@@ -18,22 +18,21 @@ const techBadges = [
 
 export function Hero() {
   const containerVariants: any = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
+        staggerChildren: 0.08,
       },
     },
   }
 
   const itemVariants: any = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 1, y: 0 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.7, ease: 'easeOut' },
+      transition: { duration: 0.4, ease: 'easeOut' },
     },
   }
 
@@ -42,15 +41,11 @@ export function Hero() {
       id="home"
       className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden flex items-center bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(217,119,6,0.06),transparent_70%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(245,158,11,0.12),transparent_75%)]"
     >
-      {/* Floating background ambient glow orbs */}
-      <motion.div
-        animate={{ y: [0, -25, 0], x: [0, 15, 0], opacity: [0.3, 0.55, 0.3] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-16 right-5 sm:right-20 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/15 rounded-full blur-[110px] pointer-events-none"
+      {/* Background ambient glow orbs with GPU compositor acceleration */}
+      <div
+        className="absolute top-16 right-5 sm:right-20 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/15 rounded-full blur-[110px] pointer-events-none animate-pulse duration-1000"
       />
-      <motion.div
-        animate={{ y: [0, 25, 0], x: [0, -15, 0], opacity: [0.25, 0.45, 0.25] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+      <div
         className="absolute bottom-16 left-5 sm:left-20 w-72 sm:w-96 h-72 sm:h-96 bg-yellow-400/10 dark:bg-amber-400/10 rounded-full blur-[110px] pointer-events-none"
       />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-amber-400/5 rounded-full blur-[140px] pointer-events-none" />
@@ -58,7 +53,7 @@ export function Hero() {
       <div className="w-full max-w-5xl mx-auto relative z-10">
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="flex flex-col items-center justify-center w-full"
         >
@@ -166,16 +161,13 @@ export function Hero() {
               variants={itemVariants}
               className="flex flex-wrap gap-2.5 justify-center max-w-3xl"
             >
-              {techBadges.map((badge, index) => (
-                <motion.div
+              {techBadges.map((badge) => (
+                <div
                   key={badge}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.4 + index * 0.08 }}
                   className="px-3.5 py-1.5 bg-card/80 border border-border/80 rounded-full text-xs font-semibold text-foreground/80 hover:border-amber-400/60 hover:text-amber-400 hover:shadow-sm hover:shadow-amber-400/20 transition-all cursor-default"
                 >
                   {badge}
-                </motion.div>
+                </div>
               ))}
             </motion.div>
           </div>

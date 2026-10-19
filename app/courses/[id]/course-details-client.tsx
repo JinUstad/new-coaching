@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -235,10 +236,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   {/* Visual Preview / Roadmap or Code Simulation */}
                   {course.roadmapImage ? (
                     <div className="relative rounded-xl overflow-hidden border border-white/10 aspect-video bg-black/50 group/img">
-                      <img
+                      <Image
                         src={course.roadmapImage}
                         alt={`${course.title} Roadmap Visual`}
-                        className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                        quality={80}
+                        className="object-cover group-hover/img:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
                         <span className="text-xs font-mono font-bold text-amber-400">

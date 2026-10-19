@@ -54,9 +54,9 @@ export function CoursesHero() {
           
           {/* Left Column: Heading, SEO Copy, Metrics & CTAs */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
             className="lg:col-span-7 space-y-6 text-left"
           >
             {/* Top Shimmer Badge */}

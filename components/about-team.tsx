@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
+import Image from 'next/image'
 
 const teamMembers = [
   {
@@ -80,9 +81,11 @@ export function AboutTeam() {
               <>
                 {/* Member Avatar (Image Graphic) */}
                 <div className="w-24 h-24 rounded-full mb-6 flex items-center justify-center overflow-hidden border-2 border-border shadow-md group-hover:scale-105 group-hover:border-primary/50 transition-all duration-300 relative bg-muted select-none">
-                  <img
+                  <Image
                     src={member.avatar}
                     alt={member.name}
+                    width={96}
+                    height={96}
                     className="w-full h-full object-cover"
                   />
                 </div>
