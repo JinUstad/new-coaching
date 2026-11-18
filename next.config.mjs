@@ -10,6 +10,7 @@ const nextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  serverExternalPackages: ['@react-pdf/renderer'],
   experimental: {
     optimizePackageImports: [
       'lucide-react',
@@ -17,7 +18,18 @@ const nextConfig = {
       '@base-ui/react',
     ],
   },
+  async headers() {
+    const privateHeaders = [
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+    ]
+    return [
+      // Certificate verification records contain personal data.
+      { source: '/internship-verifications/:path*', headers: privateHeaders },
+      { source: '/dashboard-admin/:path*', headers: privateHeaders },
+      { source: '/dashboard-admin', headers: privateHeaders },
+    ]
+  },
 }
 
 export default nextConfig
-

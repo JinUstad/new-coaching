@@ -14,3 +14,5 @@ node_modules
 .next/
 .DS_Store
 scratch/
+# Issued certificate PDFs (contain personal data)
+generated-certificates/

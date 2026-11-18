@@ -30,6 +30,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { AgencyInquiry, ContactInquiry } from '@/lib/inquiry-service'
+import { InternshipCertificatesManager } from '@/components/admin/internship-certificates-manager'
 
 const SQL_SCHEMA = `-- DevForDevs Inquiries Database Schema
 -- Run this in Supabase SQL Editor (https://supabase.com/dashboard/project/_/sql)
@@ -74,7 +75,7 @@ CREATE POLICY "Allow full access to contact_inquiries for service_role" ON publi
 `
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<'all' | 'agency' | 'contact' | 'sql'>('all')
+  const [activeTab, setActiveTab] = useState<'all' | 'agency' | 'contact' | 'sql' | 'certificates'>('all')
   const [agencyList, setAgencyList] = useState<AgencyInquiry[]>([])
   const [contactList, setContactList] = useState<ContactInquiry[]>([])
   const [loading, setLoading] = useState(true)
@@ -400,10 +401,21 @@ export default function AdminDashboardPage() {
               <Code2 className="w-3.5 h-3.5" />
               <span>SQL Queries / Schema</span>
             </button>
+            <button
+              onClick={() => setActiveTab('certificates')}
+              className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                activeTab === 'certificates'
+                  ? 'bg-sky-600 text-white shadow-md'
+                  : 'text-sky-400 hover:text-sky-300'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Internship Certificates</span>
+            </button>
           </div>
 
           {/* Search and Filters */}
-          {activeTab !== 'sql' && (
+          {activeTab !== 'sql' && activeTab !== 'certificates' && (
             <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
               <div className="relative flex-1 sm:w-64">
                 <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -430,6 +442,9 @@ export default function AdminDashboardPage() {
             </div>
           )}
         </div>
+
+        {/* Internship Certificates (admin-authenticated) */}
+        {activeTab === 'certificates' && <InternshipCertificatesManager />}
 
         {/* Tab 1: SQL Schema & Setup Guide */}
         {activeTab === 'sql' && (
