@@ -8,7 +8,7 @@
     "theme_color": "#0f172a",
     "lang": "en-IN",
     "orientation": "portrait-primary",
-    "categories": ["business", "education", "technology"],
+    "categories": ["business", "education", "technology","training"],
     "icons": [
         {
             "src": "/icon-light-32x32.png",
