@@ -7,7 +7,7 @@ import Image from 'next/image'
 const teamMembers = [
   {
     name: 'Gul Mohammad',
-    role: 'Web Developer & UI/UX Designer',
+    role: 'CEO/Founder Full Stack Web & App Developer',
     avatar: '/avatar_gul.png',
     bio: 'Specializes in crafting modern, high-converting, and accessible web experiences and responsive user interfaces.',
     portfolio: 'https://gulmohammad0.netlify.app/',
