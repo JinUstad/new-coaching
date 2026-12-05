@@ -14,7 +14,7 @@ const teamMembers = [
   },
   {
     name: 'Abdul Ahad',
-    role: 'MERN Full Stack & React Native Developer',
+    role: 'Co-Founder & Full Stack Developer (Mobile & Web)',
     avatar: '/avatar_ahad.png',
     bio: 'Expert in building robust full-stack web applications and cross-platform mobile apps using React Native.',
     portfolio: 'https://abdulahadportfolio.vercel.app',
