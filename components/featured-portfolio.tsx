@@ -19,8 +19,8 @@ export function FeaturedPortfolio() {
     triggerOnce: true,
   })
 
-  // Live production sites & flagship in-house products
-  const liveProjects = PORTFOLIO_PROJECTS.filter((p) => Boolean(p.liveUrl))
+  // Live production sites & flagship in-house products featured on the home page
+  const liveProjects = PORTFOLIO_PROJECTS.filter((p) => p.featured && Boolean(p.liveUrl))
 
   return (
     <section ref={ref} className="py-24 bg-card/40 border-y border-border/80 relative overflow-hidden">
@@ -213,7 +213,7 @@ export function FeaturedPortfolio() {
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-300 hover:underline"
                       >
                         <Smartphone className="w-3.5 h-3.5" />
-                        <span>Android App Preview</span>
+                        <span>{project.appReleaseLabel || 'Android App Preview'}</span>
                         <ExternalLink className="w-3 h-3 opacity-80" />
                       </a>
                     )}
@@ -230,6 +230,16 @@ export function FeaturedPortfolio() {
               </SpotlightCard>
             )
           })}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-card border border-border hover:border-primary/50 text-foreground font-bold text-sm shadow-sm hover:shadow-md hover:text-primary transition-all"
+          >
+            <span>More Projects</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

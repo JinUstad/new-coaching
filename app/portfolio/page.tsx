@@ -16,10 +16,12 @@ import {
 
 export const metadata: Metadata = {
   title: 'Project Portfolio & Live Production Showcase | DevforDevs',
-  description: 'Explore live websites and mobile applications engineered by DevforDevs: RantWala Space Rental Marketplace, Xylo Esports, Livique Space Interior, Heaven Home E-Commerce, and Kamka Safety.',
+  description: 'Explore live websites and mobile applications engineered by DevforDevs: RantWala Space Rental Marketplace, MeraElegant (Elegant Public School), PuzzleWala Kids Learning App, Xylo Esports, Livique Space Interior, Heaven Home E-Commerce, and Kamka Safety.',
   keywords: [
     'RantWala Space Rental App',
     'RentWala Marketplace',
+    'MeraElegant Elegant Public School App',
+    'PuzzleWala Kids Learning App',
     'Xylo Esports Platform',
     'Livique Space Interior Design',
     'Heaven Home Furniture',
@@ -263,7 +265,7 @@ export default function PortfolioPage() {
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-300 font-bold text-xs hover:bg-amber-500/20 transition-all"
                     >
                       <Smartphone className="w-3.5 h-3.5" />
-                      <span>Android App Preview</span>
+                      <span>{project.appReleaseLabel || 'Android App Preview'}</span>
                       <ExternalLink className="w-3.5 h-3.5 opacity-80" />
                     </a>
                   )}

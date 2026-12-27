@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
+import { ProjectAnalyticsCharts } from '@/components/project-analytics-charts'
 import { getPortfolioProjectBySlug, PORTFOLIO_PROJECTS } from '@/lib/portfolio-data'
 import {
   ArrowLeft,
@@ -165,7 +166,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                   className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-card border border-amber-500/30 text-amber-600 dark:text-amber-300 font-bold text-sm shadow-sm hover:border-amber-500/60 hover:bg-amber-500/10 transition-all group"
                 >
                   <Smartphone className="w-4 h-4" />
-                  <span>Android App (Closed Testing · Play Store Coming Soon)</span>
+                  <span>{project.appReleaseLabel || 'Android App (Closed Testing · Play Store Coming Soon)'}</span>
                   <ExternalLink className="w-4 h-4 opacity-80" />
                 </a>
               )}
@@ -218,9 +219,12 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-foreground mb-3">
                   Real Application Visuals &amp; Screenshots
                 </h2>
-                {project.appReleaseBadge && (
+                {(project.appStatusNote || project.appReleaseBadge) && (
                   <p className="text-sm text-muted-foreground">
-                    Package <code className="px-1.5 py-0.5 rounded bg-card border border-border text-xs font-mono">com.devfordevs.rentwala</code> is currently in Google Play Closed Testing — the public Play Store install link will be published here upon approval.
+                    {project.appStatusNote ||
+                      (project.packageName
+                        ? `Package ${project.packageName} — ${project.appReleaseBadge}.`
+                        : project.appReleaseBadge)}
                   </p>
                 )}
               </div>
@@ -275,6 +279,11 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
               {project.fullDescription || project.description}
             </p>
           </div>
+
+          {/* VISUAL DATA & ARCHITECTURE CHARTS */}
+          {project.charts && project.charts.length > 0 && (
+            <ProjectAnalyticsCharts charts={project.charts} />
+          )}
 
           {/* FEATURES GRID */}
           {project.features && project.features.length > 0 && (
