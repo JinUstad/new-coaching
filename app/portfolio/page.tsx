@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -6,27 +7,19 @@ import { PORTFOLIO_PROJECTS } from '@/lib/portfolio-data'
 import {
   Sparkles,
   ArrowRight,
-  Gamepad2,
   Trophy,
   ExternalLink,
-  Code,
   CheckCircle2,
-  Star,
-  Quote,
-  ShieldCheck,
-  Zap,
   Globe,
-  Layers,
-  ShoppingBag,
-  Home,
-  ShieldAlert,
-  Building2
+  Smartphone,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Project Portfolio & Live Production Showcase | DevforDevs',
-  description: 'Explore live client websites and production systems engineered by DevforDevs: Xylo Esports, Livique Space Interior, Heaven Home E-Commerce, and Kamka Safety.',
+  description: 'Explore live websites and mobile applications engineered by DevforDevs: RantWala Space Rental Marketplace, Xylo Esports, Livique Space Interior, Heaven Home E-Commerce, and Kamka Safety.',
   keywords: [
+    'RantWala Space Rental App',
+    'RentWala Marketplace',
     'Xylo Esports Platform',
     'Livique Space Interior Design',
     'Heaven Home Furniture',
@@ -111,30 +104,43 @@ export default function PortfolioPage() {
             </p>
           </div>
 
-          {/* 2x2 GRID FOR THE 4 LIVE CLIENT SITES */}
+          {/* GRID FOR LIVE PRODUCTION WEBSITES & PRODUCTS */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {liveProjects.map((project) => (
+            {liveProjects.map((project, idx) => {
+              const isFeaturedSplit = liveProjects.length % 2 === 1 && idx === 0 && Boolean(project.image)
+              return (
               <div
                 key={project.id}
-                className="p-8 sm:p-10 rounded-3xl bg-card border border-border/80 hover:border-primary/50 transition-all shadow-lg flex flex-col justify-between group relative overflow-hidden"
+                className={`p-8 sm:p-10 rounded-3xl bg-card border border-border/80 hover:border-primary/50 transition-all shadow-lg flex flex-col justify-between group relative overflow-hidden ${
+                  isFeaturedSplit ? 'lg:col-span-2' : ''
+                }`}
               >
                 {/* Subtle gradient accent in corner */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all pointer-events-none" />
 
-                <div className="space-y-6 relative z-10">
+                <div className={isFeaturedSplit ? 'grid lg:grid-cols-12 gap-8 items-start relative z-10' : 'space-y-6 relative z-10'}>
+                  <div className={isFeaturedSplit ? 'lg:col-span-7 space-y-6' : 'space-y-6'}>
                   {/* Top Bar with Category & Live indicator */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       {project.category}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.appReleaseBadge && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-300 text-xs font-bold">
+                          <Smartphone className="w-3.5 h-3.5" />
+                          {project.appReleaseBadge}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        LIVE PRODUCTION SITE
                       </span>
-                      LIVE PRODUCTION SITE
-                    </span>
+                    </div>
                   </div>
 
                   {/* Client name and title */}
@@ -143,7 +149,9 @@ export default function PortfolioPage() {
                       Client: <span className="text-foreground font-bold">{project.client}</span>
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground group-hover:text-primary transition-colors leading-tight mb-2">
-                      {project.title}
+                      <Link href={`/portfolio/${project.slug}`} className="hover:underline underline-offset-4">
+                        {project.title}
+                      </Link>
                     </h3>
                     <p className="text-xs sm:text-sm font-medium text-primary/90 italic mb-4">
                       &ldquo;{project.tagline}&rdquo;
@@ -155,8 +163,8 @@ export default function PortfolioPage() {
 
                   {/* Metrics Row */}
                   <div className="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-background border border-border/60 shadow-inner">
-                    {project.metrics.map((m, idx) => (
-                      <div key={idx} className="text-center">
+                    {project.metrics.map((m, mIdx) => (
+                      <div key={mIdx} className="text-center">
                         <div className="text-base sm:text-lg font-black text-primary">{m.value}</div>
                         <div className="text-[10px] sm:text-[11px] text-muted-foreground font-semibold leading-tight">{m.label}</div>
                       </div>
@@ -165,8 +173,8 @@ export default function PortfolioPage() {
 
                   {/* Key Features */}
                   <div className="space-y-2 pt-1">
-                    {project.features.slice(0, 3).map((f, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
+                    {project.features.slice(0, 3).map((f, fIdx) => (
+                      <div key={fIdx} className="flex items-start gap-2 text-xs text-muted-foreground">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                         <span>{f}</span>
                       </div>
@@ -194,6 +202,43 @@ export default function PortfolioPage() {
                       </div>
                     </div>
                   )}
+                  </div>
+
+                  {isFeaturedSplit && project.image && (
+                    <div className="lg:col-span-5 space-y-3">
+                      <Link
+                        href={`/portfolio/${project.slug}`}
+                        className="block overflow-hidden rounded-2xl border border-border bg-background shadow-md"
+                      >
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          width={1024}
+                          height={500}
+                          className="w-full h-auto object-cover"
+                        />
+                      </Link>
+                      {project.screenshots && project.screenshots.length > 0 && (
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {project.screenshots.slice(0, 3).map((shot) => (
+                            <Link
+                              key={shot.src}
+                              href={`/portfolio/${project.slug}`}
+                              className="overflow-hidden rounded-xl border border-border bg-background"
+                            >
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt}
+                                width={360}
+                                height={640}
+                                className="w-full aspect-[9/16] object-cover"
+                              />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Dual Action Buttons */}
@@ -210,6 +255,18 @@ export default function PortfolioPage() {
                       <ExternalLink className="w-3.5 h-3.5 opacity-80" />
                     </a>
                   )}
+                  {project.appReleaseUrl && (
+                    <a
+                      href={project.appReleaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-300 font-bold text-xs hover:bg-amber-500/20 transition-all"
+                    >
+                      <Smartphone className="w-3.5 h-3.5" />
+                      <span>Android App Preview</span>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                    </a>
+                  )}
 
                   <Link
                     href={`/portfolio/${project.slug}`}
@@ -220,7 +277,8 @@ export default function PortfolioPage() {
                   </Link>
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>

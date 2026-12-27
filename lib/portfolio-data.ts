@@ -7,6 +7,12 @@ export type ProjectCategory =
   | 'Mobile Apps'
   | 'Enterprise Systems'
 
+export interface ProjectScreenshot {
+  src: string
+  alt: string
+  label: string
+}
+
 export interface PortfolioProject {
   id: string
   slug: string
@@ -17,7 +23,10 @@ export interface PortfolioProject {
   fullDescription: string
   tagline: string
   image?: string
+  screenshots?: ProjectScreenshot[]
   liveUrl?: string
+  appReleaseUrl?: string
+  appReleaseBadge?: string
   githubUrl?: string
   date: string
   featured?: boolean
@@ -33,6 +42,68 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'rantwala',
+    slug: 'rantwala-space-rental-platform',
+    title: 'RantWala - Map-First Space Rental Marketplace & Android App',
+    client: 'RantWala (In-House Product)',
+    category: 'Mobile Apps',
+    tagline: 'Discover and rent parking, offices, shops, storage, rooms & event spaces by the hour, day, week, or month',
+    featured: true,
+    date: '2026',
+    image: '/images/projects/rantwala/feature-graphic-1024x500.png',
+    liveUrl: 'https://rantwala.in',
+    appReleaseUrl: 'https://rantwala.in/download',
+    appReleaseBadge: 'Android Closed Testing · Play Store Coming Soon',
+    description: 'A full-stack PropTech marketplace unifying an Expo React Native Android app, a Next.js SEO web platform, a Supabase PostgreSQL backend, and a TOTP-protected Admin Panel for discovering and booking spaces nearby.',
+    fullDescription: 'RantWala (package com.devfordevs.rentwala) is an end-to-end spatial rental marketplace engineered by DevforDevs. Renters browse real-time interactive maps with custom pricing pins across seven categories — parking spots, garages, shops, offices, storage units, rooms, and event spaces — with flexible hourly, daily, weekly, and monthly durations. The ecosystem combines an Expo React Native Android application featuring MSG91 phone OTP, Google OAuth, real-time owner-renter chat, push notifications, and global NetInfo offline recovery with a Next.js marketing portal at rantwala.in and a hardened Next.js Admin Panel protected by TOTP AAL2 multi-factor authentication.',
+    metrics: [
+      { label: 'Product Surface', value: 'App · Web · Admin' },
+      { label: 'Space Categories', value: '7 Types' },
+      { label: 'Flexible Durations', value: 'Hour to Month' }
+    ],
+    features: [
+      'Interactive Map Discovery with Custom Price Markers & Duration Filters',
+      'Seven Rental Categories: Parking, Garages, Shops, Offices, Storage, Rooms & Event Spaces',
+      'Phone OTP (MSG91) & Google OAuth Sign-In with Supabase Row Level Security',
+      'Real-Time Renter-Owner Messaging & Background Push Notifications',
+      'Global NetInfo Offline Resilience, Request Recovery & Light/Dark Mode',
+      'Hardened Next.js Admin Panel with Mandatory Google Authenticator TOTP MFA & Leads Module'
+    ],
+    technologies: ['React Native (Expo)', 'Next.js 16', 'TypeScript', 'Supabase', 'PostgreSQL', 'Google Maps SDK', 'Tailwind CSS'],
+    screenshots: [
+      {
+        src: '/images/projects/rantwala/screenshot-01-explore.png',
+        alt: 'RantWala interactive map screen with live purple rental price markers',
+        label: 'Explore Map'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-02-search.png',
+        alt: 'RantWala location search with rental category and duration filters',
+        label: 'Search & Filters'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-03-rental-details.png',
+        alt: 'RantWala rental listing details screen with availability and owner contact',
+        label: 'Rental Details'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-04-my-rents.png',
+        alt: 'RantWala My Rents dashboard managing active bookings and listings',
+        label: 'My Rents'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-05-chats.png',
+        alt: 'RantWala real-time in-app messaging between renters and space owners',
+        label: 'Real-Time Chats'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-06-settings.png',
+        alt: 'RantWala profile and light/dark theme settings screen',
+        label: 'Profile & Settings'
+      }
+    ]
+  },
   {
     id: 'xylo-esports',
     slug: 'xylo-esports-platform',
