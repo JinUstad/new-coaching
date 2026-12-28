@@ -1,28 +1,21 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
+import { ProjectAnalyticsCharts } from '@/components/project-analytics-charts'
 import { getPortfolioProjectBySlug, PORTFOLIO_PROJECTS } from '@/lib/portfolio-data'
 import {
   ArrowLeft,
   ArrowRight,
   Sparkles,
   CheckCircle2,
-  TrendingUp,
-  ShieldCheck,
   Code,
   Quote,
-  Layers,
-  PhoneCall,
-  Clock,
-  Award,
-  Gamepad2,
-  Trophy,
-  Zap,
-  CheckCircle,
   ExternalLink,
-  Globe
+  Globe,
+  Smartphone,
 } from 'lucide-react'
 
 interface PageProps {
@@ -125,6 +118,12 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-card border border-border text-xs font-semibold text-foreground">
               Client: {project.client}
             </span>
+            {project.appReleaseBadge && (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-300 text-xs font-bold">
+                <Smartphone className="w-3.5 h-3.5" />
+                {project.appReleaseBadge}
+              </span>
+            )}
             {project.liveUrl && (
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                 <span className="relative flex h-2 w-2">
@@ -144,22 +143,38 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
             {project.tagline || project.description}
           </p>
 
-          {/* LIVE WEBSITE LINK IF AVAILABLE */}
-          {project.liveUrl && (
+          {/* LIVE WEBSITE & ANDROID PREVIEW LINKS */}
+          {(project.liveUrl || project.appReleaseUrl) && (
             <div className="flex flex-wrap items-center gap-4 mb-10">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-xl hover:bg-primary/90 hover:scale-105 transition-all group"
-              >
-                <Globe className="w-4 h-4 text-emerald-300" />
-                <span>Visit Live Website</span>
-                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-              <span className="text-xs text-muted-foreground font-mono">
-                {project.liveUrl}
-              </span>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-xl hover:bg-primary/90 hover:scale-105 transition-all group"
+                >
+                  <Globe className="w-4 h-4 text-emerald-300" />
+                  <span>Visit Live Website</span>
+                  <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              )}
+              {project.appReleaseUrl && (
+                <a
+                  href={project.appReleaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-card border border-amber-500/30 text-amber-600 dark:text-amber-300 font-bold text-sm shadow-sm hover:border-amber-500/60 hover:bg-amber-500/10 transition-all group"
+                >
+                  <Smartphone className="w-4 h-4" />
+                  <span>{project.appReleaseLabel || 'Android App (Closed Testing · Play Store Coming Soon)'}</span>
+                  <ExternalLink className="w-4 h-4 opacity-80" />
+                </a>
+              )}
+              {project.liveUrl && (
+                <span className="text-xs text-muted-foreground font-mono">
+                  {project.liveUrl}
+                </span>
+              )}
             </div>
           )}
 
@@ -190,10 +205,69 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* OVERVIEW & FEATURES SECTION */}
+      {/* OVERVIEW, SCREENSHOTS & FEATURES SECTION */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-card/30 border-b border-border">
         <div className="max-w-5xl mx-auto space-y-16">
           
+          {/* VISUAL PREVIEW & MOBILE APP SCREENSHOTS */}
+          {(project.image || (project.screenshots && project.screenshots.length > 0)) && (
+            <div className="space-y-8">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                  PRODUCT INTERFACE &amp; APP SCREENS
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-foreground mb-3">
+                  Real Application Visuals &amp; Screenshots
+                </h2>
+                {(project.appStatusNote || project.appReleaseBadge) && (
+                  <p className="text-sm text-muted-foreground">
+                    {project.appStatusNote ||
+                      (project.packageName
+                        ? `Package ${project.packageName} — ${project.appReleaseBadge}.`
+                        : project.appReleaseBadge)}
+                  </p>
+                )}
+              </div>
+
+              {project.image && (
+                <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} feature banner`}
+                    width={1024}
+                    height={500}
+                    className="w-full h-auto object-cover"
+                    priority
+                  />
+                </div>
+              )}
+
+              {project.screenshots && project.screenshots.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                  {project.screenshots.map((shot) => (
+                    <figure
+                      key={shot.src}
+                      className="rounded-2xl bg-card border border-border p-2 shadow-sm hover:border-primary/40 transition-colors"
+                    >
+                      <div className="overflow-hidden rounded-xl bg-background">
+                        <Image
+                          src={shot.src}
+                          alt={shot.alt}
+                          width={540}
+                          height={960}
+                          className="w-full aspect-[9/16] object-cover"
+                        />
+                      </div>
+                      <figcaption className="mt-2 px-1 text-center text-[11px] font-semibold text-muted-foreground">
+                        {shot.label}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* OVERVIEW */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-primary mb-2">PROJECT OVERVIEW</div>
@@ -205,6 +279,11 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
               {project.fullDescription || project.description}
             </p>
           </div>
+
+          {/* VISUAL DATA & ARCHITECTURE CHARTS */}
+          {project.charts && project.charts.length > 0 && (
+            <ProjectAnalyticsCharts charts={project.charts} />
+          )}
 
           {/* FEATURES GRID */}
           {project.features && project.features.length > 0 && (

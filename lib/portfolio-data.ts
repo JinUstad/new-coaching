@@ -7,6 +7,30 @@ export type ProjectCategory =
   | 'Mobile Apps'
   | 'Enterprise Systems'
 
+export interface ProjectScreenshot {
+  src: string
+  alt: string
+  label: string
+}
+
+export interface ProjectChartItem {
+  label: string
+  value: number
+  displayValue?: string
+  color?: string
+  note?: string
+}
+
+export interface ProjectChart {
+  title: string
+  subtitle?: string
+  badge?: string
+  type: 'bar' | 'donut'
+  totalLabel?: string
+  footnote?: string
+  items: ProjectChartItem[]
+}
+
 export interface PortfolioProject {
   id: string
   slug: string
@@ -17,13 +41,20 @@ export interface PortfolioProject {
   fullDescription: string
   tagline: string
   image?: string
+  screenshots?: ProjectScreenshot[]
   liveUrl?: string
+  appReleaseUrl?: string
+  appReleaseLabel?: string
+  appReleaseBadge?: string
+  packageName?: string
+  appStatusNote?: string
   githubUrl?: string
   date: string
   featured?: boolean
   metrics: { label: string; value: string }[]
   features: string[]
   technologies: string[]
+  charts?: ProjectChart[]
   testimonial?: {
     quote: string
     author: string
@@ -33,6 +64,247 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'rantwala',
+    slug: 'rantwala-space-rental-platform',
+    title: 'RantWala - Map-First Space Rental Marketplace & Android App',
+    client: 'RantWala (In-House Product)',
+    category: 'Mobile Apps',
+    tagline: 'Discover and rent parking, offices, shops, storage, rooms & event spaces by the hour, day, week, or month',
+    featured: true,
+    date: '2026',
+    image: '/images/projects/rantwala/feature-graphic-1024x500.png',
+    liveUrl: 'https://rantwala.in',
+    appReleaseUrl: 'https://rantwala.in/download',
+    appReleaseBadge: 'Android Closed Testing · Play Store Coming Soon',
+    packageName: 'com.devfordevs.rentwala',
+    appStatusNote: 'Package com.devfordevs.rentwala is currently in Google Play Closed Testing — the public Play Store install link will be published here upon approval.',
+    description: 'A full-stack PropTech marketplace unifying an Expo React Native Android app, a Next.js SEO web platform, a Supabase PostgreSQL backend, and a TOTP-protected Admin Panel for discovering and booking spaces nearby.',
+    fullDescription: 'RantWala (package com.devfordevs.rentwala) is an end-to-end spatial rental marketplace engineered by DevforDevs. Renters browse real-time interactive maps with custom pricing pins across seven categories — parking spots, garages, shops, offices, storage units, rooms, and event spaces — with flexible hourly, daily, weekly, and monthly durations. The ecosystem combines an Expo React Native Android application featuring MSG91 phone OTP, Google OAuth, real-time owner-renter chat, push notifications, and global NetInfo offline recovery with a Next.js marketing portal at rantwala.in and a hardened Next.js Admin Panel protected by TOTP AAL2 multi-factor authentication.',
+    metrics: [
+      { label: 'Product Surface', value: 'App · Web · Admin' },
+      { label: 'Space Categories', value: '7 Types' },
+      { label: 'Flexible Durations', value: 'Hour to Month' }
+    ],
+    features: [
+      'Interactive Map Discovery with Custom Price Markers & Duration Filters',
+      'Seven Rental Categories: Parking, Garages, Shops, Offices, Storage, Rooms & Event Spaces',
+      'Phone OTP (MSG91) & Google OAuth Sign-In with Supabase Row Level Security',
+      'Real-Time Renter-Owner Messaging & Background Push Notifications',
+      'Global NetInfo Offline Resilience, Request Recovery & Light/Dark Mode',
+      'Hardened Next.js Admin Panel with Mandatory Google Authenticator TOTP MFA & Leads Module'
+    ],
+    technologies: ['React Native (Expo)', 'Next.js 16', 'TypeScript', 'Supabase', 'PostgreSQL', 'Google Maps SDK', 'Tailwind CSS'],
+    screenshots: [
+      {
+        src: '/images/projects/rantwala/screenshot-01-explore.png',
+        alt: 'RantWala interactive map screen with live purple rental price markers',
+        label: 'Explore Map'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-02-search.png',
+        alt: 'RantWala location search with rental category and duration filters',
+        label: 'Search & Filters'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-03-rental-details.png',
+        alt: 'RantWala rental listing details screen with availability and owner contact',
+        label: 'Rental Details'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-04-my-rents.png',
+        alt: 'RantWala My Rents dashboard managing active bookings and listings',
+        label: 'My Rents'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-05-chats.png',
+        alt: 'RantWala real-time in-app messaging between renters and space owners',
+        label: 'Real-Time Chats'
+      },
+      {
+        src: '/images/projects/rantwala/screenshot-06-settings.png',
+        alt: 'RantWala profile and light/dark theme settings screen',
+        label: 'Profile & Settings'
+      }
+    ]
+  },
+  {
+    id: 'meraelegant',
+    slug: 'meraelegant-school-website-and-app',
+    title: 'MeraElegant (Elegant Public School) - School Website & Mobile App',
+    client: 'Elegant Public School, Mayur Vihar, Dasna',
+    category: 'Mobile Apps',
+    tagline: 'Official school web portal and Google Play mobile app connecting students, parents, teachers, and transport staff',
+    featured: true,
+    date: '2026',
+    image: '/images/projects/meraelegant/feature-graphic-1024x500.png',
+    liveUrl: 'https://meraelegant.in',
+    appReleaseUrl: 'https://play.google.com/store/apps/details?id=com.devfordevs.meraelegant',
+    appReleaseLabel: 'Get it on Google Play',
+    appReleaseBadge: 'Live on Google Play',
+    packageName: 'com.devfordevs.meraelegant',
+    appStatusNote: 'Published on Google Play (com.devfordevs.meraelegant) for students, parents, teachers, and school transport staff of Elegant Public School.',
+    description: 'A complete digital ecosystem for Elegant Public School combining an admissions-ready React school website at meraelegant.in with a bilingual English & Hindi Android application on Google Play.',
+    fullDescription: 'MeraElegant (Elegant Public School) unifies the school’s public web presence and everyday campus communication into one connected platform. The React 19 & Vite web portal showcases Play School to Class 8 programs, campus facilities, galleries, competitions, and admissions enquiries. Alongside it, the official Expo React Native Android app (com.devfordevs.meraelegant, live on Google Play) gives Students & Parents instant access to attendance analytics, homework, worksheets, timetables, exam results, report cards, fee histories, school transport, announcements, leave requests, and grievances, while equipping Teachers and Transport Drivers with dedicated role-based workflows.',
+    metrics: [
+      { label: 'Students Served', value: '650+' },
+      { label: 'Expert Educators', value: '35+' },
+      { label: 'Campus Wings', value: 'Play – Class 8' }
+    ],
+    features: [
+      'Student & Parent App: Attendance Analytics, Homework, Worksheets, Syllabus & Timetables',
+      'Exams, Report Cards & Fee Payment History with PDF Export & Sharing',
+      'Teacher Suite: Attendance Marking, Assignment Publishing, Datesheets & Result Entry',
+      'Dedicated School Transport Driver Dashboard & Route Visibility',
+      'Bilingual English & Hindi Interface with Automatic Transliteration & Dark Mode',
+      'Public Admissions & Campus Website at meraelegant.in with Enquiry & Competition Portals'
+    ],
+    technologies: ['React Native (Expo)', 'React 19', 'Vite', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+    screenshots: [
+      {
+        src: '/images/projects/meraelegant/screenshot-03.png',
+        alt: 'Elegant Public School student dashboard with enrollment card and attendance analytics chart',
+        label: 'Student Dashboard'
+      },
+      {
+        src: '/images/projects/meraelegant/screenshot-01.png',
+        alt: 'Elegant Public School mobile navigation drawer showing Fees, Worksheets, Syllabus, Report Card, and Leave Requests',
+        label: 'Modules Drawer'
+      },
+      {
+        src: '/images/projects/meraelegant/screenshot-02.png',
+        alt: 'Elegant Public School role-based Parent and Teacher login portal with Dark Mode toggle',
+        label: 'Parent & Teacher Login'
+      },
+      {
+        src: '/images/projects/meraelegant/screenshot-04.png',
+        alt: 'Elegant Public School app settings screen with Dark Mode and Hindi language toggle',
+        label: 'Bilingual & Theme'
+      }
+    ],
+    charts: [
+      {
+        title: 'Ecosystem Screen & Module Coverage',
+        subtitle: 'Verified modules shipped across mobile user roles and the public school portal',
+        badge: '40 Screens',
+        type: 'donut',
+        totalLabel: 'Modules',
+        footnote: 'Covers Student/Parent, Teacher, Transport Driver, and Public Web views backed by Supabase.',
+        items: [
+          { label: 'Student & Parent App', value: 16, displayValue: '16 screens', color: '#0284c7' },
+          { label: 'Teacher App Portal', value: 15, displayValue: '15 screens', color: '#10b981' },
+          { label: 'Public School Website', value: 6, displayValue: '6 pages', color: '#f59e0b' },
+          { label: 'Transport Driver Mode', value: 3, displayValue: '3 screens', color: '#8b5cf6' }
+        ]
+      },
+      {
+        title: 'School Campus Scale & Wing Structure',
+        subtitle: 'Published academic figures from Elegant Public School (Session 2026–27)',
+        badge: 'Play – Class 8',
+        type: 'bar',
+        footnote: 'Source: Elegant Public School official portal (meraelegant.in).',
+        items: [
+          { label: 'Happy Students Enrolled', value: 650, displayValue: '650+', color: '#0284c7', note: 'Across Play School, Kindergarten, Primary (1–5) & Middle (6–8)' },
+          { label: 'Expert Educators', value: 35, displayValue: '35+', color: '#10b981', note: 'Maintaining a 15:1 student-teacher ratio' },
+          { label: 'Holistic Co-Curricular Activities', value: 25, displayValue: '25+', color: '#f59e0b', note: 'STEM labs, coding, arts, yoga & sports' },
+          { label: 'Academic Wings Covered', value: 4, displayValue: '4 Wings', color: '#8b5cf6', note: 'Playgroup, Nursery–UKG, Primary & Middle' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'puzzlewala',
+    slug: 'puzzlewala-kids-learning-app',
+    title: 'PuzzleWala - Bilingual Kids Jigsaw & Learning App (Ages 2–7)',
+    client: 'PuzzleWala (In-House EdTech Product)',
+    category: 'Mobile Apps',
+    tagline: 'Khelo, Jodo, Seekho! 1,488 offline-first interactive puzzles across 3 age-adaptive stages in English & Hindi',
+    featured: false,
+    date: '2026',
+    image: '/images/projects/puzzlewala/feature-graphic-1024x500.png',
+    liveUrl: 'https://puzzlewala-web.vercel.app',
+    appReleaseBadge: 'Android App (Pre-Release · Expo)',
+    packageName: 'com.devfordevs.puzzlewala',
+    appStatusNote: 'Android app (com.devfordevs.puzzlewala, v1.0.12) with 1,488 offline-first levels, SQLite sync queue, and Play Store assets ready.',
+    description: 'An offline-first Expo React Native learning game for children aged 2–7 featuring 1,488 progressive levels, animated letter tracing, Hindi Aksharmala, 1–1000 numbers, and parent-protected controls.',
+    fullDescription: 'PuzzleWala ("Khelo, Jodo, Seekho!") is a bilingual (English & Hindi) early-childhood educational game built with Expo React Native, SQLite, Zustand, and Supabase. Designed around three age-adaptive stages — Listen & Learn (Ages 2–4), Easy Puzzle (Ages 4–5), and Advanced Jigsaw (Ages 5–7) — it scales gently from 1-piece picture reveals up to classic multi-piece drag-and-drop jigsaws. All 1,488 levels work completely offline via local SQLite with automatic transactional cloud sync, accompanied by a Parent Math Gate, daily playtime limits, Android screen pinning, 12 collectible badges, and a companion Next.js web portal.',
+    metrics: [
+      { label: 'Interactive Levels', value: '1,488' },
+      { label: 'Learning Worlds', value: '12 Sets' },
+      { label: 'Age-Adaptive Modes', value: '3 Stages (2–7)' }
+    ],
+    features: [
+      '3 Age-Adaptive Gameplay Modes: Listen & Learn (2–4), Easy Puzzle (4–5) & Advanced Jigsaw (5–7)',
+      '1,000 Number Levels (Counting Visuals 1–30 & Numeral Recognition 31–1000)',
+      'Complete Hindi Aksharmala (52 Letters: Swar, Vyanjan & Samyukt) + English A–Z Phonics & Tracing',
+      '400 Picture Puzzles across 8 Worlds (Animals, Vehicles, Fruits, Veggies, Birds, Sea, Shapes, Colors)',
+      'Offline-First SQLite Engine with Conflict-Free Supabase Cloud Sync & 12 Unlockable Badges',
+      'Parent Math Gate, Playtime Limits, Screen Pinning & Bilingual Indian Voiceovers'
+    ],
+    technologies: ['React Native (Expo)', 'Next.js 16', 'TypeScript', 'SQLite', 'Zustand', 'Supabase', 'Reanimated'],
+    screenshots: [
+      {
+        src: '/images/projects/puzzlewala/screenshot-1-home-ages.png',
+        alt: 'PuzzleWala home screen showing age stages, puzzle packs, and daily quest',
+        label: 'Age Stages & Packs'
+      },
+      {
+        src: '/images/projects/puzzlewala/screenshot-2-write-learn.png',
+        alt: 'PuzzleWala Listen & Learn screen with animated stroke writing and letter-by-letter spelling',
+        label: 'Trace & Spell'
+      },
+      {
+        src: '/images/projects/puzzlewala/screenshot-3-jigsaw-discover.png',
+        alt: 'PuzzleWala Easy Jigsaw mode snapping pieces together for B for Ball',
+        label: 'Easy Jigsaw'
+      },
+      {
+        src: '/images/projects/puzzlewala/screenshot-4-hindi-numbers.png',
+        alt: 'PuzzleWala Hindi Varnamala and Numbers to 1000 with natural Indian voiceover',
+        label: 'Hindi & Numbers'
+      },
+      {
+        src: '/images/projects/puzzlewala/screenshot-5-categories-50levels.png',
+        alt: 'PuzzleWala 8 picture puzzle categories with 50 levels each',
+        label: '400 Picture Levels'
+      },
+      {
+        src: '/images/projects/puzzlewala/screenshot-6-rewards-celebration.png',
+        alt: 'PuzzleWala Grand Celebration screen with stars, badges, and Parent Gate',
+        label: 'Rewards & Parent Gate'
+      }
+    ],
+    charts: [
+      {
+        title: 'Curriculum Level Distribution (1,488 Total)',
+        subtitle: 'Exact level counts across all 12 learning sets in PuzzleWala',
+        badge: '1,488 Levels',
+        type: 'bar',
+        footnote: 'All 1,488 levels are bundled offline in SQLite and playable without internet.',
+        items: [
+          { label: 'Numbers (1–1000)', value: 1000, displayValue: '1,000 levels', color: '#f59e0b', note: '1–30 counting pictures + 31–1000 numeral mastery' },
+          { label: 'Picture Worlds (8 Categories × 50)', value: 400, displayValue: '400 levels', color: '#0ea5e9', note: 'Animals, Vehicles, Fruits, Veggies, Birds, Sea, Shapes, Colors' },
+          { label: 'Hindi Aksharmala', value: 52, displayValue: '52 letters', color: '#ec4899', note: '13 Swar, 33 Vyanjan, 4 Samyukt, 2 Dwigun' },
+          { label: 'English Alphabet A–Z', value: 26, displayValue: '26 letters', color: '#10b981', note: 'Phonics audio + animated stroke writing' },
+          { label: 'Word Builder (Ages 5–7)', value: 10, displayValue: '10 words', color: '#8b5cf6', note: 'Three- and four-letter starter words' }
+        ]
+      },
+      {
+        title: 'Easy Puzzle Difficulty Progression (Ages 4–5)',
+        subtitle: 'Gradual board and missing-piece scaling from level 1 to 61+',
+        badge: '56px Snap Tolerance',
+        type: 'bar',
+        footnote: '35% ghost picture hint remains visible so young learners never get stuck.',
+        items: [
+          { label: 'Levels 1–10 (2×2 Board)', value: 1, displayValue: '1 missing piece', color: '#10b981' },
+          { label: 'Levels 11–20 (2×2 Board)', value: 2, displayValue: '1–2 pieces', color: '#0ea5e9' },
+          { label: 'Levels 21–30 (2×2 Board)', value: 2, displayValue: '2 missing pieces', color: '#6366f1' },
+          { label: 'Levels 31–60 (3×2 Board)', value: 3, displayValue: '2–3 pieces', color: '#f59e0b' },
+          { label: 'Levels 61+ (3×2 Board)', value: 4, displayValue: '3–4 pieces', color: '#ec4899' }
+        ]
+      }
+    ]
+  },
   {
     id: 'xylo-esports',
     slug: 'xylo-esports-platform',
